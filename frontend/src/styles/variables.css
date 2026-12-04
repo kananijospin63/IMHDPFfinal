@@ -1,0 +1,35 @@
+/* Palette officielle MHDP - voir docs/08-IDENTITE-VISUELLE.md */
+:root {
+  --mhdp-blue: #1d60f1;
+  --mhdp-blue-dark: #1548b8;
+  --mhdp-blue-soft: rgba(29, 96, 241, 0.08);
+  --mhdp-gold: #d5a84b;
+  --mhdp-gold-soft: rgba(213, 168, 75, 0.14);
+  --mhdp-text: #262733;
+  --mhdp-text-muted: #68736e;
+  --mhdp-bg-light: #f5f7f4;
+  --mhdp-bg-dark: #082484;
+  --mhdp-white: #ffffff;
+  --mhdp-border: #e3e8e4;
+
+  --mhdp-radius-sm: 8px;
+  --mhdp-radius: 14px;
+  --mhdp-radius-lg: 22px;
+  --mhdp-shadow-sm: 0 2px 8px rgba(11, 41, 34, 0.06);
+  --mhdp-shadow: 0 12px 32px rgba(11, 41, 34, 0.1);
+  --mhdp-shadow-lg: 0 24px 60px rgba(11, 41, 34, 0.16);
+
+  --mhdp-font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --mhdp-font-heading: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Surcharges Bootstrap 5 */
+  --bs-primary: #1d60f1;
+  --bs-primary-rgb: 29, 96, 241;
+  --bs-body-color: #262733;
+  --bs-body-bg: #ffffff;
+  --bs-body-font-family: var(--mhdp-font);
+  --bs-link-color: #1d60f1;
+  --bs-link-hover-color: #1548b8;
+  --bs-border-color: #e3e8e4;
+  --bs-border-radius: 0.65rem;
+}

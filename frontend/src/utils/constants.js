@@ -1,0 +1,128 @@
+// Constantes frontend : informations institutionnelles, navigation, contenus statiques.
+export const ORGANIZATION = {
+  name: 'MHDP',
+  fullName: 'Mission for Human Dignity and Protection',
+  tagline: 'Dignité, protection et espoir pour chaque personne',
+  email: 'contact@mhdp.org',
+  phone: '+000 000 000 000',
+  address: 'Siège de MHDP',
+};
+
+export const ADMIN_ROLE_LABELS = {
+  super_admin: 'Super administrateur',
+  admin: 'Administrateur',
+  editeur: 'Éditeur',
+};
+
+export const ADMIN_NAV_ITEMS = [
+  { label: 'Tableau de bord', to: '/admin', icon: 'bi-speedometer2', end: true },
+  { label: 'Publications', to: '/admin/publications', icon: 'bi-journal-text' },
+  { label: 'Messages', to: '/admin/messages', icon: 'bi-envelope' },
+  { label: 'Commentaires', to: '/admin/commentaires', icon: 'bi-chat-left-text' },
+  { label: 'Agents', to: '/admin/agents', icon: 'bi-person-badge' },
+  { label: 'Cartes de service', to: '/admin/cartes-service', icon: 'bi-credit-card-2-front' },
+  { label: 'Membres', to: '/admin/membres', icon: 'bi-people' },
+  { label: 'Cartes des membres', to: '/admin/cartes-membres', icon: 'bi-person-vcard' },
+  { label: 'Vérification', to: '/admin/verification', icon: 'bi-qr-code-scan' },
+  { label: 'Historique', to: '/admin/historique', icon: 'bi-clock-history' },
+];
+
+// Statuts et libellés partagés par les écrans d'administration.
+export const PUBLICATION_STATUS_OPTIONS = [
+  { value: 'brouillon', label: 'Brouillon' },
+  { value: 'publie', label: 'Publié' },
+];
+
+export const MESSAGE_STATUS_OPTIONS = [
+  { value: 'nouveau', label: 'Nouveau' },
+  { value: 'lu', label: 'Lu' },
+  { value: 'archive', label: 'Archivé' },
+];
+
+export const COMMENT_STATUS_OPTIONS = [
+  { value: 'en_attente', label: 'En attente' },
+  { value: 'approuve', label: 'Approuvé' },
+  { value: 'rejete', label: 'Rejeté' },
+];
+
+export const PERSON_STATUS_OPTIONS = [
+  { value: 'actif', label: 'Actif' },
+  { value: 'inactif', label: 'Inactif' },
+];
+
+export const CARD_STATUS_OPTIONS = [
+  { value: 'active', label: 'Active' },
+  { value: 'expiree', label: 'Expirée' },
+  { value: 'revoquee', label: 'Révoquée' },
+];
+
+export const CARD_ACTION_LABELS = {
+  creation: 'Création',
+  mise_a_jour: 'Mise à jour',
+  revocation: 'Révocation',
+  expiration: 'Expiration',
+  verification: 'Vérification',
+};
+
+// Navigation principale du site public.
+export const PUBLIC_NAV_ITEMS = [
+  { label: 'Accueil', to: '/', end: true },
+  { label: 'Présentation', to: '/a-propos' },
+  { label: 'Domaines', to: '/domaines' },
+  { label: 'Actualités', to: '/actualites' },
+  { label: 'Agents', to: '/agents' },
+  { label: 'Contact', to: '/contact' },
+];
+
+// Plan du site (pied de page).
+export const FOOTER_LINKS = {
+  organization: [
+    { label: 'Présentation', to: '/a-propos' },
+    { label: 'Domaines d’intervention', to: '/domaines' },
+    { label: 'Projets et réalisations', to: '/projets' },
+    { label: 'Actualités', to: '/actualites' },
+  ],
+  people: [
+    { label: 'Agents', to: '/agents' },
+    { label: 'Membres', to: '/membres' },
+    { label: 'Vérification de carte', to: '/verification' },
+    { label: 'Contact', to: '/contact' },
+  ],
+};
+
+// Contenus institutionnels (à valider avec MHDP avant mise en production).
+export const MISSION_PILLARS = [
+  {
+    icon: 'bi-compass',
+    title: 'Notre mission',
+    text: 'Protéger les personnes vulnérables, défendre leur dignité et favoriser leur insertion dans la société.',
+  },
+  {
+    icon: 'bi-eye',
+    title: 'Notre vision',
+    text: 'Un monde où chaque personne jouit de ses droits fondamentaux, dans la sécurité et le respect.',
+  },
+  {
+    icon: 'bi-gem',
+    title: 'Nos valeurs',
+    text: 'Dignité humaine, intégrité, solidarité, transparence et redevabilité envers les communautés servies.',
+  },
+];
+
+export const INTERVENTION_AREAS = [
+  {
+    icon: 'bi-shield-check',
+    title: 'Protection des personnes vulnérables',
+    text: 'Identification, orientation et accompagnement des personnes en situation de vulnérabilité.',
+  },
+  {
+    icon: 'bi-people',
+    title: 'Promotion de la dignité humaine',
+    text: 'Actions de sensibilisation et de défense des droits fondamentaux au sein des communautés.',
+  },
+  {
+    icon: 'bi-mortarboard',
+    title: 'Renforcement des capacités',
+    text: 'Formation et appui aux acteurs locaux engagés dans la protection des populations.',
+  },
+];

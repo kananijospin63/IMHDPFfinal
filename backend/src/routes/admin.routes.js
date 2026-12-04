@@ -1,0 +1,112 @@
+// Routes d'administration (préfixe /api/admin) — toutes protégées par JWT.
+import { Router } from 'express';
+import { authenticate, requireRole } from '../middlewares/auth.middleware.js';
+import { uploadImage } from '../middlewares/upload.middleware.js';
+import { ADMIN_ROLES } from '../constants/roles.js';
+
+import { getStats } from '../controllers/admin/dashboard.controller.js';
+import * as publicationController from '../controllers/admin/publication.controller.js';
+import * as messageController from '../controllers/admin/message.controller.js';
+import * as commentController from '../controllers/admin/comment.controller.js';
+import * as agentController from '../controllers/admin/agent.controller.js';
+import * as membreController from '../controllers/admin/membre.controller.js';
+import {
+  carteMembreControllers,
+  carteServiceControllers,
+  listHistorique,
+} from '../controllers/admin/card.controller.js';
+import { verifyCard } from '../controllers/admin/verification.controller.js';
+
+const router = Router();
+
+// Toutes les routes de ce routeur exigent un administrateur authentifié.
+router.use(authenticate);
+
+// --- Tableau de bord ---
+router.get('/dashboard', getStats);
+
+// --- Publications (upload d'image de couverture) ---
+router.get('/publications', publicationController.listPublications);
+router.get('/publications/options', publicationController.listFilterOptions);
+router.get('/publications/:id', publicationController.getPublication);
+router.post('/publications', uploadImage, publicationController.createPublication);
+router.put('/publications/:id', uploadImage, publicationController.updatePublication);
+router.patch('/publications/:id/statut', publicationController.updatePublicationStatus);
+router.delete(
+  '/publications/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  publicationController.deletePublication
+);
+
+// --- Messages ---
+router.get('/messages', messageController.listMessages);
+router.get('/messages/:id', messageController.getMessage);
+router.patch('/messages/:id/statut', messageController.updateMessageStatus);
+router.delete(
+  '/messages/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  messageController.deleteMessage
+);
+
+// --- Commentaires des publications ---
+router.get('/commentaires', commentController.listCommentaires);
+router.patch('/commentaires/:id/statut', commentController.updateCommentaireStatus);
+router.delete(
+  '/commentaires/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  commentController.deleteCommentaire
+);
+
+// --- Agents (upload de photo) ---
+router.get('/agents', agentController.listAgents);
+router.get('/agents/:id', agentController.getAgent);
+router.post('/agents', uploadImage, agentController.createAgent);
+router.put('/agents/:id', uploadImage, agentController.updateAgent);
+router.delete(
+  '/agents/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  agentController.deleteAgent
+);
+
+// --- Membres (upload de photo) ---
+router.get('/membres', membreController.listMembres);
+router.get('/membres/:id', membreController.getMembre);
+router.post('/membres', uploadImage, membreController.createMembre);
+router.put('/membres/:id', uploadImage, membreController.updateMembre);
+router.delete(
+  '/membres/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  membreController.deleteMembre
+);
+
+// --- Cartes de service ---
+router.get('/cartes-service', carteServiceControllers.list);
+router.get('/cartes-service/:id', carteServiceControllers.get);
+router.post('/cartes-service', carteServiceControllers.create);
+router.put('/cartes-service/:id', carteServiceControllers.update);
+router.post('/cartes-service/:id/revoquer', carteServiceControllers.revoke);
+router.post('/cartes-service/:id/qrcode', carteServiceControllers.regenerateQr);
+router.delete(
+  '/cartes-service/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  carteServiceControllers.remove
+);
+
+// --- Cartes des membres ---
+router.get('/cartes-membres', carteMembreControllers.list);
+router.get('/cartes-membres/:id', carteMembreControllers.get);
+router.post('/cartes-membres', carteMembreControllers.create);
+router.put('/cartes-membres/:id', carteMembreControllers.update);
+router.post('/cartes-membres/:id/revoquer', carteMembreControllers.revoke);
+router.post('/cartes-membres/:id/qrcode', carteMembreControllers.regenerateQr);
+router.delete(
+  '/cartes-membres/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  carteMembreControllers.remove
+);
+
+// --- Vérification et historique ---
+router.post('/verification', verifyCard);
+router.get('/historique', listHistorique);
+
+export default router;

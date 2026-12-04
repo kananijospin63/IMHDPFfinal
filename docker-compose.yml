@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mhdp_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mhdp}
+      # Le mot de passe est lu dans le fichier .env (non versionne).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD dans le fichier .env}
+      POSTGRES_DB: ${POSTGRES_DB:-mhdp}
+    ports:
+      - "5434:5432"
+    volumes:
+      - mhdp_pgdata:/var/lib/postgresql/data
+
+volumes:
+  mhdp_pgdata:

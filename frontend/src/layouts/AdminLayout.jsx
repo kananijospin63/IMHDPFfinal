@@ -1,0 +1,130 @@
+// Layout de l'administration : barre latérale, en-tête, contenu.
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import logo from '../assets/images/logo.jpg';
+import useAuth from '../hooks/useAuth.js';
+import AdminAvatar from '../components/admin/AdminAvatar.jsx';
+import { ADMIN_NAV_ITEMS, ADMIN_ROLE_LABELS, ORGANIZATION } from '../utils/constants.js';
+
+export default function AdminLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { admin, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname]);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/admin/connexion', { replace: true });
+  };
+
+  return (
+    <div className="admin-shell">
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="admin-backdrop d-lg-none"
+          aria-label="Fermer le menu"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <aside
+        className={`admin-sidebar ${sidebarOpen ? 'is-open' : ''}`}
+        aria-label="Navigation administration"
+      >
+        <div className="d-flex align-items-center justify-content-between px-3 py-3">
+          <Link to="/admin" className="d-flex align-items-center gap-2 text-decoration-none">
+            <span className="mhdp-brand-mark" aria-hidden="true">
+              <img src={logo} alt="Logo MHDP" className="mhdp-brand-logo" />
+            </span>
+            <span>
+              <strong className="d-block text-white lh-1">{ORGANIZATION.name}</strong>
+              <small className="text-mhdp-gold" style={{ fontSize: '0.7rem' }}>
+                Administration
+              </small>
+            </span>
+          </Link>
+          <button
+            type="button"
+            className="btn btn-sm text-white d-lg-none"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Fermer le menu"
+          >
+            <i className="bi bi-x-lg" aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav className="admin-nav flex-grow-1 px-2">
+          {ADMIN_NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => `admin-nav-link ${isActive ? 'is-active' : ''}`}
+            >
+              <i className={`bi ${item.icon}`} aria-hidden="true" />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="admin-sidebar-footer">
+          <div className="d-flex align-items-center gap-2 mb-3">
+            <AdminAvatar admin={admin} />
+            <span className="text-truncate">
+              <strong className="d-block text-white small text-truncate">{admin?.nom}</strong>
+              <small style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.72rem' }}>
+                {ADMIN_ROLE_LABELS[admin?.role] || admin?.role}
+              </small>
+            </span>
+          </div>
+          <button type="button" className="btn btn-sm btn-outline-light w-100" onClick={handleLogout}>
+            <i className="bi bi-box-arrow-right me-2" aria-hidden="true" />
+            Se déconnecter
+          </button>
+        </div>
+      </aside>
+
+      <div className="admin-main">
+        <header className="admin-topbar px-3 px-lg-4 py-2">
+          <div className="d-flex align-items-center justify-content-between gap-3">
+            <div className="d-flex align-items-center gap-2">
+              <button
+                type="button"
+                className="mhdp-menu-toggle d-lg-none"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Ouvrir le menu"
+                aria-expanded={sidebarOpen}
+              >
+                <i className="bi bi-list" aria-hidden="true" />
+              </button>
+              <span className="fw-semibold">Administration</span>
+            </div>
+
+            <div className="d-flex align-items-center gap-3">
+              <Link
+                to="/"
+                className="small text-mhdp-muted d-none d-sm-inline-flex align-items-center gap-1"
+              >
+                <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
+                Voir le site
+              </Link>
+              <span className="d-none d-md-inline-flex align-items-center gap-2">
+                <AdminAvatar admin={admin} size="sm" />
+                <span className="small text-mhdp-muted">{admin?.email}</span>
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <main className="admin-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

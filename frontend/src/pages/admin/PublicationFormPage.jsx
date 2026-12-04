@@ -1,0 +1,324 @@
+// Formulaire de création / modification d'une publication.
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
+  createPublication,
+  getPublication,
+  updatePublication,
+} from '../../services/adminService.js';
+import { PUBLICATION_STATUS_OPTIONS } from '../../utils/constants.js';
+import AdminPageHeader from '../../components/admin/AdminPageHeader.jsx';
+import AdminAlert from '../../components/admin/AdminAlert.jsx';
+import FormField from '../../components/admin/FormField.jsx';
+import ImageUploadField from '../../components/admin/ImageUploadField.jsx';
+
+const EMPTY_FORM = {
+  titre: '',
+  resume: '',
+  contenu: '',
+  categorie: 'actualite',
+  statut: 'brouillon',
+  datePublication: '',
+};
+
+/** Convertit une date ISO en valeur `datetime-local` (heure locale). */
+function toDateTimeLocal(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (number) => String(number).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
+    date.getHours()
+  )}:${pad(date.getMinutes())}`;
+}
+
+export default function PublicationFormPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const isEdit = Boolean(id);
+
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [imageFile, setImageFile] = useState(null);
+  const [removeImage, setRemoveImage] = useState(false);
+  const [currentImage, setCurrentImage] = useState(null);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [globalError, setGlobalError] = useState('');
+  const [loading, setLoading] = useState(isEdit);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!isEdit) return;
+
+    let active = true;
+    getPublication(id)
+      .then(({ data }) => {
+        if (!active) return;
+        setForm({
+          titre: data.titre || '',
+          resume: data.resume || '',
+          contenu: data.contenu || '',
+          categorie: data.categorie || 'actualite',
+          statut: data.statut || 'brouillon',
+          datePublication: toDateTimeLocal(data.datePublication),
+        });
+        setCurrentImage(data.imageCouverture);
+        setLoading(false);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setGlobalError(error.message);
+        setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [id, isEdit]);
+
+  const setField = (name, value) => {
+    setForm((previous) => ({ ...previous, [name]: value }));
+    setFieldErrors((previous) => ({ ...previous, [name]: undefined }));
+  };
+
+  const slugPreview = useMemo(
+    () =>
+      form.titre
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, ''),
+    [form.titre]
+  );
+
+  const validate = () => {
+    const errors = {};
+    if (form.titre.trim().length < 3) errors.titre = 'Le titre doit contenir au moins 3 caractères.';
+    if (form.contenu.trim().length < 20) {
+      errors.contenu = 'Le contenu doit contenir au moins 20 caractères.';
+    }
+    if (form.resume.length > 600) errors.resume = 'Le résumé ne peut pas dépasser 600 caractères.';
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setGlobalError('');
+    if (!validate()) return;
+
+    const formData = new FormData();
+    formData.append('titre', form.titre.trim());
+    formData.append('resume', form.resume.trim());
+    formData.append('contenu', form.contenu.trim());
+    formData.append('categorie', form.categorie.trim() || 'actualite');
+    formData.append('statut', form.statut);
+
+    if (form.datePublication) {
+      formData.append('datePublication', new Date(form.datePublication).toISOString());
+    }
+    if (imageFile) formData.append('image', imageFile);
+    if (removeImage) formData.append('supprimerImage', 'true');
+
+    setSaving(true);
+    try {
+      if (isEdit) {
+        await updatePublication(id, formData);
+      } else {
+        await createPublication(formData);
+      }
+      navigate('/admin/publications', { replace: true });
+    } catch (error) {
+      setGlobalError(error.message);
+      if (Array.isArray(error.errors)) {
+        setFieldErrors(
+          Object.fromEntries(error.errors.map((item) => [item.field, item.message]))
+        );
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="admin-table-loading">
+        <span className="spinner-border spinner-border-sm text-primary" aria-hidden="true" />
+        <span>Chargement de la publication…</span>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <AdminPageHeader
+        eyebrow="Publications"
+        title={isEdit ? 'Modifier la publication' : 'Nouvelle publication'}
+        description={
+          isEdit
+            ? 'Les modifications sont visibles immédiatement sur le site si la publication est en ligne.'
+            : 'Rédigez le contenu puis choisissez de le publier ou de le conserver en brouillon.'
+        }
+        backTo="/admin/publications"
+        backLabel="Retour aux publications"
+      />
+
+      {globalError && (
+        <AdminAlert tone="danger" title="Enregistrement impossible">
+          {globalError}
+        </AdminAlert>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="row g-4">
+          <div className="col-12 col-xl-8">
+            <div className="admin-form-card">
+              <div className="admin-form-section">
+                <h2>Contenu</h2>
+
+                <FormField label="Titre" htmlFor="titre" error={fieldErrors.titre} required>
+                  <input
+                    id="titre"
+                    type="text"
+                    className={`form-control ${fieldErrors.titre ? 'is-invalid' : ''}`}
+                    value={form.titre}
+                    onChange={(event) => setField('titre', event.target.value)}
+                    maxLength={200}
+                    placeholder="Titre de la publication"
+                  />
+                </FormField>
+
+                <FormField
+                  label="Résumé"
+                  htmlFor="resume"
+                  error={fieldErrors.resume}
+                  hint={`${form.resume.length}/600 caractères — affiché dans les listes du site.`}
+                >
+                  <textarea
+                    id="resume"
+                    className={`form-control ${fieldErrors.resume ? 'is-invalid' : ''}`}
+                    rows={3}
+                    maxLength={600}
+                    value={form.resume}
+                    onChange={(event) => setField('resume', event.target.value)}
+                    placeholder="Résumé court de la publication"
+                  />
+                </FormField>
+
+                <FormField
+                  label="Contenu"
+                  htmlFor="contenu"
+                  error={fieldErrors.contenu}
+                  hint="Séparez les paragraphes par une ligne vide. Aucun HTML n’est interprété."
+                  required
+                >
+                  <textarea
+                    id="contenu"
+                    className={`form-control ${fieldErrors.contenu ? 'is-invalid' : ''}`}
+                    rows={14}
+                    value={form.contenu}
+                    onChange={(event) => setField('contenu', event.target.value)}
+                    placeholder="Texte de la publication…"
+                  />
+                </FormField>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-12 col-xl-4">
+            <div className="admin-form-card">
+              <div className="admin-form-section">
+                <h2>Publication</h2>
+
+                <FormField label="Statut" htmlFor="statut">
+                  <select
+                    id="statut"
+                    className="form-select"
+                    value={form.statut}
+                    onChange={(event) => setField('statut', event.target.value)}
+                  >
+                    {PUBLICATION_STATUS_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </FormField>
+
+                <FormField
+                  label="Date de publication"
+                  htmlFor="datePublication"
+                  hint="Laisser vide pour publier immédiatement lors du passage en ligne."
+                >
+                  <input
+                    id="datePublication"
+                    type="datetime-local"
+                    className="form-control"
+                    value={form.datePublication}
+                    onChange={(event) => setField('datePublication', event.target.value)}
+                  />
+                </FormField>
+
+                <FormField
+                  label="Catégorie"
+                  htmlFor="categorie"
+                  hint={
+                    slugPreview
+                      ? `Adresse publique : /actualites/${slugPreview}`
+                      : 'Ex. actualite, projet, communique'
+                  }
+                >
+                  <input
+                    id="categorie"
+                    type="text"
+                    className="form-control"
+                    list="categories-suggestions"
+                    value={form.categorie}
+                    onChange={(event) => setField('categorie', event.target.value)}
+                  />
+                  <datalist id="categories-suggestions">
+                    <option value="actualite" />
+                    <option value="projet" />
+                    <option value="communique" />
+                  </datalist>
+                </FormField>
+              </div>
+
+              <div className="admin-form-section">
+                <h2>Image de couverture</h2>
+                <ImageUploadField
+                  label=""
+                  currentUrl={removeImage ? null : currentImage}
+                  onChange={(file) => {
+                    setImageFile(file);
+                    setRemoveImage(false);
+                  }}
+                  onRemove={() => {
+                    setImageFile(null);
+                    setRemoveImage(true);
+                  }}
+                  hint="Facultative. Sans image, un visuel dégradé est affiché."
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-form-actions">
+          <button
+            type="button"
+            className="btn btn-mhdp-ghost"
+            onClick={() => navigate('/admin/publications')}
+            disabled={saving}
+          >
+            Annuler
+          </button>
+          <button type="submit" className="btn btn-mhdp-primary" disabled={saving}>
+            {saving && <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />}
+            {isEdit ? 'Enregistrer les modifications' : 'Créer la publication'}
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}
