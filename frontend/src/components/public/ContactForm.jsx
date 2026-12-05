@@ -85,7 +85,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="card-mhdp p-4 p-lg-5" onSubmit={handleSubmit} noValidate>
+    <form className="card-mhdp contact-form p-4 p-lg-5" onSubmit={handleSubmit} noValidate>
       <h2 className="h6 mb-3">Formulaire de contact</h2>
 
       {globalError && (
@@ -172,7 +172,7 @@ export default function ContactForm() {
           <textarea
             id="message"
             name="message"
-            rows={6}
+            rows={4}
             className={`form-control ${errors.message ? 'is-invalid' : ''}`}
             value={form.message}
             onChange={handleChange}

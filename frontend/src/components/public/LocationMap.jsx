@@ -80,14 +80,16 @@ export default function LocationMap({ longitude = SIEGE.longitude, latitude = SI
     return (
       <div className="contact-map">
         <div className="contact-map-fallback">
-          <i className="bi bi-geo-alt-fill" aria-hidden="true" />
+          <div className="contact-map-fallback-pins" aria-hidden="true">
+            <i className="bi bi-geo-alt-fill" />
+          </div>
           <strong>RDC, Nord-Kivu, Goma, ULPGL</strong>
           <span className="small">
             Carte interactive : renseignez <code>VITE_AMAP_KEY</code> dans{' '}
             <code>frontend/.env</code> pour l’afficher.
           </span>
           <a
-            className="btn btn-sm btn-mhdp-primary mt-2"
+            className="btn btn-sm btn-mhdp-gold mt-2"
             href={`https://uri.amap.com/search?keyword=${encodeURIComponent('ULPGL Goma Nord-Kivu RDC')}`}
             target="_blank"
             rel="noopener noreferrer"

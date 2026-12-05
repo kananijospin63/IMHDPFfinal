@@ -1,7 +1,7 @@
 // Layout de l'administration : barre latérale, en-tête, contenu.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import logo from '../assets/images/logo.jpg';
+import logo from '../assets/images/logo-mhdp.png';
 import useAuth from '../hooks/useAuth.js';
 import useAdminBadges from '../hooks/useAdminBadges.js';
 import AdminAvatar from '../components/admin/AdminAvatar.jsx';

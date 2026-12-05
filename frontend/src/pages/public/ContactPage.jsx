@@ -24,7 +24,7 @@ export default function ContactPage() {
 
       <section className="section">
         <div className="container">
-          <div className="row g-4">
+          <div className="row g-4 g-lg-5">
             <div className="col-lg-5">
               <h2 className="h5 mb-3">Nos coordonnées</h2>
               <ul className="list-unstyled d-grid gap-3 mb-0">
@@ -46,21 +46,22 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
+
+              {/* La carte est placee juste sous le bloc des coordonnees :
+                  elle reste immediatement visible sous l'adresse. */}
+              <div className="contact-map-zone mt-4">
+                <h2 className="h6 mb-3">Nous trouver</h2>
+                <LocationMap />
+              </div>
             </div>
 
             <div className="col-lg-7">
               <ContactForm />
 
-              <div className="contact-extras mt-4">
+              {/* Reseaux sociaux remontes juste sous le formulaire. */}
+              <div className="contact-social-zone mt-4">
                 <h2 className="h6 mb-3">Suivez-nous</h2>
                 <SocialLinks variant="contact" />
-
-                <h2 className="h6 mt-4 mb-3">Nous trouver</h2>
-                <LocationMap />
-                <p className="small text-mhdp-muted mt-2 mb-0">
-                  <i className="bi bi-geo-alt me-2 text-primary" aria-hidden="true" />
-                  {ORGANIZATION.address}
-                </p>
               </div>
             </div>
           </div>

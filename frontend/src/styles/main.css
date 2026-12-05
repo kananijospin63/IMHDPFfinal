@@ -254,21 +254,26 @@ a {
   width: 60px;
   height: 60px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #082484, #082484);
+  background: #fff;
   color: #fff;
   display: grid;
   place-items: center;
   font-weight: 800;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
-  box-shadow: 0 8px 18px rgba(29, 96, 241, 0.25);
+  box-shadow: 0 8px 18px rgba(8, 36, 132, 0.16);
   overflow: hidden;
+  border: 1px solid rgba(8, 36, 132, 0.1);
 }
 
+/* Le logo est un PNG transparent (bleu + blanc) : il ne doit jamais etre
+   etire ni rogne, pour rester lisible a toutes les tailles. */
 .mhdp-brand-logo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  padding: 4px;
   display: block;
 }
 
@@ -560,6 +565,13 @@ a {
   height: 100%;
 }
 
+/* Le formulaire de contact ne doit pas s'etirer sur la hauteur de la
+   colonne voisine (qui contient la carte) : cela creait un grand vide
+   sous le bouton d'envoi. */
+.contact-form.card-mhdp {
+  height: auto;
+}
+
 .card-mhdp:hover {
   transform: translateY(-4px);
   box-shadow: var(--mhdp-shadow);
@@ -717,6 +729,32 @@ a {
 .form-control:focus {
   border-color: var(--mhdp-blue);
   box-shadow: 0 0 0 0.2rem rgba(29, 96, 241, 0.15);
+}
+
+/* Formulaire de contact : champs compacts pour que le formulaire tienne
+   dans un ecran de telephone sans defilement excessif. */
+.contact-form .row {
+  --bs-gutter-y: 0.85rem;
+}
+
+.contact-form .form-label {
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+}
+
+.contact-form .form-control {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.contact-form textarea.form-control {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.contact-form .form-text {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 /* ---------- Page de connexion ---------- */
@@ -1483,7 +1521,7 @@ a {
   cursor: not-allowed;
 }
 
-/* ---------- Liste en cartes (mobile) ---------- */
+/* ---------- Liste en cartes (mobile / tablette) ---------- */
 .admin-card-list {
   display: flex;
   flex-direction: column;
@@ -1500,6 +1538,7 @@ a {
 .admin-card-list-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0.75rem;
   padding: 0.2rem 0;
   font-size: 0.86rem;
@@ -1514,6 +1553,22 @@ a {
   text-align: right;
   min-width: 0;
   word-break: break-word;
+}
+
+/* Sur tablette et au-dela, la carte passe en grille a deux colonnes :
+   les libelles restent alignes a gauche, les valeurs suivent immediatement,
+   ce qui supprime le grand vide horizontal entre les deux. */
+@media (min-width: 768px) {
+  .admin-card-list-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 30%) 1fr;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+  }
+
+  .admin-card-list-value {
+    text-align: left;
+  }
 }
 
 /* ---------- États vides et chargement ---------- */
@@ -1999,16 +2054,16 @@ a {
   display: grid;
   place-items: center;
   border-radius: 1.8mm;
-  background: linear-gradient(140deg, var(--mhdp-gold), #b98d33);
+  background: #fff;
   overflow: hidden;
 }
 
 .card-print-logo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 0.6mm;
   display: block;
-  border-radius: 1.8mm;
 }
 
 .card-print-brand-text {
@@ -2555,7 +2610,9 @@ a {
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 2px;
+  background-color: #fff;
   display: block;
 }
 
@@ -2934,14 +2991,30 @@ a {
 }
 
 .social-links-contact .social-link {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   box-shadow: 0 6px 16px rgba(11, 28, 45, 0.14);
 }
 
+/* Zone reseaux sociaux de la page contact : bien visible sous le formulaire. */
+.contact-social-zone {
+  padding: 1.25rem 1.25rem 1.35rem;
+  border-radius: 16px;
+  background-color: var(--mhdp-bg-light);
+  border: 1px solid var(--mhdp-border);
+}
+
+.contact-social-zone .h6 {
+  color: var(--mhdp-text);
+}
+
 /* ---------- Carte de localisation (contact) ---------- */
+.contact-map-zone {
+  scroll-margin-top: 90px;
+}
+
 .contact-map {
   position: relative;
   border-radius: 16px;
@@ -2949,7 +3022,7 @@ a {
   border: 1px solid var(--mhdp-border);
   box-shadow: 0 10px 26px rgba(11, 28, 45, 0.1);
   background-color: var(--mhdp-bg-light);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
 }
 
 .contact-map-canvas {
@@ -2971,8 +3044,10 @@ a {
   font-size: 0.82rem;
 }
 
-/* Repli statique quand la cle cartographique n'est pas configuree. */
+/* Repli statique quand la cle cartographique n'est pas configuree.
+   Un fond quadrille evoque une carte sans imposer de fond d'image externe. */
 .contact-map-fallback {
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 280px;
@@ -2980,16 +3055,39 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
   padding: 1.5rem;
   text-align: center;
-  background: linear-gradient(140deg, #082484 0%, #082484 100%);
+  background-color: #0b2f86;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
   color: #fff;
 }
 
+.contact-map-fallback-pins {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
 .contact-map-fallback .bi {
-  font-size: 2rem;
+  font-size: 1.6rem;
   color: var(--mhdp-gold);
+}
+
+.contact-map-fallback-pins .bi {
+  font-size: 1.5rem;
+  color: var(--mhdp-gold);
+}
+
+.contact-map-fallback strong {
+  font-size: 1.05rem;
 }
 
 .contact-map-fallback code {
@@ -3183,4 +3281,285 @@ a {
 
 .admin-profil-link:hover strong {
   color: #fff;
+}
+
+/* ==========================================================================
+   RESPONSIVE — adaptation a tous les navigateurs, telephones et tablettes
+   --------------------------------------------------------------------------
+   Ce bloc est volontairement place en fin de feuille : il surcharge les
+   regles precedentes pour garantir la coherence sur toutes les tailles.
+
+   1. Bases communes (tous supports)
+   2. Grands telephones (>= 360 px)
+   3. Petits telephones (<= 360 px)
+   4. Tablettes portrait (>= 576 px)
+   5. Tablettes paysage et petits portables (>= 768 px)
+   6. Bureau (>= 992 px)
+   7. Tablette en paysage (pointer: coarse) — tactile
+   8. Safe-area iOS (encoches, barre d'acces)
+   9. Preferences systeme (mouvement reduit, contraste accru)
+   10. Correctifs specifiques navigateur
+   ========================================================================== */
+
+/* ---------- 1. Bases communes (tous supports) ---------- */
+
+/* `d-flex` + `flex-wrap` : sans cela, un element long (email, URL, nom de
+   fichier) peut forcer un debordement horizontal sur les petits ecrans. */
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* Les liens longs (emails, URLs) doivent pouvoir se couper. */
+a,
+p,
+span,
+td,
+th,
+dd,
+dt,
+li {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Suppression du zoom automatique sur iOS : les champs dont la taille de
+   police est < 16 px declenchent un zoom au focus, ce qui decale la page.
+   Regle limitee aux petits ecrans : sur grand ecran la taille de police
+   du formulaire (plus compacte) doit etre conservee. */
+@media (max-width: 767.98px) {
+  input,
+  select,
+  textarea,
+  .form-control,
+  .form-select {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Sur mobile, les tableaux d'administration deroulables horizontalement
+   doivent pouvoir etre explores sans casser la mise en page. */
+.admin-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Cible tactile confortable : les petits liens iconiques du pied de page
+   restent cliquables sur un ecran tactile. */
+@media (pointer: coarse) {
+  .social-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mhdp-nav-link,
+  .admin-nav-link {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+/* ---------- 2. Grands telephones (>= 360 px) ---------- */
+@media (min-width: 360px) {
+  .admin-content {
+    padding: 1.5rem 1.15rem 3rem;
+  }
+}
+
+/* ---------- 3. Petits telescopes (<= 360 px) ---------- */
+@media (max-width: 359.98px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .container,
+  .container-fluid {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .mhdp-brand-text strong {
+    font-size: 1.2rem;
+  }
+
+  .mhdp-brand-text span {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .btn {
+    padding: 0.6rem 1.1rem;
+  }
+
+  .admin-content {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .social-links-contact .social-link {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+
+  /* Les grilles de statistiques passent sur une colonne. */
+  .row > [class*='col-'] {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* ---------- 4. Tablettes portrait (>= 576 px) ---------- */
+@media (min-width: 576px) {
+  .contact-form .row {
+    --bs-gutter-y: 1rem;
+  }
+}
+
+/* ---------- 5. Tablettes paysage et petits portables (>= 768 px) ---------- */
+@media (min-width: 768px) {
+  .contact-map {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- 6. Bureau (>= 992 px) ---------- */
+@media (min-width: 992px) {
+  /* La carte retrouve une hauteur confortable sur grand ecran. */
+  .contact-map {
+    aspect-ratio: 4 / 3;
+    max-height: 460px;
+  }
+
+  .contact-map-canvas,
+  .contact-map-fallback {
+    min-height: 320px;
+  }
+}
+
+/* ---------- 7. Tablette en paysage ---------- */
+/* En paysage, une tablette dispose de peu de hauteur. La barre laterale
+   reste repliee (elle ne devient fixe qu'a partir de 992 px) : on ne lui
+   reserve donc AUCUN espace, sinon il resterait une bande vide a gauche.
+   Seules les marges internes sont reduites. */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .admin-content {
+    padding: 1.25rem 1.25rem 2.5rem;
+  }
+}
+
+/* ---------- 8. Safe-area iOS (encoches, barre d'acces) ---------- */
+/* `env()` n'est pas reconnu par les anciens navigateurs : la declaration
+   est donc precedee d'une valeur de repli (0). */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .mhdp-footer {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .admin-content {
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+  }
+
+  .admin-sidebar {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mhdp-topbar {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .mhdp-navbar {
+    padding-top: calc(0.5rem + env(safe-area-inset-top));
+  }
+}
+
+/* ---------- 9. Preferences systeme ---------- */
+/* Respect de la preference « mouvement reduit » du systeme. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Contraste accru : on renforce les bordures des champs de formulaire. */
+@media (prefers-contrast: more) {
+  .form-control,
+  .form-select {
+    border-width: 2px;
+    border-color: var(--mhdp-text-muted);
+  }
+
+  .btn {
+    border-width: 2px;
+  }
+}
+
+/* ---------- 10. Correctifs specifiques navigateur ---------- */
+
+/* Safari iOS : la barre d'URL reduit la hauteur visible. `min-height: 100vh`
+   provoque un debordement vertical ; on utilise `dvh` quand il existe. */
+@supports (min-height: 100dvh) {
+  .admin-main {
+    min-height: 100dvh;
+  }
+
+  .login-page {
+    min-height: 100dvh;
+  }
+}
+
+/* Firefox : `scrollbar-color` a besoin de `scrollbar-width` sur le meme
+   element, deja pose plus haut. On garde aussi la couleur de fond
+   transparente pour ne pas griser le canal. */
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: rgba(8, 36, 132, 0.55) transparent;
+  }
+}
+
+/* Chrome/Edge sur Windows : la barre de defilement systeme peut
+   s'appliquer sur les zones a defilement propre. */
+.admin-table-wrap,
+.admin-nav,
+.mhdp-footer-legal {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(8, 36, 132, 0.55) transparent;
+}
+
+.admin-table-wrap::-webkit-scrollbar,
+.admin-nav::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+
+.admin-table-wrap::-webkit-scrollbar-thumb,
+.admin-nav::-webkit-scrollbar-thumb {
+  background-color: rgba(8, 36, 132, 0.45);
+  border-radius: 999px;
+}
+
+.admin-table-wrap::-webkit-scrollbar-track,
+.admin-nav::-webkit-scrollbar-track {
+  background-color: transparent;
 }
