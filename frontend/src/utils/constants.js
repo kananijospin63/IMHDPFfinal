@@ -5,8 +5,65 @@ export const ORGANIZATION = {
   tagline: 'Dignité, protection et espoir pour chaque personne',
   email: 'contact@mhdp.org',
   phone: '+000 000 000 000',
-  address: 'Siège de MHDP',
+  address: 'RDC, Nord-Kivu, Goma, ULPGL',
+  // Siege de la mission (coordonnees GCJ-02) et lien de recherche cartographique.
+  mapQuery: 'ULPGL Goma, Nord-Kivu, RDC',
+  mapCoordinates: { longitude: 29.2185, latitude: -1.6795 },
 };
+
+// Réseaux sociaux officiels (couleurs de marque utilisées en fond).
+// Remplacer les URL par les comptes réels de MHDP.
+export const SOCIAL_LINKS = [
+  {
+    key: 'facebook',
+    label: 'Facebook',
+    icon: 'bi-facebook',
+    href: 'https://www.facebook.com/mhdp',
+    color: '#1877F2',
+  },
+  {
+    key: 'whatsapp',
+    label: 'WhatsApp',
+    icon: 'bi-whatsapp',
+    href: 'https://wa.me/000000000000',
+    color: '#25D366',
+  },
+  {
+    key: 'instagram',
+    label: 'Instagram',
+    icon: 'bi-instagram',
+    href: 'https://www.instagram.com/mhdp',
+    color: '#E1306C',
+  },
+  {
+    key: 'x',
+    label: 'X',
+    icon: 'bi-twitter-x',
+    href: 'https://x.com/mhdp',
+    color: '#0F1419',
+  },
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    icon: 'bi-linkedin',
+    href: 'https://www.linkedin.com/company/mhdp',
+    color: '#0A66C2',
+  },
+  {
+    key: 'youtube',
+    label: 'YouTube',
+    icon: 'bi-youtube',
+    href: 'https://www.youtube.com/@mhdp',
+    color: '#FF0000',
+  },
+  {
+    key: 'email',
+    label: 'Email',
+    icon: 'bi-envelope-fill',
+    href: `mailto:${ORGANIZATION.email}`,
+    color: '#5A6B7B',
+  },
+];
 
 export const ADMIN_ROLE_LABELS = {
   super_admin: 'Super administrateur',
@@ -17,8 +74,13 @@ export const ADMIN_ROLE_LABELS = {
 export const ADMIN_NAV_ITEMS = [
   { label: 'Tableau de bord', to: '/admin', icon: 'bi-speedometer2', end: true },
   { label: 'Publications', to: '/admin/publications', icon: 'bi-journal-text' },
-  { label: 'Messages', to: '/admin/messages', icon: 'bi-envelope' },
-  { label: 'Commentaires', to: '/admin/commentaires', icon: 'bi-chat-left-text' },
+  { label: 'Messages', to: '/admin/messages', icon: 'bi-envelope', badge: 'messages' },
+  {
+    label: 'Commentaires',
+    to: '/admin/commentaires',
+    icon: 'bi-chat-left-text',
+    badge: 'commentaires',
+  },
   { label: 'Agents', to: '/admin/agents', icon: 'bi-person-badge' },
   { label: 'Cartes de service', to: '/admin/cartes-service', icon: 'bi-credit-card-2-front' },
   { label: 'Membres', to: '/admin/membres', icon: 'bi-people' },

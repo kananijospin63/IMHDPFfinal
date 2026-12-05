@@ -9,7 +9,7 @@ import {
 } from '../../services/adminService.js';
 import { resolveAssetUrl } from '../../services/api.js';
 import { PUBLICATION_STATUS_OPTIONS } from '../../utils/constants.js';
-import { formatDate } from '../../utils/format.js';
+import { formatDate, truncate } from '../../utils/format.js';
 import AdminPageHeader from '../../components/admin/AdminPageHeader.jsx';
 import AdminToolbar from '../../components/admin/AdminToolbar.jsx';
 import AdminAlert from '../../components/admin/AdminAlert.jsx';
@@ -17,6 +17,7 @@ import AdminPagination from '../../components/admin/AdminPagination.jsx';
 import DataTable from '../../components/admin/DataTable.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
 import ConfirmDialog from '../../components/admin/ConfirmDialog.jsx';
+import DataExportButtons from '../../components/admin/DataExportButtons.jsx';
 
 export default function PublicationsPage() {
   const navigate = useNavigate();
@@ -65,6 +66,21 @@ export default function PublicationsPage() {
       setDeleting(false);
     }
   };
+
+  const exportColumns = [
+    { header: 'Titre', value: (row) => row.titre },
+    { header: 'Catégorie', value: (row) => row.categorie },
+    { header: 'Résumé', value: (row) => row.resume || truncate(row.contenu, 300) },
+    {
+      header: 'Statut',
+      value: (row) =>
+        PUBLICATION_STATUS_OPTIONS.find((o) => o.value === row.statut)?.label || row.statut,
+    },
+    { header: 'Date de publication', value: (row) => (row.datePublication ? formatDate(row.datePublication) : '') },
+    { header: 'Auteur', value: (row) => row.auteur || '' },
+    { header: 'Vues', value: (row) => row.vues },
+    { header: 'Créée le', value: (row) => formatDate(row.createdAt) },
+  ];
 
   const columns = [
     {
@@ -158,10 +174,19 @@ export default function PublicationsPage() {
         title="Publications"
         description="Actualités, communiqués et projets affichés sur le site public."
         actions={
-          <Link to="/admin/publications/nouvelle" className="btn btn-mhdp-primary">
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nouvelle publication
-          </Link>
+          <>
+            <DataExportButtons
+              filename="mhdp-publications"
+              title="Publications"
+              columns={exportColumns}
+              getRows={() => list.fetchAllRows()}
+              onError={(message) => setFeedback({ tone: 'danger', message })}
+            />
+            <Link to="/admin/publications/nouvelle" className="btn btn-mhdp-primary">
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nouvelle publication
+            </Link>
+          </>
         }
       />
 

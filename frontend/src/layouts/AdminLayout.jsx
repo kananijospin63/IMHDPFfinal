@@ -3,14 +3,23 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import logo from '../assets/images/logo.jpg';
 import useAuth from '../hooks/useAuth.js';
+import useAdminBadges from '../hooks/useAdminBadges.js';
 import AdminAvatar from '../components/admin/AdminAvatar.jsx';
 import { ADMIN_NAV_ITEMS, ADMIN_ROLE_LABELS, ORGANIZATION } from '../utils/constants.js';
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { admin, logout } = useAuth();
+  const badges = useAdminBadges();
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Compteur rouge par entree du menu (messages non lus, commentaires a moderer).
+  const badgeFor = (item) => {
+    if (item.badge === 'messages') return badges.messages;
+    if (item.badge === 'commentaires') return badges.commentaires;
+    return 0;
+  };
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -68,21 +77,35 @@ export default function AdminLayout() {
             >
               <i className={`bi ${item.icon}`} aria-hidden="true" />
               <span>{item.label}</span>
+              {badgeFor(item) > 0 && (
+                <span
+                  className="admin-nav-badge"
+                  aria-label={`${badgeFor(item)} en attente`}
+                  title={`${badgeFor(item)} en attente`}
+                >
+                  {badgeFor(item) > 99 ? '99+' : badgeFor(item)}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
 
         <div className="admin-sidebar-footer">
-          <div className="d-flex align-items-center gap-2 mb-3">
+          <Link
+            to="/admin/profil"
+            className="d-flex align-items-center gap-2 mb-3 text-decoration-none admin-profil-link"
+            title="Voir et modifier mon profil"
+          >
             <AdminAvatar admin={admin} />
-            <span className="text-truncate">
+            <span className="text-truncate flex-grow-1">
               <strong className="d-block text-white small text-truncate">{admin?.nom}</strong>
               <small style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.72rem' }}>
                 {ADMIN_ROLE_LABELS[admin?.role] || admin?.role}
               </small>
             </span>
-          </div>
-          <button type="button" className="btn btn-sm btn-outline-light w-100" onClick={handleLogout}>
+            <i className="bi bi-gear-fill text-white-50" aria-hidden="true" />
+          </Link>
+          <button type="button" className="btn btn-sm btn-deconnexion w-100" onClick={handleLogout}>
             <i className="bi bi-box-arrow-right me-2" aria-hidden="true" />
             Se déconnecter
           </button>
@@ -113,10 +136,14 @@ export default function AdminLayout() {
                 <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
                 Voir le site
               </Link>
-              <span className="d-none d-md-inline-flex align-items-center gap-2">
+              <Link
+                to="/admin/profil"
+                className="d-none d-md-inline-flex align-items-center gap-2 text-decoration-none"
+                title="Voir et modifier mon profil"
+              >
                 <AdminAvatar admin={admin} size="sm" />
-                <span className="small text-mhdp-muted">{admin?.email}</span>
-              </span>
+                <span className="small">{admin?.email}</span>
+              </Link>
             </div>
           </div>
         </header>

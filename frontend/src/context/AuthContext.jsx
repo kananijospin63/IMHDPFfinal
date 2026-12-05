@@ -55,9 +55,16 @@ export function AuthProvider({ children }) {
     setAdmin(null);
   }, []);
 
+  // Recharge le profil depuis l'API (apres modification nom/email/photo).
+  const refresh = useCallback(async () => {
+    const profile = await authService.getMe();
+    setAdmin(profile);
+    return profile;
+  }, []);
+
   const value = useMemo(
-    () => ({ admin, loading, isAuthenticated: Boolean(admin), login, logout }),
-    [admin, loading, login, logout]
+    () => ({ admin, loading, isAuthenticated: Boolean(admin), login, logout, refresh }),
+    [admin, loading, login, logout, refresh]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

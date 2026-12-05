@@ -19,6 +19,7 @@
     "db:seed": "sequelize-cli db:seed:all",
     "db:seed:undo": "sequelize-cli db:seed:undo:all",
     "admin:reset": "node src/scripts/reset-admin.js",
+    "db:seed:agents": "node src/scripts/seed-agents.js",
     "test": "node tests/run-all.mjs",
     "test:security": "node tests/verify-security.mjs",
     "test:admin": "node tests/verify-admin-api.mjs",

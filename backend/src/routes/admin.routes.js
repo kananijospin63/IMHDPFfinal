@@ -5,6 +5,7 @@ import { uploadImage } from '../middlewares/upload.middleware.js';
 import { ADMIN_ROLES } from '../constants/roles.js';
 
 import { getStats } from '../controllers/admin/dashboard.controller.js';
+import * as profileController from '../controllers/admin/profile.controller.js';
 import * as publicationController from '../controllers/admin/publication.controller.js';
 import * as messageController from '../controllers/admin/message.controller.js';
 import * as commentController from '../controllers/admin/comment.controller.js';
@@ -24,6 +25,11 @@ router.use(authenticate);
 
 // --- Tableau de bord ---
 router.get('/dashboard', getStats);
+
+// --- Profil de l'administrateur connecte ---
+router.get('/profil', profileController.getProfile);
+router.put('/profil', uploadImage, profileController.updateProfile);
+router.patch('/profil/mot-de-passe', profileController.changePassword);
 
 // --- Publications (upload d'image de couverture) ---
 router.get('/publications', publicationController.listPublications);

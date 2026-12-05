@@ -13,6 +13,7 @@ import AdminPagination from '../../components/admin/AdminPagination.jsx';
 import DataTable from '../../components/admin/DataTable.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
 import ConfirmDialog from '../../components/admin/ConfirmDialog.jsx';
+import DataExportButtons from '../../components/admin/DataExportButtons.jsx';
 
 export default function AgentsPage() {
   const list = useAdminList(listAgents, { recherche: '', statut: '' });
@@ -38,6 +39,23 @@ export default function AgentsPage() {
       setDeleting(false);
     }
   };
+
+  const exportColumns = [
+    { header: 'Matricule', value: (row) => row.matricule },
+    { header: 'Nom', value: (row) => row.nom },
+    { header: 'Prénom', value: (row) => row.prenom },
+    { header: 'Fonction', value: (row) => row.fonction || '' },
+    { header: 'Service', value: (row) => row.service || '' },
+    { header: 'Email', value: (row) => row.email || '' },
+    { header: 'Téléphone', value: (row) => row.telephone || '' },
+    { header: 'Date d\'embauche', value: (row) => (row.dateEmbauche ? formatDate(row.dateEmbauche) : '') },
+    {
+      header: 'Statut',
+      value: (row) => PERSON_STATUS_OPTIONS.find((o) => o.value === row.statut)?.label || row.statut,
+    },
+    { header: 'Cartes', value: (row) => (row.cartes || []).map((c) => c.numeroCarte).join(', ') },
+    { header: 'Biographie', value: (row) => row.bio || '' },
+  ];
 
   const columns = [
     {
@@ -143,10 +161,19 @@ export default function AgentsPage() {
         title="Agents"
         description="Fiches des agents de la mission et de leurs cartes de service."
         actions={
-          <Link to="/admin/agents/nouveau" className="btn btn-mhdp-primary">
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nouvel agent
-          </Link>
+          <>
+            <DataExportButtons
+              filename="mhdp-agents"
+              title="Agents"
+              columns={exportColumns}
+              getRows={() => list.fetchAllRows()}
+              onError={(message) => setFeedback({ tone: 'danger', message })}
+            />
+            <Link to="/admin/agents/nouveau" className="btn btn-mhdp-primary">
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nouvel agent
+            </Link>
+          </>
         }
       />
 

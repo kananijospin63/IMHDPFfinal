@@ -12,6 +12,7 @@ import AdminPagination from '../../components/admin/AdminPagination.jsx';
 import DataTable from '../../components/admin/DataTable.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
 import ConfirmDialog from '../../components/admin/ConfirmDialog.jsx';
+import DataExportButtons from '../../components/admin/DataExportButtons.jsx';
 
 export default function MessagesPage() {
   const list = useAdminList(listMessages, { recherche: '', statut: '' });
@@ -49,13 +50,30 @@ export default function MessagesPage() {
     }
   };
 
+  const exportColumns = [
+    { header: 'Nom', value: (row) => row.nom },
+    { header: 'Email', value: (row) => row.email },
+    { header: 'Sujet', value: (row) => row.sujet || '(Sans sujet)' },
+    { header: 'Message', value: (row) => row.message || row.contenu },
+    {
+      header: 'Statut',
+      value: (row) => MESSAGE_STATUS_OPTIONS.find((o) => o.value === row.statut)?.label || row.statut,
+    },
+    { header: 'Reçu le', value: (row) => formatDateTime(row.createdAt) },
+  ];
+
   const columns = [
     {
       key: 'expediteur',
       header: 'Expéditeur',
       render: (row) => (
         <span className="min-w-0">
-          <span className="admin-table-title">{row.nom}</span>
+          <span className="admin-table-title">
+            {row.statut === 'nouveau' && (
+              <span className="unread-dot" title="Non lu" aria-label="Non lu" />
+            )}
+            {row.nom}
+          </span>
           <span className="admin-table-meta">{row.email}</span>
         </span>
       ),
@@ -126,6 +144,15 @@ export default function MessagesPage() {
         eyebrow="Communication"
         title="Messages"
         description="Messages envoyés depuis le formulaire de contact du site public."
+        actions={
+          <DataExportButtons
+            filename="mhdp-messages"
+            title="Messages reçus"
+            columns={exportColumns}
+            getRows={() => list.fetchAllRows()}
+            onError={(message) => setFeedback({ tone: 'danger', message })}
+          />
+        }
       />
 
       {feedback && (

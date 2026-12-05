@@ -50,6 +50,28 @@ export default function useAdminList(loader, initialParams = {}, { defaultLimit 
 
   const reload = useCallback(() => setReloadKey((key) => key + 1), []);
 
+  /**
+   * Charge l'integralite de la liste (toutes les pages) pour les exports.
+   * L'API plafonne `limit` a 50 : on enchaine les pages jusqu'a epuisement.
+   */
+  const fetchAllRows = useCallback(async () => {
+    const LIMIT = 50;
+    const collected = [];
+    let currentPage = 1;
+    let totalPages = 1;
+
+    do {
+      // eslint-disable-next-line no-await-in-loop
+      const result = await loader({ ...params, page: currentPage, limit: LIMIT });
+      collected.push(...(result.data || []));
+      totalPages = result.meta?.totalPages || 1;
+      currentPage += 1;
+    } while (currentPage <= totalPages && currentPage <= 200);
+
+    return collected;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(params), loader]);
+
   return {
     ...state,
     page,
@@ -57,6 +79,7 @@ export default function useAdminList(loader, initialParams = {}, { defaultLimit 
     setPage,
     setFilters,
     reload,
+    fetchAllRows,
     totalPages: state.meta?.totalPages || 1,
     total: state.meta?.total || 0,
   };

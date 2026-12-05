@@ -16,6 +16,7 @@ import AdminPagination from '../../components/admin/AdminPagination.jsx';
 import DataTable from '../../components/admin/DataTable.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
 import ConfirmDialog from '../../components/admin/ConfirmDialog.jsx';
+import DataExportButtons from '../../components/admin/DataExportButtons.jsx';
 
 export default function CommentairesPage() {
   const list = useAdminList(listCommentaires, { recherche: '', statut: 'en_attente' });
@@ -60,6 +61,19 @@ export default function CommentairesPage() {
       setDeleting(false);
     }
   };
+
+  const exportColumns = [
+    { header: 'Nom', value: (row) => row.nom },
+    { header: 'Email', value: (row) => row.email },
+    { header: 'Commentaire', value: (row) => row.contenu },
+    { header: 'Publication', value: (row) => row.publication?.titre || '' },
+    {
+      header: 'Statut',
+      value: (row) =>
+        COMMENT_STATUS_OPTIONS.find((o) => o.value === row.statut)?.label || row.statut,
+    },
+    { header: 'Déposé le', value: (row) => formatDateTime(row.createdAt) },
+  ];
 
   const columns = [
     {
@@ -155,6 +169,15 @@ export default function CommentairesPage() {
         eyebrow="Communication"
         title="Commentaires"
         description="Commentaires déposés sous les publications. Ils n’apparaissent sur le site public qu’après approbation."
+        actions={
+          <DataExportButtons
+            filename="mhdp-commentaires"
+            title="Commentaires"
+            columns={exportColumns}
+            getRows={() => list.fetchAllRows()}
+            onError={(message) => setFeedback({ tone: 'danger', message })}
+          />
+        }
       />
 
       {feedback && (

@@ -52,6 +52,10 @@ AdminUser.init(
       allowNull: false,
       defaultValue: true,
     },
+    photo: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+    },
     derniereConnexion: {
       type: DataTypes.DATE,
       allowNull: true,

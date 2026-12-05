@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../../assets/images/logo.jpg';
 import { FOOTER_LINKS, ORGANIZATION } from '../../utils/constants.js';
+import SocialLinks from './SocialLinks.jsx';
 
 export default function PublicFooter() {
   const scrollToTop = () => {
@@ -27,7 +28,8 @@ export default function PublicFooter() {
                 {ORGANIZATION.tagline}. Nous agissons pour la protection des personnes vulnérables
                 et la promotion de la dignité humaine.
               </p>
-              <Link to="/admin/connexion" className="small">
+              <SocialLinks />
+              <Link to="/admin/connexion" className="small d-inline-flex align-items-center mt-3">
                 <i className="bi bi-shield-lock me-2" aria-hidden="true" />
                 Espace administration
               </Link>

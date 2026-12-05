@@ -9,6 +9,44 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---------- Barre de defilement ---------- */
+/* Piste invisible, pouce bleu nuit arrondi et sans fleches : le defilement
+   reste possible mais discret, sur tout le site (Firefox puis WebKit). */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(8, 36, 132, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+  border: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(8, 36, 132, 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(8, 36, 132, 0.75);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 body {
   margin: 0;
   font-family: var(--mhdp-font);
@@ -216,7 +254,7 @@ a {
   width: 60px;
   height: 60px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--mhdp-blue), #2f7bf7);
+  background: linear-gradient(135deg, #082484, #082484);
   color: #fff;
   display: grid;
   place-items: center;
@@ -384,7 +422,7 @@ a {
 .mhdp-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(140deg, #082484 0%, #10382e 55%, #12453a 100%);
+  background: linear-gradient(140deg, #082484 0%, #082484 100%);
   color: #fff;
 }
 
@@ -709,7 +747,7 @@ a {
   position: relative;
   overflow: hidden;
   padding: 3rem;
-  background: linear-gradient(150deg, #082484 0%, #10382e 55%, #144a3c 100%);
+  background: linear-gradient(150deg, #082484 0%, #082484 100%);
 }
 
 .login-aside::after {
@@ -786,8 +824,20 @@ a {
   position: sticky;
   top: 0;
   z-index: 1020;
-  background-color: #fff;
-  border-bottom: 1px solid var(--mhdp-border);
+  background-color: var(--mhdp-bg-dark);
+  color: #fff;
+  border-bottom: 0;
+  box-shadow: 0 4px 14px rgba(8, 36, 132, 0.22);
+}
+
+/* Les liens de la barre (Voir le site, email) restent lisibles sur le bleu. */
+.admin-topbar .text-mhdp-muted,
+.admin-topbar .small {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.admin-topbar a:hover {
+  color: #fff !important;
 }
 
 .admin-content {
@@ -840,13 +890,56 @@ a {
 
 .admin-nav-badge {
   margin-left: auto;
-  padding: 0.15rem 0.4rem;
+  min-width: 22px;
+  padding: 0.1rem 0.42rem;
   border-radius: 999px;
-  background-color: rgba(213, 168, 75, 0.18);
-  color: var(--mhdp-gold);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  background-color: #e11d1d;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: 0;
+  box-shadow: 0 0 0 2px rgba(225, 29, 29, 0.25);
+}
+
+/* Compteur plus discret quand le lien est deja actif. */
+.admin-nav-link.is-active .admin-nav-badge {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Bouton « Se deconnecter » : rouge vif. */
+.btn-deconnexion {
+  background-color: #d31212;
+  border: 1px solid #d31212;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-deconnexion:hover,
+.btn-deconnexion:focus {
+  background-color: #b30d0d;
+  border-color: #b30d0d;
+  color: #fff;
+}
+
+.btn-deconnexion:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(211, 18, 18, 0.45);
+}
+
+/* Sur fond bleu nuit (entete de la page profil), le bouton garde un liseré
+   clair et une ombre portee pour rester lisible. */
+.profil-hero .btn-deconnexion {
+  background-color: #e01b1b;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.profil-hero .btn-deconnexion:hover,
+.profil-hero .btn-deconnexion:focus {
+  background-color: #ff2626;
+  border-color: #fff;
+  color: #fff;
 }
 
 .admin-sidebar-footer {
@@ -906,7 +999,7 @@ a {
   position: relative;
   overflow: hidden;
   padding: 3rem 0 3.25rem;
-  background: linear-gradient(140deg, #082484 0%, #10382e 55%, #12453a 100%);
+  background: linear-gradient(140deg, #082484 0%, #082484 100%);
   color: #fff;
 }
 
@@ -1026,7 +1119,7 @@ a {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--mhdp-blue), #2f7bf7);
+  background: linear-gradient(135deg, #082484, #082484);
   color: #fff;
   font-weight: 700;
   font-size: 1.45rem;
@@ -1616,7 +1709,7 @@ a {
   padding: 1.4rem;
   border-radius: 16px;
   color: #fff;
-  background: linear-gradient(135deg, var(--mhdp-bg-dark) 0%, #123a30 55%, #1d60f1 140%);
+  background: linear-gradient(135deg, #082484 0%, #082484 100%);
   overflow: hidden;
 }
 
@@ -1874,7 +1967,7 @@ a {
   padding: 5mm 5.5mm;
   background:
     radial-gradient(circle at 88% 118%, rgba(213, 168, 75, 0.42) 0%, rgba(213, 168, 75, 0) 46%),
-    linear-gradient(135deg, #082484 0%, #123a30 58%, #1d60f1 165%);
+    linear-gradient(135deg, #082484 0%, #082484 100%);
 }
 
 .card-print-front::before {
@@ -2415,7 +2508,7 @@ a {
   .card-print-front {
     background:
       radial-gradient(circle at 88% 118%, rgba(213, 168, 75, 0.42) 0%, rgba(213, 168, 75, 0) 46%),
-      linear-gradient(135deg, #082484 0%, #123a30 58%, #1d60f1 165%) !important;
+      linear-gradient(135deg, #082484 0%, #082484 100%) !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -2694,7 +2787,7 @@ a {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--mhdp-blue), #2f7bf7);
+  background: linear-gradient(135deg, #082484, #082484);
   color: #fff;
   font-weight: 700;
   font-size: 0.85rem;
@@ -2796,4 +2889,298 @@ a {
   .admin-moderate-strip .btn {
     width: 100%;
   }
+}
+
+/* ---------- Reseaux sociaux ---------- */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background-color: var(--social-color, var(--mhdp-blue));
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--mhdp-gold);
+  outline-offset: 2px;
+}
+
+/* Pied de page : icones plus compactes sur fond bleu nuit. */
+.social-links-footer .social-link {
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+}
+
+.social-links-contact .social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 16px rgba(11, 28, 45, 0.14);
+}
+
+/* ---------- Carte de localisation (contact) ---------- */
+.contact-map {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--mhdp-border);
+  box-shadow: 0 10px 26px rgba(11, 28, 45, 0.1);
+  background-color: var(--mhdp-bg-light);
+  aspect-ratio: 16 / 10;
+}
+
+.contact-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: block;
+}
+
+.contact-map-erreur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--mhdp-text-muted);
+  font-size: 0.82rem;
+}
+
+/* Repli statique quand la cle cartographique n'est pas configuree. */
+.contact-map-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: linear-gradient(140deg, #082484 0%, #082484 100%);
+  color: #fff;
+}
+
+.contact-map-fallback .bi {
+  font-size: 2rem;
+  color: var(--mhdp-gold);
+}
+
+.contact-map-fallback code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* ---------- Boutons d'export (Excel / PDF) ---------- */
+.admin-export-group {
+  display: inline-flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  background-color: #fff;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-export .bi {
+  font-size: 1rem;
+}
+
+.btn-export-excel {
+  border-color: #1d6f42;
+  color: #1d6f42;
+}
+
+.btn-export-excel:hover:not(:disabled) {
+  background-color: #1d6f42;
+  color: #fff;
+}
+
+.btn-export-pdf {
+  border-color: #c62222;
+  color: #c62222;
+}
+
+.btn-export-pdf:hover:not(:disabled) {
+  background-color: #c62222;
+  color: #fff;
+}
+
+.btn-export:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.spin {
+  animation: mhdp-spin 0.9s linear infinite;
+}
+
+@keyframes mhdp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Profil administrateur ---------- */
+.profil-card {
+  background-color: #fff;
+  border: 1px solid var(--mhdp-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 22px rgba(11, 28, 45, 0.06);
+}
+
+.profil-avatar {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--mhdp-bg-light);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(8, 36, 132, 0.18);
+}
+
+.profil-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profil-avatar-initiales {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--mhdp-bg-dark);
+}
+
+.profil-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
+.profil-meta dt {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mhdp-text-muted);
+  font-weight: 600;
+}
+
+.profil-meta dd {
+  margin-bottom: 0.85rem;
+  font-weight: 600;
+}
+
+.profil-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mhdp-bg-dark);
+  margin-bottom: 1rem;
+}
+
+.profil-section-title .bi {
+  font-size: 1.1rem;
+}
+
+/* Entete de la page profil : meme bleu que le reste de l'administration. */
+.profil-hero {
+  background: linear-gradient(135deg, #082484 0%, #082484 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profil-hero h1 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.profil-hero p {
+  margin: 0.15rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+}
+
+/* Point rouge signalant un message non lu dans la liste. */
+.unread-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background-color: #e11d1d;
+  vertical-align: middle;
+  box-shadow: 0 0 0 2px rgba(225, 29, 29, 0.2);
+}
+
+/* Lien profil dans la barre laterale. */
+.admin-profil-link {
+  padding: 0.4rem 0.45rem;
+  border-radius: 10px;
+  transition: background-color 0.18s ease;
+}
+
+.admin-profil-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-profil-link:hover strong {
+  color: #fff;
 }

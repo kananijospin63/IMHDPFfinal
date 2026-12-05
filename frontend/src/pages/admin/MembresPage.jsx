@@ -13,6 +13,7 @@ import AdminPagination from '../../components/admin/AdminPagination.jsx';
 import DataTable from '../../components/admin/DataTable.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
 import ConfirmDialog from '../../components/admin/ConfirmDialog.jsx';
+import DataExportButtons from '../../components/admin/DataExportButtons.jsx';
 
 export default function MembresPage() {
   const list = useAdminList(listMembres, { recherche: '', statut: '' });
@@ -38,6 +39,22 @@ export default function MembresPage() {
       setDeleting(false);
     }
   };
+
+  const exportColumns = [
+    { header: 'Matricule', value: (row) => row.matricule },
+    { header: 'Nom', value: (row) => row.nom },
+    { header: 'Prénom', value: (row) => row.prenom },
+    { header: 'Qualité', value: (row) => row.qualite || '' },
+    { header: 'Email', value: (row) => row.email || '' },
+    { header: 'Téléphone', value: (row) => row.telephone || '' },
+    { header: 'Adresse', value: (row) => row.adresse || '' },
+    { header: 'Date d\'adhésion', value: (row) => (row.dateAdhesion ? formatDate(row.dateAdhesion) : '') },
+    {
+      header: 'Statut',
+      value: (row) => PERSON_STATUS_OPTIONS.find((o) => o.value === row.statut)?.label || row.statut,
+    },
+    { header: 'Cartes', value: (row) => (row.cartes || []).map((c) => c.numeroCarte).join(', ') },
+  ];
 
   const columns = [
     {
@@ -138,10 +155,19 @@ export default function MembresPage() {
         title="Membres"
         description="Fiches des membres de la mission et de leurs cartes."
         actions={
-          <Link to="/admin/membres/nouveau" className="btn btn-mhdp-primary">
-            <i className="bi bi-plus-lg me-2" aria-hidden="true" />
-            Nouveau membre
-          </Link>
+          <>
+            <DataExportButtons
+              filename="mhdp-membres"
+              title="Membres"
+              columns={exportColumns}
+              getRows={() => list.fetchAllRows()}
+              onError={(message) => setFeedback({ tone: 'danger', message })}
+            />
+            <Link to="/admin/membres/nouveau" className="btn btn-mhdp-primary">
+              <i className="bi bi-plus-lg me-2" aria-hidden="true" />
+              Nouveau membre
+            </Link>
+          </>
         }
       />
 

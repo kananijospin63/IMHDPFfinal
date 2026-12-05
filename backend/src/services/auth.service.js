@@ -44,3 +44,47 @@ export async function getProfile(adminId) {
   }
   return admin.toJSON();
 }
+
+/**
+ * Met a jour le profil (nom, email, photo). L'email doit rester unique.
+ * `photo` est un chemin public renvoye par le middleware d'upload.
+ */
+export async function updateProfile(adminId, { nom, email, photo }) {
+  const admin = await AdminUser.findByPk(adminId);
+  if (!admin || !admin.actif) {
+    throw ApiError.unauthorized('Compte introuvable ou désactivé.');
+  }
+
+  if (email !== admin.email) {
+    const existant = await AdminUser.findOne({ where: { email } });
+    if (existant && existant.id !== admin.id) {
+      throw ApiError.conflict('Cette adresse email est déjà utilisée par un autre compte.');
+    }
+  }
+
+  const updates = { nom, email };
+  if (photo !== undefined) updates.photo = photo;
+
+  await admin.update(updates);
+  return admin.toJSON();
+}
+
+/** Change le mot de passe apres verification de l'ancien. */
+export async function changePassword(adminId, { ancien, nouveau }) {
+  const admin = await AdminUser.findByPk(adminId);
+  if (!admin || !admin.actif) {
+    throw ApiError.unauthorized('Compte introuvable ou désactivé.');
+  }
+
+  const valide = await bcrypt.compare(ancien, admin.motDePasse);
+  if (!valide) {
+    throw ApiError.unprocessable('Mot de passe actuel incorrect.', [
+      { field: 'ancienMotDePasse', message: 'Mot de passe actuel incorrect.' },
+    ]);
+  }
+
+  const hash = await bcrypt.hash(nouveau, env.security.bcryptSaltRounds);
+  await admin.update({ motDePasse: hash });
+
+  return { message: 'Mot de passe mis à jour.' };
+}
