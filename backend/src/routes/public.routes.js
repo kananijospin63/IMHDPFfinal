@@ -9,6 +9,7 @@ import { createContactMessage } from '../controllers/contact.controller.js';
 import { createComment, listComments } from '../controllers/comment.controller.js';
 import { listAgents, listMembres } from '../controllers/directory.controller.js';
 import { verifyCard } from '../controllers/verification.controller.js';
+import { getStaticMap } from '../controllers/map.controller.js';
 import { createRateLimiter } from '../middlewares/rate-limit.middleware.js';
 
 const router = Router();
@@ -38,6 +39,9 @@ router.post('/publications/:slug/commentaires', commentRateLimit, createComment)
 
 router.get('/agents', listAgents);
 router.get('/membres', listMembres);
+
+// Carte statique du siege (Goma / ULPGL). La cle AMap reste cote backend.
+router.get('/carte', getStaticMap);
 
 router.get('/verify/:token', verifyCard);
 

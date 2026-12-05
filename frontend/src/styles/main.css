@@ -265,14 +265,16 @@ a {
   border: 1px solid rgba(8, 36, 132, 0.1);
 }
 
-/* Le logo (lg.jpeg) n'est pas modifie : on l'affiche entierement, mis a
-   l'echelle dans le cadre, sans jamais le rogner ni le deformer. */
+/* Logo de marque : `logo-mhdp.png` (genere depuis lg.jpeg, fond noir
+   remplace par le bleu de marque rgb(8,36,132), pave et embleme intacts).
+   On l'affiche entierement, mis a l'echelle dans le cadre, sans jamais le
+   rogner ni le deformer. */
 .mhdp-brand-logo {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
-  padding: 2px;
+  padding: 0;
   display: block;
 }
 
@@ -3092,11 +3094,11 @@ a {
 }
 
 .social-links-contact .social-link {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  font-size: 1.35rem;
-  box-shadow: 0 6px 16px rgba(11, 28, 45, 0.14);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(11, 28, 45, 0.12);
 }
 
 /* Zone reseaux sociaux de la page contact : bien visible sous le formulaire. */
@@ -3131,6 +3133,9 @@ a {
   height: 100%;
   min-height: 280px;
   display: block;
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--mhdp-bg-light);
 }
 
 .contact-map-erreur {
@@ -3145,57 +3150,82 @@ a {
   font-size: 0.82rem;
 }
 
-/* Repli statique quand la cle cartographique n'est pas configuree.
-   Un fond quadrille evoque une carte sans imposer de fond d'image externe. */
-.contact-map-fallback {
+/* Plan local affiche tant que la carte AMap n'est pas disponible.
+   Rendu vectoriel (aucune tuile externe) : le bloc reste lisible et
+   jamais vide, meme sans cle cartographique configuree. */
+.contact-map-plan {
   position: relative;
   width: 100%;
   height: 100%;
   min-height: 280px;
+  overflow: hidden;
+  background-color: #eef0e8;
+}
+
+.contact-map-plan > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.contact-map-plan-tag {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.86);
+  color: var(--mhdp-text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-map-plan-card {
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px rgba(11, 28, 45, 0.16);
+}
+
+.contact-map-plan-card > .bi {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  color: var(--mhdp-bg-dark);
+}
+
+.contact-map-plan-texte {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  text-align: center;
-  background-color: #0b2f86;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 42px 42px;
-  color: #fff;
+  min-width: 0;
+  line-height: 1.25;
 }
 
-.contact-map-fallback-pins {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+.contact-map-plan-texte strong {
+  font-size: 0.92rem;
+  color: var(--mhdp-text);
 }
 
-.contact-map-fallback .bi {
-  font-size: 1.6rem;
-  color: var(--mhdp-gold);
+.contact-map-plan-texte small {
+  font-size: 0.78rem;
+  color: var(--mhdp-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.contact-map-fallback-pins .bi {
-  font-size: 1.5rem;
-  color: var(--mhdp-gold);
-}
-
-.contact-map-fallback strong {
-  font-size: 1.05rem;
-}
-
-.contact-map-fallback code {
-  padding: 0.05rem 0.3rem;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #fff;
+.contact-map-plan-lien {
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* ---------- Boutons d'export (Excel / PDF) ---------- */
