@@ -16,7 +16,8 @@ const MIME_TO_EXTENSION = {
 
 export const ALLOWED_IMAGE_MIME_TYPES = Object.keys(MIME_TO_EXTENSION);
 
-const uploadRoot = path.join(env.backendRoot, env.upload.dir);
+// `resolve` accepte aussi un chemin absolu (disque persistant Render).
+const uploadRoot = path.resolve(env.backendRoot, env.upload.dir);
 
 function ensureUploadDirectory() {
   fs.mkdirSync(uploadRoot, { recursive: true });

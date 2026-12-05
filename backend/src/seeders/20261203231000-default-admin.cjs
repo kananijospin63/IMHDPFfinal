@@ -17,8 +17,15 @@ module.exports = {
       return;
     }
 
+    if (motDePasse.length < 4) {
+      throw new Error('ADMIN_PASSWORD doit contenir au moins 4 caractères.');
+    }
+
     if (motDePasse.length < 10) {
-      throw new Error('ADMIN_PASSWORD doit contenir au moins 10 caractères.');
+      console.warn(
+        '[seed] ADMIN_PASSWORD fait moins de 10 caractères : mot de passe faible, ' +
+          'à changer avant la mise en production.'
+      );
     }
 
     const existant = await queryInterface.sequelize.query(

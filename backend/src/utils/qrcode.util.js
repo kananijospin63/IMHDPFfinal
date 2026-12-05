@@ -10,7 +10,7 @@ import { ApiError } from '../utils/http.js';
 const QR_SIZE = 512;
 const TOKEN_PATTERN = /^[a-f0-9]{64}$/;
 
-const qrcodeRoot = path.join(env.backendRoot, env.qrcode.dir);
+const qrcodeRoot = path.resolve(env.backendRoot, env.qrcode.dir);
 
 /** Jeton opaque de 64 caractères hexadécimaux (256 bits d'entropie). */
 export function generateCardToken() {

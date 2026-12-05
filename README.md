@@ -57,5 +57,14 @@ npm run build             # build de production
 
 Détail des suites, variables et principes : [`backend/tests/README.md`](backend/tests/README.md).
 
+## Déploiement
+
+Mise en ligne : **Neon** (PostgreSQL) + **Render** (API) + **Vercel** (frontend).
+Guide complet, variables d'environnement et checklist : [`DEPLOYMENT.md`](DEPLOYMENT.md).
+
+- `render.yaml` : blueprint de l'API (build, migrations, seeder).
+- `frontend/vercel.json` : build Vite + réécriture SPA.
+- Réinitialiser l'admin : `cd backend && npm run admin:reset`.
+
 ## Documentation
 Voir le dossier [`docs/`](docs/), en commençant par [01 - Présentation](docs/01-PRESENTATION-PROJET.md).

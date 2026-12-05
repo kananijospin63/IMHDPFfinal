@@ -3,7 +3,19 @@ import axios from 'axios';
 
 const TOKEN_STORAGE_KEY = 'mhdp_admin_token';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// En production (Vercel), VITE_API_URL doit pointer vers l'API Render.
+// Sans cette variable, les requetes partiraient sur /api du domaine Vercel (404).
+const configuredBaseUrl = (import.meta.env.VITE_API_URL || '').trim();
+
+if (!configuredBaseUrl && !import.meta.env.DEV) {
+  console.error(
+    '[api] VITE_API_URL est absent : definissez-le dans Vercel ' +
+      '(Settings > Environment Variables) puis redeployez.'
+  );
+}
+
+const API_BASE_URL =
+  configuredBaseUrl || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
 
 /**
  * Origine du serveur (sans le préfixe /api) : sert à construire les URL absolues

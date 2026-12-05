@@ -1,0 +1,201 @@
+# Deploiement MHDP — Neon + Render + Vercel
+
+Architecture cible :
+
+```
+Navigateur  →  Vercel (frontend React/Vite)  →  Render (API Express)  →  Neon (PostgreSQL)
+```
+
+| Element | Hebergeur | Role |
+|---|---|---|
+| Base de donnees | **Neon** | PostgreSQL manage, TLS obligatoire |
+| API | **Render** | `backend/` (Node 22, Express, Sequelize) |
+| Site public + admin | **Vercel** | `frontend/` (build Vite statique) |
+
+Fichiers deja prepares dans le depot :
+
+- `render.yaml` : blueprint Render (build, migrations, seeder, variables).
+- `frontend/vercel.json` : build Vite + reecriture SPA (React Router).
+- `backend/.env.example` : toutes les variables, dont `DATABASE_URL`.
+- `backend/src/scripts/reset-admin.js` : reinitialisation du compte admin.
+
+---
+
+## 1. Neon (base de donnees)
+
+1. Creer un compte sur <https://neon.tech> puis **New Project**.
+2. Choisir la region la plus proche des utilisateurs (ex. **AWS eu-central-1 / Frankfurt**),
+   PostgreSQL 16, et nommer la base `mhdp` (ou garder `neondb`).
+3. Dans **Dashboard > Connection Details**, copier la chaine **Pooled connection** :
+
+   ```
+   postgresql://<user>:<password>@ep-xxxx-pooler.eu-central-1.aws.neon.tech/mhdp?sslmode=require
+   ```
+
+   C'est la valeur de `DATABASE_URL` sur Render. Le `-pooler` est important :
+   il evite d'epuiser les connexions depuis Render.
+
+4. Rien d'autre a faire : les tables sont creees par les migrations au premier
+   deploiement Render.
+
+> Le plan gratuit Neon suffit pour demarrer (0,5 Go). Pensez a activer une
+> politique de restauration (branches / PITR) avant la mise en production reelle.
+
+---
+
+## 2. Render (API)
+
+1. Pousser le depot sur GitHub (deja fait : `kananijospin63/IMHDPFfinal`).
+2. Render Dashboard > **New > Blueprint** > selectionner le depot.
+   Render detecte `render.yaml` et propose le service `mhdp-api`.
+3. Renseigner les variables marquees `sync: false` :
+
+   | Variable | Valeur |
+   |---|---|
+   | `DATABASE_URL` | la chaine Neon copiee a l'etape 1 |
+   | `CLIENT_URL` | l'URL Vercel (provisoire : `https://mhdp.vercel.app`) |
+   | `PUBLIC_URL` | la meme URL Vercel (sert aux liens des QR Codes) |
+   | `ADMIN_PASSWORD` | `0022+` (a changer ensuite) |
+
+   `JWT_SECRET` est genere automatiquement par Render (32+ caracteres).
+
+4. **Apply** : le build execute
+
+   ```
+   npm ci --include=dev && npm run db:migrate && npm run db:seed
+   ```
+
+   puis demarre `npm start`. Les migrations et le seeder sont idempotents :
+   un redeploiement ne casse rien et ne recree pas l'admin existant.
+
+5. Verifier : `https://<service>.onrender.com/api/health` doit renvoyer
+   `{"success":true,"data":{"status":"ok","database":"up",...}}`.
+
+### Points d'attention Render
+
+- **Plan gratuit** : le service s'endort apres ~15 min d'inactivite ; la premiere
+  requete peut prendre 30–60 s. Pour un site en production, passer au plan Starter.
+- **Fichiers televerses** : sur le plan gratuit le disque est ephemere, les images
+  de publication disparaissent a chaque redeploiement. Solutions :
+  1. ajouter un **disque persistant** (plan payant) monte sur `/var/data`, puis
+     definir `UPLOAD_DIR=/var/data/uploads` et `QRCODE_DIR=/var/data/qrcodes` ;
+  2. ou externaliser les images (S3, Cloudinary) — necessite une adaptation du
+     module `backend/src/middlewares/upload.middleware.js`.
+- **Migrations manuelles** : Render > service > **Shell** puis
+  `npm run db:migrate`, `npm run db:seed`, `npm run db:seed:undo`.
+
+---
+
+## 3. Vercel (frontend)
+
+1. Vercel Dashboard > **Add New > Project** > importer le meme depot.
+2. Reglages importants :
+   - **Root Directory** : `frontend`
+   - **Framework Preset** : Vite (detecte)
+   - **Build Command** : `npm run build`
+   - **Output Directory** : `dist`
+3. **Environment Variables** (Production + Preview) :
+
+   | Variable | Valeur |
+   |---|---|
+   | `VITE_API_URL` | `https://<service>.onrender.com/api` |
+
+   Sans cette variable, le site appelle `/api` sur son propre domaine et toutes
+   les requetes echouent (message d'erreur explicite dans la console navigateur).
+
+4. **Deploy**, puis copier le domaine attribue (ex. `https://mhdp.vercel.app`).
+
+`frontend/vercel.json` ajoute la reecriture SPA : un rechargement sur
+`/actualites/mon-slug` ou `/admin/publications` renvoie bien `index.html`.
+
+---
+
+## 4. Relier les deux (CORS)
+
+Dans Render > `mhdp-api` > **Environment** :
+
+```
+CLIENT_URL=https://mhdp.vercel.app
+PUBLIC_URL=https://mhdp.vercel.app
+```
+
+- Plusieurs domaines possibles, separes par des virgules :
+  `https://mhdp.vercel.app,https://www.mhdp.org`
+- `ALLOW_VERCEL_PREVIEWS=true` (deja dans `render.yaml`) autorise en plus les URL
+  de previsualisation `*.vercel.app` generees a chaque push.
+- Sans cela, les formulaires renvoient **403 « Origine non autorisee »** et les
+  messages n'arrivent pas au tableau de bord.
+
+Apres modification : **Manual Deploy > Deploy latest commit** pour recharger l'API.
+
+---
+
+## 5. Compte administrateur
+
+Identifiants actuels :
+
+```
+email    : admin@mhdp.org
+mot de passe : 0022+
+```
+
+Pour les changer (local ou via le Shell Render) :
+
+1. modifier `ADMIN_EMAIL` / `ADMIN_PASSWORD` dans les variables d'environnement ;
+2. executer :
+
+   ```bash
+   npm run admin:reset
+   ```
+
+Le script met a jour le mot de passe (hash bcrypt), reactive le compte et lui
+redonne le role `super_admin`. Si le compte n'existe pas, il le cree.
+
+> Recommandation avant mise en production : utiliser un mot de passe d'au moins
+> 12 caracteres. `0022+` est conserve ici uniquement parce qu'il est demande.
+
+---
+
+## 6. Migrations locales vers Neon (optionnel)
+
+Pour appliquer les migrations depuis votre machine sur la base Neon :
+
+```bash
+cd backend
+# dans .env : DATABASE_URL=postgresql://...neon.tech/mhdp?sslmode=require
+npm run db:migrate
+npm run db:seed
+```
+
+`src/config/database.cjs` et `src/config/env.js` acceptent `DATABASE_URL` en
+priorite et activent TLS automatiquement (Neon l'exige).
+
+---
+
+## 7. Checklist de mise en production
+
+- [ ] Neon : projet cree, `DATABASE_URL` (pooled) copiee.
+- [ ] Render : service deploye, `/api/health` renvoie `database: up`.
+- [ ] Render : `CLIENT_URL` et `PUBLIC_URL` = domaine Vercel definitif.
+- [ ] Vercel : `VITE_API_URL` = `https://<service>.onrender.com/api`.
+- [ ] Connexion admin testee sur `https://<domaine>/admin/connexion`.
+- [ ] Envoi d'un message de contact → visible dans le tableau de bord.
+- [ ] Publication avec image → image visible sur le site public.
+- [ ] Commentaire depose → visible dans **Commentaires** (moderation).
+- [ ] QR Code d'une carte → pointe vers `https://<domaine>/verification/...`.
+- [ ] `ADMIN_PASSWORD` change (12+ caracteres) puis `npm run admin:reset`.
+- [ ] Disque persistant Render ou stockage externe pour les images.
+- [ ] Sauvegardes Neon activees.
+
+---
+
+## 8. Depannage
+
+| Symptome | Cause probable | Correction |
+|---|---|---|
+| `403 Origine non autorisee` | `CLIENT_URL` ne contient pas le domaine Vercel | mettre a jour puis redeployer l'API |
+| `Network Error` sur le site | `VITE_API_URL` absent ou errone | corriger la variable Vercel et redeployer |
+| `database: down` sur `/api/health` | `DATABASE_URL` invalide / SSL | verifier la chaine Neon (`?sslmode=require`) |
+| Table `admin_users` inexistante | migrations non executees | `npm run db:migrate` |
+| Images perdues apres redeploiement | disque ephemere Render | disque persistant ou stockage externe |
+| Page 404 au rechargement | reecriture SPA absente | verifier `frontend/vercel.json` |

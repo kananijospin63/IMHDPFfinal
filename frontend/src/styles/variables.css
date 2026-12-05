@@ -19,10 +19,10 @@
   --mhdp-shadow: 0 12px 32px rgba(11, 41, 34, 0.1);
   --mhdp-shadow-lg: 0 24px 60px rgba(11, 41, 34, 0.16);
 
-  --mhdp-font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --mhdp-font-heading: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  /* Police condensee de l'en-tete (Barlow Condensed, repli Oswald puis Arial Narrow). */
+  /* Police unique du site : Barlow Condensed (repli Oswald puis Arial Narrow). */
   --mhdp-font-condensed: 'Barlow Condensed', 'Oswald', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --mhdp-font: var(--mhdp-font-condensed);
+  --mhdp-font-heading: var(--mhdp-font-condensed);
 
   /* Surcharges Bootstrap 5 */
   --bs-primary: #1d60f1;

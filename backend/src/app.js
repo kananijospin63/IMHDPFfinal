@@ -36,9 +36,13 @@ const allowedOrigins = env.clientUrl
 const LOCAL_ORIGIN_PATTERN =
   /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d{1,5})?$/i;
 
+// Deploiements de previsualisation Vercel (URL generée a chaque push).
+const VERCEL_PREVIEW_PATTERN = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i;
+
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   if (allowedOrigins.includes(origin)) return true;
+  if (env.allowVercelPreviews && VERCEL_PREVIEW_PATTERN.test(origin)) return true;
   return !env.isProduction && LOCAL_ORIGIN_PATTERN.test(origin);
 }
 
@@ -58,13 +62,21 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 // Fichiers televerses et QR Codes generes.
+// `path.resolve` (et non `join`) permet d'utiliser un disque persistant Render
+// via un chemin absolu (ex. UPLOAD_DIR=/var/data/uploads).
 app.use(
   '/uploads',
-  express.static(path.join(env.backendRoot, env.upload.dir), { maxAge: '7d', index: false })
+  express.static(path.resolve(env.backendRoot, env.upload.dir), {
+    maxAge: '7d',
+    index: false,
+  })
 );
 app.use(
   '/qrcodes',
-  express.static(path.join(env.backendRoot, env.qrcode.dir), { maxAge: '7d', index: false })
+  express.static(path.resolve(env.backendRoot, env.qrcode.dir), {
+    maxAge: '7d',
+    index: false,
+  })
 );
 
 app.use('/api', apiRouter);
