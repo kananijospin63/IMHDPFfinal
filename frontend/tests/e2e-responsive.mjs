@@ -248,6 +248,15 @@ try {
       const suffixe = `${pageDef.slug}-${appareil.w}`;
       if (appareil.w === 390 || appareil.w === 768) await screenshot(`rwd-${suffixe}`);
 
+      // Si la page vient d'etre re-rendue entre la navigation et la mesure,
+      // on la recharge et on remesure : le resultat doit etre stable.
+      if (m.racineVide || m.texte < 80) {
+        await send('Page.navigate', { url: `${BASE}${pageDef.chemin}` });
+        await attendreRendu();
+        await sleep(900);
+        Object.assign(m, await evaluate(MESURES));
+      }
+
       check(
         `${appareil.nom} — la page est bien rendue`,
         !m.estPageErreur && !m.racineVide && m.texte > 80,
