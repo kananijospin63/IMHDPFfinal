@@ -28,7 +28,9 @@ function toBoolean(value, fallback) {
 }
 
 function parseDatabaseUrl(value) {
-  const url = new URL(value);
+  // Retire channel_binding et autres paramètres non supportés par node-postgres
+  const cleaned = value.replace(/[&?]channel_binding=[^&]*/g, '').replace(/\?&/, '?');
+  const url = new URL(cleaned);
   return {
     host: url.hostname,
     port: toInteger(url.port, 5432),
