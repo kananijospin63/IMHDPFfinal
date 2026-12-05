@@ -10,41 +10,40 @@ html {
 }
 
 /* ---------- Barre de defilement ---------- */
-/* Piste invisible, pouce bleu nuit arrondi et sans fleches : le defilement
-   reste possible mais discret, sur tout le site (Firefox puis WebKit). */
+/* La barre de defilement est entierement masquee : elle ne s'affiche plus
+   du tout, mais le defilement (molette, tactile, clavier, barre de
+   navigation) reste parfaitement fonctionnel.
+   - Firefox  : `scrollbar-width: none`
+   - WebKit   : `::-webkit-scrollbar { display: none }`
+   Les deux declarations sont necessaires : chacune couvre un moteur. */
 html {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(8, 36, 132, 0.55) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 0;
+  height: 0;
+  display: none;
   background-color: transparent;
 }
 
 ::-webkit-scrollbar-track,
-::-webkit-scrollbar-corner {
-  background-color: transparent;
-  border: 0;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: rgba(8, 36, 132, 0.45);
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(8, 36, 132, 0.75);
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-button {
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:horizontal,
+::-webkit-scrollbar-button:vertical {
   display: none;
   width: 0;
   height: 0;
+  background-color: transparent;
+  border: 0;
 }
 
 body {
@@ -266,14 +265,14 @@ a {
   border: 1px solid rgba(8, 36, 132, 0.1);
 }
 
-/* Le logo est un PNG transparent (bleu + blanc) : il ne doit jamais etre
-   etire ni rogne, pour rester lisible a toutes les tailles. */
+/* Le logo (lg.jpeg) n'est pas modifie : on l'affiche entierement, mis a
+   l'echelle dans le cadre, sans jamais le rogner ni le deformer. */
 .mhdp-brand-logo {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
-  padding: 4px;
+  padding: 2px;
   display: block;
 }
 
@@ -1180,6 +1179,108 @@ a {
   box-shadow: var(--mhdp-shadow-sm);
 }
 
+/* ---------- Carte personne (agents et membres) ---------- */
+/* La photo est carree et occupe la majeure partie de la carte ; les
+   informations restent en dessous, sur quatre lignes au maximum. */
+.person-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.person-card-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(140deg, #0b2f86 0%, #082484 100%);
+  display: grid;
+  place-items: center;
+}
+
+/* Repli pour les navigateurs qui ne savent pas `aspect-ratio` :
+   la hauteur est obtenue via un padding egal a la largeur. */
+@supports not (aspect-ratio: 1 / 1) {
+  .person-card-media {
+    padding-top: 100%;
+  }
+}
+
+@supports (aspect-ratio: 1 / 1) {
+  .person-card-media {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* La photo remplit le cadre carre : pas de marge, pas de recadrage
+   circulaire — la photo occupe toute la largeur de la carte. */
+.person-card-media .person-avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.person-card-media .person-avatar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  font-size: 2.2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.person-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 1rem 0.85rem 1.25rem;
+}
+
+.person-card-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.15rem;
+  color: var(--mhdp-text);
+}
+
+.person-card-role,
+.person-card-service {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--mhdp-text-muted);
+}
+
+.person-card-service {
+  margin-bottom: 0.45rem;
+}
+
+/* Sur petit ecran, la carte gagne un peu de hauteur de photo. */
+@media (max-width: 575.98px) {
+  .person-card-body {
+    padding: 0.85rem 0.7rem 1.1rem;
+  }
+
+  .person-card-name {
+    font-size: 1rem;
+  }
+}
+
 /* ---------- Divers ---------- */
 .step-number {
   width: 34px;
@@ -2062,7 +2163,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 0.6mm;
+  padding: 0.4mm;
   display: block;
 }
 
@@ -2607,11 +2708,11 @@ a {
 }
 
 .mhdp-sticky-logo {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border-radius: 6px;
   object-fit: contain;
-  padding: 2px;
+  padding: 1px;
   background-color: #fff;
   display: block;
 }
@@ -3528,38 +3629,12 @@ li {
   }
 }
 
-/* Firefox : `scrollbar-color` a besoin de `scrollbar-width` sur le meme
-   element, deja pose plus haut. On garde aussi la couleur de fond
-   transparente pour ne pas griser le canal. */
-@supports (scrollbar-color: auto) {
-  html {
-    scrollbar-color: rgba(8, 36, 132, 0.55) transparent;
-  }
-}
-
-/* Chrome/Edge sur Windows : la barre de defilement systeme peut
-   s'appliquer sur les zones a defilement propre. */
+/* La barre de defilement reste masquee partout, y compris dans les zones
+   a defilement propre (tableaux d'administration, menu lateral) : aucune
+   regle ne doit reapparaitre ici, sinon la barre redevient visible. */
 .admin-table-wrap,
 .admin-nav,
 .mhdp-footer-legal {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(8, 36, 132, 0.55) transparent;
-}
-
-.admin-table-wrap::-webkit-scrollbar,
-.admin-nav::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-  background-color: transparent;
-}
-
-.admin-table-wrap::-webkit-scrollbar-thumb,
-.admin-nav::-webkit-scrollbar-thumb {
-  background-color: rgba(8, 36, 132, 0.45);
-  border-radius: 999px;
-}
-
-.admin-table-wrap::-webkit-scrollbar-track,
-.admin-nav::-webkit-scrollbar-track {
-  background-color: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
