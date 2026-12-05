@@ -15,7 +15,7 @@ export default function PublicHeader() {
 
   return (
     <header className="mhdp-header">
-      <div className="mhdp-topbar py-2 d-none d-md-block">
+      <div className="mhdp-topbar d-none d-md-block">
         <div className="container d-flex flex-wrap justify-content-between align-items-center gap-2">
           <div className="d-flex flex-wrap gap-3">
             <span>
@@ -27,14 +27,14 @@ export default function PublicHeader() {
               <a href={`tel:${ORGANIZATION.phone.replace(/\s/g, '')}`}>{ORGANIZATION.phone}</a>
             </span>
           </div>
-          <span className="d-inline-flex align-items-center gap-2">
-            <i className="bi bi-shield-check text-primary" aria-hidden="true" />
+          <span className="mhdp-topbar-claim d-inline-flex align-items-center gap-2">
+            <i className="bi bi-shield-check" aria-hidden="true" />
             Protection et dignité pour tous
           </span>
         </div>
       </div>
 
-      <nav className="mhdp-navbar py-2" aria-label="Navigation principale">
+      <nav className="mhdp-navbar" aria-label="Navigation principale">
         <div className="container">
           {/* Sur mobile : marque + bouton sur une ligne, menu en dessous (flex-wrap). */}
           <div className="mhdp-nav-inner">

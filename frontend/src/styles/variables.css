@@ -21,6 +21,8 @@
 
   --mhdp-font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --mhdp-font-heading: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Police condensee de l'en-tete (Barlow Condensed, repli Oswald puis Arial Narrow). */
+  --mhdp-font-condensed: 'Barlow Condensed', 'Oswald', 'Arial Narrow', 'Segoe UI', sans-serif;
 
   /* Surcharges Bootstrap 5 */
   --bs-primary: #1d60f1;
