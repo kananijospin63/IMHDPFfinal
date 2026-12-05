@@ -1,6 +1,6 @@
 // Pied de page public : identité, plan du site, contact + barre fixe de bas d'écran.
 import { Link } from 'react-router-dom';
-import logo from '../../assets/images/logo-mhdp.png';
+import logo from '../../assets/images/logo.jpg';
 import { FOOTER_LINKS, ORGANIZATION } from '../../utils/constants.js';
 import SocialLinks from './SocialLinks.jsx';
 

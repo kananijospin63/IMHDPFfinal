@@ -1,7 +1,7 @@
 // Page de connexion à l'administration.
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import logo from '../../assets/images/logo-mhdp.png';
+import logo from '../../assets/images/logo.jpg';
 import useAuth from '../../hooks/useAuth.js';
 import { ORGANIZATION } from '../../utils/constants.js';
 
