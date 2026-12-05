@@ -1,6 +1,6 @@
 // Carte MHDP imprimable (format CR80 : 85,6 × 54 mm).
 // Composant pur : il ne fait aucun appel réseau et n'imprime rien lui-même.
-import logo from '../../assets/images/logo.jpg';
+import logo from '../../assets/images/logo-mhdp.png';
 import { resolveAssetUrl } from '../../services/api.js';
 import { ORGANIZATION } from '../../utils/constants.js';
 import { formatDate, initials } from '../../utils/format.js';
