@@ -50,7 +50,7 @@ Puis renseigner **au minimum** dans `backend/.env` :
 | `BCRYPT_SALT_ROUNDS` | Coût bcrypt (12 par défaut) | non |
 | `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW_MINUTES` | Limitation des tentatives de connexion | non |
 | `ADMIN_NOM` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Premier administrateur créé par le seeder (mot de passe ≥ 10 caractères) | pour `db:seed` |
-| `UPLOAD_DIR` / `QRCODE_DIR` | Dossiers de stockage | non |
+| `UPLOAD_DIR` / `QRCODE_DIR` | Dossiers de cache disque (les images vivent en base, les QR Codes sont regeneres) | non |
 | `MAX_UPLOAD_SIZE_MB` | Taille maximale des fichiers | non |
 
 `backend/src/config/env.js` **refuse de démarrer** si une variable obligatoire manque.

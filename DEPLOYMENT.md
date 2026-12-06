@@ -75,12 +75,12 @@ Fichiers deja prepares dans le depot :
 
 - **Plan gratuit** : le service s'endort apres ~15 min d'inactivite ; la premiere
   requete peut prendre 30–60 s. Pour un site en production, passer au plan Starter.
-- **Fichiers televerses** : sur le plan gratuit le disque est ephemere, les images
-  de publication disparaissent a chaque redeploiement. Solutions :
-  1. ajouter un **disque persistant** (plan payant) monte sur `/var/data`, puis
-     definir `UPLOAD_DIR=/var/data/uploads` et `QRCODE_DIR=/var/data/qrcodes` ;
-  2. ou externaliser les images (S3, Cloudinary) — necessite une adaptation du
-     module `backend/src/middlewares/upload.middleware.js`.
+- **Fichiers televerses** : les images sont stockees dans PostgreSQL (table
+  `fichiers`) et servies par `GET /uploads/<nom>`. Elles survivent donc aux
+  redeploiements, sans disque persistant ni service externe. `UPLOAD_DIR` ne
+  sert plus que de cache disque residuel (anciens fichiers) ; `QRCODE_DIR`
+  n'est plus indispensable, un QR Code manquant etant regenere a la volee
+  depuis le jeton de la carte (`GET /qrcodes/<jeton>.png`).
 - **Migrations manuelles** : Render > service > **Shell** puis
   `npm run db:migrate`, `npm run db:seed`, `npm run db:seed:undo`.
 
@@ -242,5 +242,6 @@ priorite et activent TLS automatiquement (Neon l'exige).
 | « Impossible de joindre le serveur » | service Render endormi (plan gratuit) ou panne | ouvrir `https://<service>.onrender.com/api/health`, reessayer |
 | `database: down` sur `/api/health` | `DATABASE_URL` invalide / SSL | verifier la chaine Neon (`?sslmode=require`) |
 | Table `admin_users` inexistante | migrations non executees | `npm run db:migrate` |
-| Images perdues apres redeploiement | disque ephemere Render | disque persistant ou stockage externe |
+| Images cassees apres un redeploiement | fichiers ecrits sur le disque ephemere | corrige : elles sont en base (`fichiers`) ; re-televerser celles qui manquent |
+| `Téléversement invalide.` a l'enregistrement d'une photo | champ de formulaire different de `image` | le backend n'accepte que `image` (Multer `.single('image')`) |
 | Page 404 au rechargement | reecriture SPA absente | verifier `frontend/vercel.json` |

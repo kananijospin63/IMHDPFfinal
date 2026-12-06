@@ -26,6 +26,8 @@ frontend/.chrome-*
 
 # Donnees internes de l assistant
 .workbuddy-ai/
+.workbuddy/
+*.genie
 
 # Artefacts de build frontend
 frontend/dist/

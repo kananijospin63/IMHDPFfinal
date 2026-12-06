@@ -11,6 +11,7 @@ import HistoriqueCarte from './historiqueCarte.model.js';
 import Membre from './membre.model.js';
 import CarteMembre from './carteMembre.model.js';
 import HistoriqueCarteMembre from './historiqueCarteMembre.model.js';
+import Fichier from './fichier.model.js';
 
 // --- Publications ---
 AdminUser.hasMany(Publication, {
@@ -74,6 +75,7 @@ export {
   Membre,
   CarteMembre,
   HistoriqueCarteMembre,
+  Fichier,
 };
 
 export default {
@@ -88,4 +90,5 @@ export default {
   Membre,
   CarteMembre,
   HistoriqueCarteMembre,
+  Fichier,
 };

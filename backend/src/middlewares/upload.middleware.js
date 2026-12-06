@@ -1,11 +1,16 @@
 // Téléversement d'images (Multer) : types contrôlés, taille limitée, noms régénérés.
 // Aucun nom de fichier fourni par le client n'est réutilisé tel quel.
+//
+// Les octets sont conservés dans PostgreSQL (`fichiers`) et non sur le disque :
+// le système de fichiers de Render est éphémère, un redéploiement effaçait
+// toutes les photos et les cartes du site affichaient une image cassée.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import multer from 'multer';
 import env from '../config/env.js';
 import { ApiError } from '../utils/http.js';
+import Fichier from '../models/fichier.model.js';
 
 const MIME_TO_EXTENSION = {
   'image/jpeg': '.jpg',
@@ -19,26 +24,6 @@ export const ALLOWED_IMAGE_MIME_TYPES = Object.keys(MIME_TO_EXTENSION);
 // `resolve` accepte aussi un chemin absolu (disque persistant Render).
 const uploadRoot = path.resolve(env.backendRoot, env.upload.dir);
 
-function ensureUploadDirectory() {
-  fs.mkdirSync(uploadRoot, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination(_req, _file, callback) {
-    try {
-      ensureUploadDirectory();
-      callback(null, uploadRoot);
-    } catch (error) {
-      callback(error);
-    }
-  },
-  filename(_req, file, callback) {
-    const extension = MIME_TO_EXTENSION[file.mimetype] || '.bin';
-    const uniqueName = `${Date.now()}-${crypto.randomBytes(12).toString('hex')}${extension}`;
-    callback(null, uniqueName);
-  },
-});
-
 function imageFileFilter(_req, file, callback) {
   if (!ALLOWED_IMAGE_MIME_TYPES.includes(file.mimetype)) {
     return callback(
@@ -50,14 +35,46 @@ function imageFileFilter(_req, file, callback) {
   return callback(null, true);
 }
 
-export const uploadImage = multer({
-  storage,
+const uploadSingle = multer({
+  // En mémoire : le fichier part directement en base, sans passer par le disque.
+  storage: multer.memoryStorage(),
   fileFilter: imageFileFilter,
   limits: {
     fileSize: env.upload.maxSizeBytes,
     files: 1,
   },
 }).single('image');
+
+/** Enregistre les octets reçus en base et attribue un nom public au fichier. */
+async function persist(file) {
+  const extension = MIME_TO_EXTENSION[file.mimetype] || '.bin';
+  const nom = `${Date.now()}-${crypto.randomBytes(12).toString('hex')}${extension}`;
+
+  await Fichier.create({
+    nom,
+    typeMime: file.mimetype,
+    taille: file.size,
+    donnees: file.buffer,
+  });
+
+  // Les contrôleurs ne lisent que `filename` : le tampon peut être libéré.
+  file.filename = nom;
+  file.buffer = null;
+  return file;
+}
+
+/**
+ * Middleware de téléversement d'une image unique (champ `image`).
+ * Le fichier est validé par Multer puis stocké en base avant d'atteindre le
+ * contrôleur, qui retrouve son nom dans `req.file.filename`.
+ */
+export function uploadImage(req, res, next) {
+  uploadSingle(req, res, (error) => {
+    if (error) return next(error);
+    if (!req.file) return next();
+    return persist(req.file).then(() => next()).catch(next);
+  });
+}
 
 /** URL publique d'un fichier téléversé, ou null si aucun fichier n'a été fourni. */
 export function publicUploadUrl(file) {
@@ -70,12 +87,17 @@ export function publicUploadUrl(file) {
  * Ne fait rien si le chemin ne correspond pas au dossier d'upload : empêche
  * toute suppression hors du répertoire prévu.
  */
-export function removeUploadedFile(publicPath) {
+export async function removeUploadedFile(publicPath) {
   if (typeof publicPath !== 'string' || !publicPath.startsWith('/uploads/')) return;
-  const filename = path.basename(publicPath);
-  const target = path.join(uploadRoot, filename);
-  if (!target.startsWith(uploadRoot)) return;
-  fs.promises.unlink(target).catch(() => {
+
+  const nom = path.basename(publicPath);
+
+  await Fichier.destroy({ where: { nom } }).catch(() => {
+    // Fichier déjà absent : rien à signaler.
+  });
+
+  // Reliquat d'une version antérieure qui écrivait sur le disque.
+  fs.promises.unlink(path.join(uploadRoot, nom)).catch(() => {
     // Fichier déjà absent : rien à signaler.
   });
 }

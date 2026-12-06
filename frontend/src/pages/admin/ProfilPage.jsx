@@ -111,7 +111,8 @@ export default function ProfilPage() {
       const formData = new FormData();
       formData.append('nom', form.nom);
       formData.append('email', form.email);
-      if (photoFile) formData.append('photo', photoFile);
+      // Le backend n'accepte qu'un champ nomme `image` (Multer `.single('image')`).
+      if (photoFile) formData.append('image', photoFile);
       if (supprimerPhoto) formData.append('supprimerPhoto', 'true');
 
       const updated = await updateProfil(formData);

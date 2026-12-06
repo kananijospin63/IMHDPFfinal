@@ -49,11 +49,11 @@ body {
 body {
   margin: 0;
   font-family: var(--mhdp-font);
-  /* Barlow Condensed est plus etroite qu'Inter : on compense legerement pour
-     garder le meme confort de lecture que sur l'en-tete. */
+  /* Inter est dessinee pour l'interface : pas d'interlettrage supplementaire,
+     sinon les paragraphes paraissent trop aeres. */
   font-size: 1.0625rem;
   line-height: 1.62;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: var(--mhdp-text);
   background-color: var(--mhdp-white);
   -webkit-font-smoothing: antialiased;

@@ -10,6 +10,15 @@ import { ApiError } from '../utils/http.js';
 const QR_SIZE = 512;
 const TOKEN_PATTERN = /^[a-f0-9]{64}$/;
 
+// Options communes a l'ecriture sur disque et au rendu a la volee : le QR Code
+// doit etre identique dans les deux cas.
+const QR_OPTIONS = {
+  errorCorrectionLevel: 'M',
+  width: QR_SIZE,
+  margin: 2,
+  color: { dark: '#262733', light: '#ffffff' },
+};
+
 const qrcodeRoot = path.resolve(env.backendRoot, env.qrcode.dir);
 
 /** Jeton opaque de 64 caractères hexadécimaux (256 bits d'entropie). */
@@ -41,14 +50,23 @@ export async function generateCardQrCode(token) {
   const filename = `${token}.png`;
   const absolutePath = path.join(qrcodeRoot, filename);
 
-  await QRCode.toFile(absolutePath, buildVerificationUrl(token), {
-    errorCorrectionLevel: 'M',
-    width: QR_SIZE,
-    margin: 2,
-    color: { dark: '#262733', light: '#ffffff' },
-  });
+  await QRCode.toFile(absolutePath, buildVerificationUrl(token), QR_OPTIONS);
 
   return `/qrcodes/${filename}`;
+}
+
+/**
+ * Rend le QR Code en mémoire, sans passer par le disque.
+ *
+ * Le contenu ne dépend que du jeton : si le fichier écrit lors de l'émission a
+ * été perdu (disque éphémère, redéploiement), l'image peut être régénérée à
+ * l'identique au moment de la requête.
+ */
+export function renderCardQrCodeBuffer(token) {
+  if (!isValidCardToken(token)) {
+    throw ApiError.badRequest('Jeton de carte invalide pour la génération du QR Code.');
+  }
+  return QRCode.toBuffer(buildVerificationUrl(token), QR_OPTIONS);
 }
 
 /** Supprime le QR Code associé à un jeton (lors de la suppression d'une carte). */

@@ -7,7 +7,9 @@ import cors from 'cors';
 import env from './config/env.js';
 import apiRouter from './routes/index.js';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js';
-import { ApiError } from './utils/http.js';
+import { ApiError, asyncHandler } from './utils/http.js';
+import Fichier from './models/fichier.model.js';
+import { isValidCardToken, renderCardQrCodeBuffer } from './utils/qrcode.util.js';
 
 const app = express();
 
@@ -73,11 +75,61 @@ app.use(
     index: false,
   })
 );
+
+/**
+ * Images téléversées conservées en base.
+ *
+ * Le disque du conteneur est éphémère : les fichiers écrits avant un
+ * redéploiement ont disparu. Ceux qui sont en base restent disponibles même
+ * après plusieurs déploiements. Le nom contient un horodatage et 12 octets
+ * aléatoires, donc son contenu ne change jamais : cache immuable d'un an.
+ */
+app.get(
+  '/uploads/:nom',
+  asyncHandler(async (req, res) => {
+    const fichier = await Fichier.findOne({ where: { nom: req.params.nom } });
+
+    if (!fichier) {
+      return res.status(404).json({
+        success: false,
+        data: null,
+        message: 'Fichier introuvable.',
+      });
+    }
+
+    res.set('Content-Type', fichier.typeMime);
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    return res.send(fichier.donnees);
+  })
+);
 app.use(
   '/qrcodes',
   express.static(path.resolve(env.backendRoot, env.qrcode.dir), {
     maxAge: '7d',
     index: false,
+  })
+);
+
+/**
+ * QR Codes regeneres a la volee.
+ *
+ * Le PNG ecrit lors de l'emission d'une carte disparait avec le disque du
+ * conteneur. Son contenu ne depend que du jeton : s'il manque sur le disque, il
+ * est reconstruit ici, a l'identique.
+ */
+app.get(
+  '/qrcodes/:nom',
+  asyncHandler(async (req, res) => {
+    const token = String(req.params.nom).replace(/\.png$/i, '');
+
+    if (!isValidCardToken(token)) {
+      return res.status(404).json({ success: false, data: null, message: 'QR Code introuvable.' });
+    }
+
+    const image = await renderCardQrCodeBuffer(token);
+    res.set('Content-Type', 'image/png');
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    return res.send(image);
   })
 );
 

@@ -25,8 +25,17 @@ Les variables sont définies dans `frontend/src/styles/variables.css`.
 - Contraste suffisant texte/fond (à vérifier en particulier pour l'or sur fond clair).
 - Libellés explicites, focus visible, navigation clavier, attributs `alt`.
 
-## Typographie (à décider)
-Aucune police n'est imposée. Proposition : une police sans empattement lisible pour le texte et une police distincte pour les titres, via fichiers locaux dans `assets/fonts`.
+## Typographie
+Deux polices Google Fonts, chargées depuis `frontend/index.html` :
+
+| Usage | Police | Graisses |
+|---|---|---|
+| Titres (`h1`–`h6`, libellés de section) | **Poppins** | 500, 600, 700, 800 |
+| Paragraphes et interface | **Inter** | 400, 500, 600, 700 |
+
+Les variables `--mhdp-font-heading` et `--mhdp-font` (`frontend/src/styles/variables.css`)
+sont les seuls points d'entrée : changer de police ne demande qu'une modification
+de ces deux variables et du lien dans `index.html`.
 
 ## Composants à prévoir
 Boutons, cartes, formulaires, tableaux admin, badges de statut, modales, barre de navigation, pied de page (fond `#0b2922`).
