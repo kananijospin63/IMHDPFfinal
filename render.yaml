@@ -63,16 +63,15 @@ services:
         value: "5"
 
       # Stockage des images.
-      # Plan gratuit : disque ephemere, les images sont perdues a chaque redeploiement.
-      # Plan payant : ajouter un disque persistant puis utiliser les valeurs ci-dessous.
+      # Les octets sont conserves dans la table `fichiers` de PostgreSQL (Neon),
+      # donc ils survivent aux redeploiements : pas de disque a monter.
       - key: UPLOAD_DIR
         value: uploads
       - key: QRCODE_DIR
         value: qrcodes
 
-    # Disque persistant (plan Starter ou superieur) — decommenter apres avoir
-    # ajoute le disque dans le dashboard Render, puis mettre UPLOAD_DIR et
-    # QRCODE_DIR sur /var/data/... :
+    # Plan payant uniquement : si un disque persistant est ajoute dans le
+    # dashboard Render, monter UPLOAD_DIR et QRCODE_DIR sur /var/data/... :
     #
     # disk:
     #   name: mhdp-data

@@ -169,7 +169,8 @@ Les suppressions et suppressions de cartes exigent en plus `requireRole(super_ad
 | Cartes de service | `GET /cartes-service` · `GET /cartes-service/:id` · `POST /cartes-service` · `PUT /cartes-service/:id` · `POST /cartes-service/:id/revoquer` · `POST /cartes-service/:id/qrcode` | `DELETE` : admin |
 | Cartes de membres | idem sous `/cartes-membres` | `DELETE` : admin |
 | Vérification | `POST /verification` | tous |
-| Historique | `GET /historique` | tous |
+| Historique | `GET /historique` · `DELETE /historique` | lecture : tous ; suppression : admin |
+| Utilisateurs | `GET /utilisateurs` · `GET /utilisateurs/:id` · `POST /utilisateurs` · `PUT /utilisateurs/:id` · `PATCH /utilisateurs/:id/statut` · `PATCH /utilisateurs/:id/mot-de-passe` · `DELETE /utilisateurs/:id` | `super_admin` |
 
 ### `GET /api/admin/dashboard`
 `200` avec les compteurs réels :
@@ -320,6 +321,39 @@ Paramètres : `?page&limit&type&action` (`type` ∈ `service` | `membre`, `actio
 ```
 `admin` vaut `null` pour une opération déclenchée hors session (le frontend affiche
 « Système » dans ce cas).
+
+### `DELETE /api/admin/historique`
+Vide le journal des opérations sur les cartes.
+Paramètre : `?type=service|membre|tous` (défaut `tous`). Un `type` inconnu → `422`.
+
+```json
+{ "success": true, "data": { "supprimees": 12 }, "message": "12 entree(s) d'historique supprimee(s)." }
+```
+
+### `/api/admin/utilisateurs`
+Réservé aux `super_admin`. Gère les comptes administrateurs (rôles `super_admin`,
+`admin`, `editeur`).
+
+| Méthode | Chemin | Rôle |
+|---|---|---|
+| `GET` | `/utilisateurs` | `super_admin` |
+| `GET` | `/utilisateurs/:id` | `super_admin` |
+| `POST` | `/utilisateurs` | `super_admin` |
+| `PUT` | `/utilisateurs/:id` | `super_admin` |
+| `PATCH` | `/utilisateurs/:id/statut` | `super_admin` |
+| `PATCH` | `/utilisateurs/:id/mot-de-passe` | `super_admin` |
+| `DELETE` | `/utilisateurs/:id` | `super_admin` |
+
+Paramètres de lecture : `?actif=true|false` (absent = pas de filtre), `?role`,
+`?recherche=nom ou email`, plus la pagination `?page&limit`.
+
+Champs acceptés en création : `nom`, `email`, `motDePasse`, `role`, `actif`.
+Le mot de passe est haché (bcrypt) et n'est jamais renvoyé. Un `email` déjà
+utilisé → `409`.
+
+Garde-fous : un administrateur ne peut ni supprimer ni désactiver son propre
+compte (`422`), ce qui garantit qu'il reste toujours un super administrateur
+actif.
 
 ## Conventions
 - Codes HTTP : 200, 201, 400, 401, 403, 404, 409, 422, 429, 500.
