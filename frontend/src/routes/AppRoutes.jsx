@@ -27,6 +27,7 @@ import AdminMembresPage from '../pages/admin/MembresPage.jsx';
 import MembreFormPage from '../pages/admin/MembreFormPage.jsx';
 import AdminVerificationPage from '../pages/admin/VerificationPage.jsx';
 import HistoriquePage from '../pages/admin/HistoriquePage.jsx';
+import UtilisateursPage from '../pages/admin/UtilisateursPage.jsx';
 import ProfilPage from '../pages/admin/ProfilPage.jsx';
 import {
   CartesServicePage,
@@ -104,6 +105,9 @@ export default function AppRoutes() {
 
           {/* Profil de l'administrateur connecté */}
           <Route path="profil" element={<ProfilPage />} />
+
+          {/* Gestion des comptes administrateurs */}
+          <Route path="utilisateurs" element={<UtilisateursPage />} />
         </Route>
       </Route>
     </Routes>

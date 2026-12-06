@@ -11,6 +11,7 @@ import AdminAvatar from '../../components/admin/AdminAvatar.jsx';
 import StatCard from '../../components/admin/StatCard.jsx';
 import AdminAlert from '../../components/admin/AdminAlert.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
+import HistoriqueClearButton from '../../components/admin/HistoriqueClearButton.jsx';
 
 const ACTION_LABELS = {
   creation: 'Création',
@@ -237,11 +238,18 @@ export default function DashboardPage() {
 
             <div className="col-12 col-xl-6">
               <section className="card-mhdp p-4 h-100">
-                <div className="d-flex justify-content-between align-items-start mb-3">
+                <div className="d-flex justify-content-between align-items-center gap-2 mb-3">
                   <h2 className="h6 text-uppercase text-mhdp-muted mb-0">Activité récente des cartes</h2>
-                  <Link to="/admin/historique" className="small">
-                    Historique
-                  </Link>
+                  <div className="d-flex align-items-center gap-2">
+                    <Link to="/admin/historique" className="small">
+                      Historique
+                    </Link>
+                    <HistoriqueClearButton
+                      compact
+                      className="btn btn-sm btn-mhdp-danger"
+                      onCleared={reload}
+                    />
+                  </div>
                 </div>
                 {stats.activites.length === 0 ? (
                   <p className="small text-mhdp-muted mb-0">Aucune opération enregistrée.</p>

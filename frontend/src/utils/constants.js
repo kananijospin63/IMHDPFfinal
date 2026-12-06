@@ -87,6 +87,13 @@ export const ADMIN_NAV_ITEMS = [
   { label: 'Cartes des membres', to: '/admin/cartes-membres', icon: 'bi-person-vcard' },
   { label: 'Vérification', to: '/admin/verification', icon: 'bi-qr-code-scan' },
   { label: 'Historique', to: '/admin/historique', icon: 'bi-clock-history' },
+  // Reserve aux super administrateurs (voir `roles` filtre dans AdminLayout).
+  {
+    label: 'Utilisateurs',
+    to: '/admin/utilisateurs',
+    icon: 'bi-shield-lock',
+    roles: ['super_admin'],
+  },
 ];
 
 // Statuts et libellés partagés par les écrans d'administration.

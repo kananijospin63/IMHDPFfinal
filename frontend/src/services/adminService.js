@@ -167,3 +167,34 @@ export async function verifyCard(valeur) {
 export async function listHistorique(params = {}) {
   return unwrap(await api.get('/admin/historique', { params: cleanParams(params) }));
 }
+
+// --- Suppression de l'historique des cartes ---
+/** `type` : 'tous' (defaut), 'service' ou 'membre'. */
+export async function clearHistorique(type = 'tous') {
+  return unwrap(await api.delete('/admin/historique', { params: { type } }));
+}
+
+// --- Gestion des comptes administrateurs (super administrateur) ---
+export async function listUsers(params = {}) {
+  return unwrap(await api.get('/admin/utilisateurs', { params: cleanParams(params) }));
+}
+
+export async function createUser(payload) {
+  return unwrap(await api.post('/admin/utilisateurs', payload));
+}
+
+export async function updateUser(id, payload) {
+  return unwrap(await api.put(`/admin/utilisateurs/${id}`, payload));
+}
+
+export async function setUserStatus(id, actif) {
+  return unwrap(await api.patch(`/admin/utilisateurs/${id}/statut`, { actif }));
+}
+
+export async function resetUserPassword(id, motDePasse) {
+  return unwrap(await api.patch(`/admin/utilisateurs/${id}/mot-de-passe`, { motDePasse }));
+}
+
+export async function deleteUser(id) {
+  return unwrap(await api.delete(`/admin/utilisateurs/${id}`));
+}

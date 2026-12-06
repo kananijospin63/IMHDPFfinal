@@ -68,7 +68,9 @@ export default function AdminLayout() {
         </div>
 
         <nav className="admin-nav flex-grow-1 px-2">
-          {ADMIN_NAV_ITEMS.map((item) => (
+          {ADMIN_NAV_ITEMS.filter(
+            (item) => !item.roles || item.roles.includes(admin?.role)
+          ).map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

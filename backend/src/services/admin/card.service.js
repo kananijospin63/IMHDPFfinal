@@ -375,3 +375,20 @@ export async function listHistorique({ page, limit, offset, type, action } = {})
     count: total,
   };
 }
+
+/**
+ * Supprime le journal des operations sur les cartes.
+ * `type` vaut `service`, `membre` ou `tous` (defaut). Le nombre de lignes
+ * supprimees est renvoye pour que l'interface puisse le confirmer.
+ */
+export async function clearHistorique({ type, transaction } = {}) {
+  const types = type && type !== 'tous' ? [type] : ['service', 'membre'];
+  let supprimees = 0;
+
+  for (const cardType of types) {
+    const kind = resolveKind(cardType);
+    supprimees += await kind.historyModel.destroy({ where: {}, transaction });
+  }
+
+  return { supprimees, types };
+}

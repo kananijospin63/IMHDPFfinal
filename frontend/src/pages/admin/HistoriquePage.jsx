@@ -10,6 +10,7 @@ import AdminAlert from '../../components/admin/AdminAlert.jsx';
 import AdminPagination from '../../components/admin/AdminPagination.jsx';
 import DataTable from '../../components/admin/DataTable.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
+import HistoriqueClearButton from '../../components/admin/HistoriqueClearButton.jsx';
 
 const ACTION_OPTIONS = Object.entries(CARD_ACTION_LABELS).map(([value, label]) => ({ value, label }));
 
@@ -132,6 +133,8 @@ export default function HistoriquePage() {
             </option>
           ))}
         </select>
+
+        <HistoriqueClearButton onCleared={list.reload} />
       </AdminToolbar>
 
       {list.error ? (

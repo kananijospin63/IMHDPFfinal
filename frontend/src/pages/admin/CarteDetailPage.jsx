@@ -159,7 +159,7 @@ export default function CarteDetailPage({ type }) {
             {!isRevoked && (
               <button
                 type="button"
-                className="btn btn-mhdp-primary"
+                className="btn btn-mhdp-danger"
                 onClick={() => setConfirmRevoke(true)}
               >
                 <i className="bi bi-slash-circle me-2" aria-hidden="true" />

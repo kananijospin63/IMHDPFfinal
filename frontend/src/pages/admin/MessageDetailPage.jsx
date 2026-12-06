@@ -77,7 +77,7 @@ export default function MessageDetailPage() {
         backTo="/admin/messages"
         backLabel="Retour aux messages"
         actions={
-          <button type="button" className="btn btn-mhdp-ghost" onClick={() => setConfirmDelete(true)}>
+          <button type="button" className="btn btn-mhdp-danger" onClick={() => setConfirmDelete(true)}>
             <i className="bi bi-trash me-2" aria-hidden="true" />
             Supprimer
           </button>

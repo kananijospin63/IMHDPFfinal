@@ -1123,12 +1123,15 @@ a {
 .publication-card-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* Affiche entiere visible : on ajuste l'image dans le cadre au lieu de la
+     rogner. Les marges eventuelles laissent voir le degrade du conteneur. */
+  object-fit: contain;
+  background-color: #fff;
   transition: transform 0.35s ease;
 }
 
 .publication-card:hover .publication-card-media img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .publication-card-placeholder {
@@ -3672,4 +3675,102 @@ li {
 .mhdp-footer-legal {
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+/* ---------- Boutons de l'administration : deux familles ----------
+   Meme principe que le bouton d'export Excel : fond blanc, contour et texte
+   colores, remplissage plein au survol.
+   - actions destructives (supprimer, retirer, revoquer, se deconnecter) :
+     rouge #d31212 ;
+   - actions courantes (imprimer, modifier, verifier, actualiser, enregistrer,
+     creer, emettre, envoyer, voir, publier) : vert #1d6f42.
+   La portee `.admin-shell` laisse le site public sur sa palette bleue. */
+.admin-shell .btn-mhdp-primary,
+.admin-shell .btn-mhdp-ghost,
+.admin-shell .btn-outline-primary {
+  background-color: #fff;
+  border: 1px solid #1d6f42;
+  color: #1d6f42;
+}
+
+.admin-shell .btn-mhdp-primary:hover,
+.admin-shell .btn-mhdp-primary:focus,
+.admin-shell .btn-mhdp-ghost:hover,
+.admin-shell .btn-mhdp-ghost:focus,
+.admin-shell .btn-outline-primary:hover,
+.admin-shell .btn-outline-primary:focus {
+  background-color: #1d6f42;
+  border-color: #1d6f42;
+  color: #fff;
+  box-shadow: none;
+  transform: none;
+}
+
+.admin-shell .btn-mhdp-primary:disabled,
+.admin-shell .btn-mhdp-ghost:disabled {
+  background-color: #fff;
+  border-color: rgba(29, 111, 66, 0.45);
+  color: rgba(29, 111, 66, 0.55);
+}
+
+/* Famille rouge : destructive. */
+.admin-shell .btn-deconnexion,
+.admin-shell .btn-mhdp-danger,
+.admin-shell .btn-outline-danger,
+.admin-shell .btn-outline-secondary {
+  background-color: #fff;
+  border: 1px solid #d31212;
+  color: #d31212;
+}
+
+.admin-shell .btn-deconnexion:hover,
+.admin-shell .btn-deconnexion:focus,
+.admin-shell .btn-mhdp-danger:hover,
+.admin-shell .btn-mhdp-danger:focus,
+.admin-shell .btn-outline-danger:hover,
+.admin-shell .btn-outline-danger:focus,
+.admin-shell .btn-outline-secondary:hover,
+.admin-shell .btn-outline-secondary:focus {
+  background-color: #d31212;
+  border-color: #d31212;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* La confirmation finale d'une suppression reste pleine : c'est l'action
+   irreversible, elle doit rester la plus visible du dialogue. */
+.admin-shell .btn-danger {
+  background-color: #d31212;
+  border-color: #d31212;
+  color: #fff;
+}
+
+.admin-shell .btn-danger:hover,
+.admin-shell .btn-danger:focus {
+  background-color: #b30d0d;
+  border-color: #b30d0d;
+  color: #fff;
+}
+
+/* Boutons-icones des tableaux. */
+.admin-shell .admin-icon-btn {
+  border-color: #1d6f42;
+  color: #1d6f42;
+}
+
+.admin-shell .admin-icon-btn:hover {
+  background-color: #1d6f42;
+  border-color: #1d6f42;
+  color: #fff;
+}
+
+.admin-shell .admin-icon-btn.is-danger {
+  border-color: #d31212;
+  color: #d31212;
+}
+
+.admin-shell .admin-icon-btn.is-danger:hover {
+  background-color: #d31212;
+  border-color: #d31212;
+  color: #fff;
 }

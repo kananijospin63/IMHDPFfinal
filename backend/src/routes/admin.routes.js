@@ -14,9 +14,11 @@ import * as membreController from '../controllers/admin/membre.controller.js';
 import {
   carteMembreControllers,
   carteServiceControllers,
+  clearHistorique,
   listHistorique,
 } from '../controllers/admin/card.controller.js';
 import { verifyCard } from '../controllers/admin/verification.controller.js';
+import * as userController from '../controllers/admin/user.controller.js';
 
 const router = Router();
 
@@ -114,5 +116,43 @@ router.delete(
 // --- Vérification et historique ---
 router.post('/verification', verifyCard);
 router.get('/historique', listHistorique);
+router.delete(
+  '/historique',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  clearHistorique
+);
+
+// --- Gestion des comptes administrateurs (super administrateur uniquement) ---
+router.get(
+  '/utilisateurs',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN),
+  userController.listUsers
+);
+router.get('/utilisateurs/:id', requireRole(ADMIN_ROLES.SUPER_ADMIN), userController.getUser);
+router.post(
+  '/utilisateurs',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN),
+  userController.createUser
+);
+router.put(
+  '/utilisateurs/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN),
+  userController.updateUser
+);
+router.patch(
+  '/utilisateurs/:id/statut',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN),
+  userController.setUserStatus
+);
+router.patch(
+  '/utilisateurs/:id/mot-de-passe',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN),
+  userController.resetUserPassword
+);
+router.delete(
+  '/utilisateurs/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN),
+  userController.deleteUser
+);
 
 export default router;

@@ -112,3 +112,25 @@ export const listHistorique = asyncHandler(async (req, res) => {
 
   return sendSuccess(res, rows, { meta: buildPaginationMeta({ page, limit, total: count }) });
 });
+
+/**
+ * Supprime l'historique des cartes.
+ * `?type=service|membre|tous` restreint la suppression (defaut : tous).
+ */
+export const clearHistorique = asyncHandler(async (req, res) => {
+  const type = toTrimmedString(req.query.type) || 'tous';
+
+  if (!['service', 'membre', 'tous'].includes(type)) {
+    throw ApiError.unprocessable('Type de carte inconnu.', [
+      { field: 'type', message: 'Valeurs acceptees : service, membre, tous.' },
+    ]);
+  }
+
+  const { supprimees } = await cardService.clearHistorique({ type });
+
+  return sendSuccess(
+    res,
+    { supprimees },
+    { message: `${supprimees} entree(s) d'historique supprimee(s).` }
+  );
+});
