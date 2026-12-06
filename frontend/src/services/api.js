@@ -37,12 +37,29 @@ function apiOrigin() {
   return activeBaseUrl.replace(/\/api\/?$/, '');
 }
 
+/**
+ * Origine des fichiers (`/uploads/...`, `/qrcodes/...`).
+ *
+ * En production le build est servi par le meme domaine que l'API : `vercel.json`
+ * reecrit `/uploads/*` et `/qrcodes/*` vers Render. Passer par l'origine de la
+ * page permet de servir directement les fichiers presents dans le build, sans
+ * aller-retour vers Render (ni attente de reveil du service).
+ *
+ * En developpement, Vite ne sert pas ces dossiers : il faut viser l'API.
+ */
+function assetOrigin() {
+  if (!import.meta.env.DEV && typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin;
+  }
+  return apiOrigin();
+}
+
 /** Résout une URL de fichier renvoyée par l'API en URL affichable. */
 export function resolveAssetUrl(value) {
   if (!value) return null;
   // URL absolue, image embarquée (`data:`) ou blob : déjà affichable telle quelle.
   if (/^(https?:\/\/|data:|blob:)/i.test(value)) return value;
-  const origin = apiOrigin();
+  const origin = assetOrigin();
   return `${origin}${value.startsWith('/') ? '' : '/'}${value}`;
 }
 

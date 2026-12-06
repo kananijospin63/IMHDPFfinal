@@ -288,19 +288,20 @@ a {
 .mhdp-brand-text strong {
   display: block;
   font-family: var(--mhdp-font-condensed);
-  font-size: 1.45rem;
+  font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .mhdp-brand-text span {
   display: block;
   font-family: var(--mhdp-font-condensed);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--mhdp-text-muted);
 }
 
@@ -333,9 +334,12 @@ a {
   color: var(--mhdp-text) !important;
   font-family: var(--mhdp-font-condensed);
   font-weight: 600;
-  font-size: 1.17rem;
-  letter-spacing: 0.2px;
-  padding: 0.6rem 1rem !important;
+  /* Poppins est plus large que l'ancienne police condensee : une taille plus
+     moderee et `nowrap` evitent que le menu passe sur deux lignes. */
+  font-size: 0.96rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 0.55rem 0.8rem !important;
   border-radius: 999px;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
@@ -348,10 +352,11 @@ a {
 
 .mhdp-nav-cta {
   font-family: var(--mhdp-font-condensed);
-  font-size: 1.05rem;
+  font-size: 0.93rem;
   font-weight: 600;
-  letter-spacing: 0.3px;
-  padding: 0.72rem 1.35rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 0.66rem 1.1rem;
 }
 
 .mhdp-menu-toggle {
@@ -385,12 +390,12 @@ a {
   }
 
   .mhdp-nav-link {
-    font-size: 1.08rem;
-    letter-spacing: 0.2px;
+    font-size: 0.9rem;
+    letter-spacing: 0;
   }
 
   .mhdp-nav-cta {
-    font-size: 1rem;
+    font-size: 0.88rem;
   }
 }
 
@@ -413,14 +418,14 @@ a {
   }
 
   .mhdp-nav-link {
-    font-size: 1.02rem;
-    padding: 0.5rem 0.55rem !important;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.5rem !important;
   }
 
   .mhdp-nav-cta {
-    font-size: 0.95rem;
-    padding: 0.62rem 0.9rem;
-    margin-left: 0.5rem !important;
+    font-size: 0.86rem;
+    padding: 0.6rem 0.8rem;
+    margin-left: 0.4rem !important;
   }
 }
 
