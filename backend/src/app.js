@@ -42,6 +42,8 @@ const VERCEL_PREVIEW_PATTERN = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i;
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   if (allowedOrigins.includes(origin)) return true;
+  // Les URL Vercel changent a chaque deploiement (domaine de projet, alias,
+  // previsualisation) : les accepter evite un 403 apres chaque renommage.
   if (env.allowVercelPreviews && VERCEL_PREVIEW_PATTERN.test(origin)) return true;
   return !env.isProduction && LOCAL_ORIGIN_PATTERN.test(origin);
 }

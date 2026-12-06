@@ -69,8 +69,12 @@ export const env = {
   port: toInteger(process.env.PORT, 5000),
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   publicUrl: process.env.PUBLIC_URL || process.env.CLIENT_URL || 'http://localhost:5173',
-  // Autorise les URL de previsualisation Vercel (*.vercel.app) en plus de CLIENT_URL.
-  allowVercelPreviews: toBoolean(process.env.ALLOW_VERCEL_PREVIEWS, false),
+  // Autorise les URL Vercel (`*.vercel.app`) en plus de CLIENT_URL.
+  // Actif par defaut : le domaine d'un projet Vercel change (alias de projet,
+  // URL de previsualisation generee a chaque push). Sans cela, chaque nouveau
+  // domaine renvoie 403 « Origine non autorisee » et le site parait hors ligne.
+  // Un domaine personnalise doit, lui, etre ajoute a CLIENT_URL.
+  allowVercelPreviews: toBoolean(process.env.ALLOW_VERCEL_PREVIEWS, true),
 
   db: {
     host: parsedDatabaseUrl?.host || process.env.DB_HOST,

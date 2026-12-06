@@ -3,6 +3,21 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://imhdpffinal.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://imhdpffinal.onrender.com/uploads/:path*"
+    },
+    {
+      "source": "/qrcodes/:path*",
+      "destination": "https://imhdpffinal.onrender.com/qrcodes/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
   ]
 }

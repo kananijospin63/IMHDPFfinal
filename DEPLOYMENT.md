@@ -94,25 +94,52 @@ Fichiers deja prepares dans le depot :
    - **Framework Preset** : Vite (detecte)
    - **Build Command** : `npm run build`
    - **Output Directory** : `dist`
-3. **Environment Variables** (Production + Preview) :
+3. **Environment Variables** : **aucune variable obligatoire**.
+   Le site appelle `/api` sur sa propre origine et `frontend/vercel.json`
+   reecrit la requete vers le service Render (voir ci-dessous).
 
    | Variable | Valeur |
    |---|---|
-   | `VITE_API_URL` | `https://<service>.onrender.com/api` |
+   | `VITE_API_URL` | *(laisser vide)* — uniquement pour pointer vers une API distincte |
 
-   Sans cette variable, le site appelle `/api` sur son propre domaine et toutes
-   les requetes echouent (message d'erreur explicite dans la console navigateur).
+   Ne renseignez `VITE_API_URL` que si le frontend doit joindre une autre API
+   que celle reecrite dans `vercel.json`. Si la valeur pointe vers une adresse
+   morte, la premiere lecture en echec bascule automatiquement sur `/api`.
 
 4. **Deploy**, puis copier le domaine attribue (ex. `https://mhdp.vercel.app`).
 
-`frontend/vercel.json` ajoute la reecriture SPA : un rechargement sur
-`/actualites/mon-slug` ou `/admin/publications` renvoie bien `index.html`.
+`frontend/vercel.json` assure deux choses :
+
+- **Proxy same-origin** : `/api/*`, `/uploads/*` et `/qrcodes/*` sont reecrits
+  vers `https://imhdpffinal.onrender.com/...`. Le navigateur ne parle qu'a son
+  propre domaine : **aucun controle CORS n'est declenche**, et le site continue
+  de fonctionner si le domaine Vercel change ou si un domaine personnalise est
+  ajoute.
+- **Reecriture SPA** : un rechargement sur `/actualites/mon-slug` ou
+  `/admin/publications` renvoie bien `index.html`.
+
+> Si le service Render est renomme, mettez a jour les trois destinations dans
+> `frontend/vercel.json`. C'est le seul endroit ou l'URL de l'API est ecrite
+> cote frontend.
 
 ---
 
 ## 4. Relier les deux (CORS)
 
-Dans Render > `mhdp-api` > **Environment** :
+**Avec le proxy de `vercel.json`, plus aucun appel cross-origin n'est fait depuis
+le navigateur** : le site appelle `/api` sur son propre domaine, et la
+reecriture Vercel transmet la requete au service Render.
+
+Vercel peut neanmoins transmettre l'en-tete `Origin` du site. Deux cas :
+
+- **Domaine `*.vercel.app`** : accepte par defaut (`ALLOW_VERCEL_PREVIEWS`,
+  desormais actif sans configuration). Rien a faire, meme si le domaine du
+  projet change.
+- **Domaine personnalise** (ex. `https://www.mhdp.org`) : l'ajouter a
+  `CLIENT_URL` dans Render, sinon les ecritures (connexion, formulaires,
+  enregistrements) renvoient **403**.
+
+Dans Render > service API > **Environment** :
 
 ```
 CLIENT_URL=https://mhdp.vercel.app
@@ -121,10 +148,8 @@ PUBLIC_URL=https://mhdp.vercel.app
 
 - Plusieurs domaines possibles, separes par des virgules :
   `https://mhdp.vercel.app,https://www.mhdp.org`
-- `ALLOW_VERCEL_PREVIEWS=true` (deja dans `render.yaml`) autorise en plus les URL
-  de previsualisation `*.vercel.app` generees a chaque push.
-- Sans cela, les formulaires renvoient **403 « Origine non autorisee »** et les
-  messages n'arrivent pas au tableau de bord.
+- Sans cela, un appel **cross-origin** renvoie **403 « Origine non autorisee »**
+  (le message affiche est alors « L'API a refuse la requete »).
 
 Apres modification : **Manual Deploy > Deploy latest commit** pour recharger l'API.
 
@@ -177,7 +202,8 @@ priorite et activent TLS automatiquement (Neon l'exige).
 - [ ] Neon : projet cree, `DATABASE_URL` (pooled) copiee.
 - [ ] Render : service deploye, `/api/health` renvoie `database: up`.
 - [ ] Render : `CLIENT_URL` et `PUBLIC_URL` = domaine Vercel definitif.
-- [ ] Vercel : `VITE_API_URL` = `https://<service>.onrender.com/api`.
+- [ ] Vercel : `vercel.json` pointe vers le bon service Render (3 reecritures).
+- [ ] Vercel : `VITE_API_URL` **absente ou vide** (le proxy same-origin s'en charge).
 - [ ] Connexion admin testee sur `https://<domaine>/admin/connexion`.
 - [ ] Envoi d'un message de contact → visible dans le tableau de bord.
 - [ ] Publication avec image → image visible sur le site public.
@@ -193,8 +219,9 @@ priorite et activent TLS automatiquement (Neon l'exige).
 
 | Symptome | Cause probable | Correction |
 |---|---|---|
-| `403 Origine non autorisee` | `CLIENT_URL` ne contient pas le domaine Vercel | mettre a jour puis redeployer l'API |
-| `Network Error` sur le site | `VITE_API_URL` absent ou errone | corriger la variable Vercel et redeployer |
+| `403 Origine non autorisee` | appel cross-origin hors liste `CLIENT_URL` | utiliser le proxy `/api` de `vercel.json` ou mettre a jour `CLIENT_URL` |
+| « L'API est introuvable a cette adresse » | `VITE_API_URL` pointe vers une URL morte | vider la variable et redeployer (repli sur `/api`) |
+| « Impossible de joindre le serveur » | service Render endormi (plan gratuit) ou panne | ouvrir `https://<service>.onrender.com/api/health`, reessayer |
 | `database: down` sur `/api/health` | `DATABASE_URL` invalide / SSL | verifier la chaine Neon (`?sslmode=require`) |
 | Table `admin_users` inexistante | migrations non executees | `npm run db:migrate` |
 | Images perdues apres redeploiement | disque ephemere Render | disque persistant ou stockage externe |
