@@ -122,6 +122,24 @@ Fichiers deja prepares dans le depot :
 > `frontend/vercel.json`. C'est le seul endroit ou l'URL de l'API est ecrite
 > cote frontend.
 
+### Images : statique d'abord, API ensuite
+
+Les reecritures Vercel s'appliquent **apres** la verification du systeme de
+fichiers : un fichier present dans le build est servi directement, sinon la
+requete part vers Render.
+
+Les images existantes sont donc versionnees dans `frontend/public/uploads/`
+(10 fichiers, ~1 Mo). Elles sont copiees telles quelles dans `dist/uploads/` au
+build et restent visibles **meme si le disque de Render est vide** — ce qui est
+le cas apres chaque redeploiement, le plan gratuit n'ayant pas de disque
+persistant.
+
+Consequence a connaitre : une image televersee depuis l'administration part sur
+le disque de Render (elle fonctionne jusqu'au redeploiement suivant), tandis
+qu'une image versionnee dans `public/uploads/` est permanente. Pour un usage
+durable des televersements, ajoutez un disque persistant Render ou un stockage
+externe (S3, Cloudinary).
+
 ---
 
 ## 4. Relier les deux (CORS)
