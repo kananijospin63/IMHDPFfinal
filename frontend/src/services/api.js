@@ -40,7 +40,8 @@ function apiOrigin() {
 /** Résout une URL de fichier renvoyée par l'API en URL affichable. */
 export function resolveAssetUrl(value) {
   if (!value) return null;
-  if (/^https?:\/\//i.test(value)) return value;
+  // URL absolue, image embarquée (`data:`) ou blob : déjà affichable telle quelle.
+  if (/^(https?:\/\/|data:|blob:)/i.test(value)) return value;
   const origin = apiOrigin();
   return `${origin}${value.startsWith('/') ? '' : '/'}${value}`;
 }
