@@ -39,3 +39,26 @@ de ces deux variables et du lien dans `index.html`.
 
 ## Composants à prévoir
 Boutons, cartes, formulaires, tableaux admin, badges de statut, modales, barre de navigation, pied de page (fond `#0b2922`).
+
+### Couleurs des boutons
+
+Deux familles, sur le principe du bouton d'export : fond blanc, contour et texte
+colorés, remplissage plein au survol.
+
+| Famille | Usage | Repos | Survol |
+|---|---|---|---|
+| Verte `#1d6f42` | Actions courantes : imprimer, modifier, vérifier, actualiser, enregistrer, créer, émettre, envoyer, voir, publier | contour et texte verts sur fond blanc | fond plein vert, texte blanc |
+| Rouge `#d31212` | Actions destructives : supprimer, retirer, révoquer, se déconnecter, confirmer une suppression | contour et texte rouges sur fond blanc | fond plein rouge, texte blanc |
+
+Repères d'application :
+
+- **Site public** : les boutons sont bleus au repos (`--mhdp-blue`) et passent au **vert
+  `#1d6f42`** au survol. Les boutons de l'administration restent sur leur famille
+  verte ou rouge.
+- **Tableau de bord** : les boutons de la famille verte prennent le **rouge `#d31212`**
+  au survol, pour que le geste reste lisible comme potentiellement destructif.
+  La portée est limitée par la classe `.dashboard-green-hover`.
+- **Confirmation finale** : le bouton d'un dialogue de suppression reste **plein en rouge**
+  des le repos — c'est l'action irréversible.
+- Portée : les règles de l'administration sont préfixées par `.admin-shell`, ce qui
+  laisse le site public sur sa palette bleue.

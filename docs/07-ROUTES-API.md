@@ -198,15 +198,31 @@ Les suppressions et suppressions de cartes exigent en plus `requireRole(super_ad
 - `POST /publications` et `PUT /publications/:id` — **`multipart/form-data`** :
   `titre` (3–200), `contenu` (≥ 20), `resume` (≤ 600), `categorie` (≤ 80, minuscules),
   `statut` (`brouillon` | `publie`), `datePublication` (ISO facultative),
-  `image` (fichier facultatif), `supprimerImage` (`"true"` pour retirer l'image existante).
+  `image` (fichier facultatif, couverture), `supprimerImage` (`"true"` pour retirer
+  l'image existante),
+  `imageFond` (fichier facultatif, image de fond du contenu), `supprimerImageFond`
+  (`"true"`), `imageFondOpacite` (entier 0–100, défaut 30).
+  Deux images peuvent partir dans la même requête.
   Le `slug` est généré depuis le titre (unicité garantie par suffixe `-2`, `-3`…) et n'est
   régénéré que tant que la publication est en `brouillon`.
 - `PATCH /publications/:id/statut` — corps `{ "statut": "publie" }`. Le passage en `publie`
   renseigne `datePublication` si elle est vide.
-- `DELETE /publications/:id` — `200`, supprime aussi le fichier de couverture.
+- `DELETE /publications/:id` — `200`, supprime aussi les fichiers de couverture et de fond.
 
 Erreurs d'upload : `422` si le fichier n'est pas une image (`image/jpeg`, `image/png`,
 `image/webp`, `image/gif`) ou dépasse `MAX_UPLOAD_SIZE_MB`.
+
+#### Contenu enrichi
+
+`contenu` accepte du HTML : le contenu est mis en forme depuis l'éditeur de
+l'administration (gras, italique, souligné, barré, couleur, taille, titres, listes,
+citation, liens).
+
+**Le HTML est assaini côté serveur avant d'être stocké** (`backend/src/utils/sanitizeHtml.js`) :
+liste blanche de balises et d'attributs, styles limités à quelques propriétés dont la
+valeur est validée, suppression des blocs `script`/`style`/`iframe`/`object`/`embed`/`svg`
+et des URL `javascript:`. Un second passage DOMPurify est appliqué à l'affichage.
+Les contenus plus anciens, saisis en texte brut, restent rendus paragraph par paragraph.
 
 ### Messages (administration)
 - `GET /messages` — `?page&limit&recherche&statut`. `recherche` sur `nom`, `email`, `sujet`.
