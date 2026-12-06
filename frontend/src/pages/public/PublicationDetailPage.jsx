@@ -69,10 +69,16 @@ export default function PublicationDetailPage() {
 
   const paragraphs = toParagraphs(publication.contenu);
   const date = formatDate(publication.datePublication || publication.createdAt);
-  const imageUrl = resolveAssetUrl(publication.imageCouverture);
-  const fondUrl = resolveAssetUrl(publication.imageFond);
-  const fondOpacite = Number.isFinite(publication.imageFondOpacite)
-    ? publication.imageFondOpacite
+  const imageUrl = resolveAssetUrl(publication.imageCouverture ?? publication.image_couverture);
+  // Selon la version de l'API deployee, Sequelize serialise ces deux champs en
+  // camelCase (attributs du modele) ou en snake_case (colonnes brutes ajoutees
+  // par la migration quand le modele n'a pas encore ete redeploye). On accepte
+  // les deux pour que le fond s'affiche dans tous les cas.
+  const fondSource = publication.imageFond ?? publication.image_fond;
+  const fondOpaciteSource = publication.imageFondOpacite ?? publication.image_fond_opacite;
+  const fondUrl = resolveAssetUrl(fondSource);
+  const fondOpacite = Number.isFinite(Number(fondOpaciteSource))
+    ? Number(fondOpaciteSource)
     : 30;
 
   return (

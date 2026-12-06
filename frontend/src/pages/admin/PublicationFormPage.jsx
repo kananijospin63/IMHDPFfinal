@@ -66,10 +66,12 @@ export default function PublicationFormPage() {
           categorie: data.categorie || 'actualite',
           statut: data.statut || 'brouillon',
           datePublication: toDateTimeLocal(data.datePublication),
-          imageFondOpacite: data.imageFondOpacite ?? 30,
+          // L'API peut renvoyer ces champs en camelCase (modele Sequelize) ou en
+          // snake_case (colonnes brutes issues de la migration). On lit les deux.
+          imageFondOpacite: data.imageFondOpacite ?? data.image_fond_opacite ?? 30,
         });
-        setCurrentImage(data.imageCouverture);
-        setCurrentImageFond(data.imageFond);
+        setCurrentImage(data.imageCouverture ?? data.image_couverture);
+        setCurrentImageFond(data.imageFond ?? data.image_fond);
         setLoading(false);
       })
       .catch((error) => {
