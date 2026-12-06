@@ -45,6 +45,21 @@ const uploadSingle = multer({
   },
 }).single('image');
 
+// Formulaire de publication : deux images distinctes peuvent partir dans la
+// même requete — la couverture (`image`) et l'image de fond du contenu
+// (`imageFond`).
+const uploadPublicationImages = multer({
+  storage: multer.memoryStorage(),
+  fileFilter: imageFileFilter,
+  limits: {
+    fileSize: env.upload.maxSizeBytes,
+    files: 2,
+  },
+}).fields([
+  { name: 'image', maxCount: 1 },
+  { name: 'imageFond', maxCount: 1 },
+]);
+
 /** Enregistre les octets reçus en base et attribue un nom public au fichier. */
 async function persist(file) {
   const extension = MIME_TO_EXTENSION[file.mimetype] || '.bin';
@@ -73,6 +88,27 @@ export function uploadImage(req, res, next) {
     if (error) return next(error);
     if (!req.file) return next();
     return persist(req.file).then(() => next()).catch(next);
+  });
+}
+
+/**
+ * Middleware de televersement des deux images d'une publication.
+ * Expose `req.file` (couverture, champ `image`) et `req.fileFond`
+ * (image de fond du contenu, champ `imageFond`), chacun deja stocke en base.
+ */
+export function uploadPublicationImagesMiddleware(req, res, next) {
+  uploadPublicationImages(req, res, (error) => {
+    if (error) return next(error);
+
+    const cover = req.files?.image?.[0];
+    const fond = req.files?.imageFond?.[0];
+
+    const jobs = [];
+    if (cover) jobs.push(persist(cover).then(() => { req.file = cover; }));
+    if (fond) jobs.push(persist(fond).then(() => { req.fileFond = fond; }));
+
+    if (!jobs.length) return next();
+    return Promise.all(jobs).then(() => next()).catch(next);
   });
 }
 

@@ -30,6 +30,20 @@ Publication.init(
       allowNull: true,
       field: 'image_couverture',
     },
+    // Image affichee en fond du contenu de l'article (distincte de la couverture).
+    imageFond: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      field: 'image_fond',
+    },
+    // Opacite de cette image de fond, en pourcentage : 0 = invisible, 100 = opaque.
+    imageFondOpacite: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 30,
+      field: 'image_fond_opacite',
+      validate: { min: { args: [0], msg: 'Opacite minimale : 0.' }, max: { args: [100], msg: 'Opacite maximale : 100.' } },
+    },
     categorie: {
       type: DataTypes.STRING(80),
       allowNull: false,

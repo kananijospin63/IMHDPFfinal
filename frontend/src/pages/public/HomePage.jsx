@@ -5,6 +5,7 @@ import img1 from '../../assets/images/img1.webp';
 import img2 from '../../assets/images/img2.jpg';
 import PublicationCard from '../../components/public/PublicationCard.jsx';
 import { EmptyState, LoadingState } from '../../components/public/StateMessage.jsx';
+import TypewriterText from '../../components/public/TypewriterText.jsx';
 import useApiResource from '../../hooks/useApiResource.js';
 import { listPublications } from '../../services/publicationService.js';
 import {
@@ -75,7 +76,8 @@ export default function HomePage() {
                 <span>{ORGANIZATION.fullName}</span>
               </span>
               <h1 className="mb-3">
-                Agir pour la dignité et la protection de chaque personne
+                Agir pour la dignité et la protection de{' '}
+                <TypewriterText />
               </h1>
               <p className="mb-4" style={{ maxWidth: '58ch' }}>
                 MHDP accompagne les personnes vulnérables, défend leurs droits fondamentaux et

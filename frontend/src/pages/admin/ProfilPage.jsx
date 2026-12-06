@@ -227,7 +227,7 @@ export default function ProfilPage() {
                 onChange={handlePhotoChange}
               />
               {photoAffichee && (
-                <button type="button" className="btn btn-sm btn-outline-secondary" onClick={handleRemovePhoto}>
+                <button type="button" className="btn btn-sm btn-image-remove" onClick={handleRemovePhoto}>
                   <i className="bi bi-trash me-1" aria-hidden="true" />
                   Retirer
                 </button>

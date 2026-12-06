@@ -85,7 +85,7 @@ export default function ImageUploadField({
           <div className="d-flex flex-wrap align-items-center gap-2 mt-2">
             <span className="small text-mhdp-muted">JPEG, PNG, WebP ou GIF — {MAX_SIZE_MB} Mo max.</span>
             {displayedUrl && (
-              <button type="button" className="btn btn-sm btn-mhdp-ghost" onClick={handleRemove}>
+              <button type="button" className="btn btn-sm btn-mhdp-ghost btn-image-remove" onClick={handleRemove}>
                 <i className="bi bi-x-circle me-1" aria-hidden="true" />
                 Retirer
               </button>

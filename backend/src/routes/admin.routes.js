@@ -1,7 +1,7 @@
 // Routes d'administration (préfixe /api/admin) — toutes protégées par JWT.
 import { Router } from 'express';
 import { authenticate, requireRole } from '../middlewares/auth.middleware.js';
-import { uploadImage } from '../middlewares/upload.middleware.js';
+import { uploadImage, uploadPublicationImagesMiddleware } from '../middlewares/upload.middleware.js';
 import { ADMIN_ROLES } from '../constants/roles.js';
 
 import { getStats } from '../controllers/admin/dashboard.controller.js';
@@ -37,8 +37,8 @@ router.patch('/profil/mot-de-passe', profileController.changePassword);
 router.get('/publications', publicationController.listPublications);
 router.get('/publications/options', publicationController.listFilterOptions);
 router.get('/publications/:id', publicationController.getPublication);
-router.post('/publications', uploadImage, publicationController.createPublication);
-router.put('/publications/:id', uploadImage, publicationController.updatePublication);
+router.post('/publications', uploadPublicationImagesMiddleware, publicationController.createPublication);
+router.put('/publications/:id', uploadPublicationImagesMiddleware, publicationController.updatePublication);
 router.patch('/publications/:id/statut', publicationController.updatePublicationStatus);
 router.delete(
   '/publications/:id',

@@ -36,6 +36,7 @@ export const createPublication = asyncHandler(async (req, res) => {
   const payload = validatePublicationPayload(req.body);
   payload.datePublication = normalizeDatePublication(req.body.datePublication);
   payload.imageCouverture = publicUploadUrl(req.file);
+  payload.imageFond = publicUploadUrl(req.fileFond);
 
   const publication = await publicationService.createPublication(payload, req.admin.id);
 
@@ -59,6 +60,14 @@ export const updatePublication = asyncHandler(async (req, res) => {
     payload.imageCouverture = uploaded;
   } else if (req.body.supprimerImage === 'true') {
     payload.imageCouverture = null;
+  }
+
+  // Meme logique pour l'image de fond du contenu.
+  const fond = publicUploadUrl(req.fileFond);
+  if (fond) {
+    payload.imageFond = fond;
+  } else if (req.body.supprimerImageFond === 'true') {
+    payload.imageFond = null;
   }
 
   const publication = await publicationService.updatePublication(id, payload);

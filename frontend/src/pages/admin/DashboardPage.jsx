@@ -58,7 +58,7 @@ export default function DashboardPage() {
     : 'Première connexion';
 
   return (
-    <>
+    <div className="dashboard-green-hover">
       <AdminPageHeader
         eyebrow="Tableau de bord"
         title={`Bonjour ${admin?.nom || ''}`}
@@ -286,6 +286,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

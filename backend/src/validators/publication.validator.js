@@ -1,11 +1,13 @@
 // Validation des publications côté administration.
 import { PUBLICATION_STATUS_VALUES, PUBLICATION_STATUS } from '../constants/roles.js';
 import { ApiError } from '../utils/http.js';
+import { htmlToPlainText, sanitizePublicationHtml } from '../utils/sanitizeHtml.js';
 import { assertNoErrors, toOptionalString, toTrimmedString } from './common.validator.js';
 
 const MAX_TITRE = 200;
 const MAX_RESUME = 600;
 const MAX_CATEGORIE = 80;
+const MAX_CONTENU = 200000;
 
 /**
  * Valide et normalise la charge utile d'une publication.
@@ -24,10 +26,18 @@ export function validatePublicationPayload(body = {}, { partial = false } = {}) 
     }
   }
 
-  const contenu = typeof body.contenu === 'string' ? body.contenu.trim() : '';
+  // Le contenu peut contenir du HTML de mise en forme : il est assaini ici, une
+  // fois pour toutes, puis stocke propre. Le minimum de caractères porte sur le
+  // texte visible, pas sur les balises.
   if (!partial || body.contenu !== undefined) {
-    if (contenu.length < 20) {
+    const brut = typeof body.contenu === 'string' ? body.contenu : '';
+    const contenu = sanitizePublicationHtml(brut);
+    const texte = htmlToPlainText(contenu);
+
+    if (texte.length < 20) {
       errors.push({ field: 'contenu', message: 'Le contenu doit contenir au moins 20 caractères.' });
+    } else if (contenu.length > MAX_CONTENU) {
+      errors.push({ field: 'contenu', message: 'Le contenu est trop long.' });
     } else {
       data.contenu = contenu;
     }
@@ -48,6 +58,19 @@ export function validatePublicationPayload(body = {}, { partial = false } = {}) 
       errors.push({ field: 'categorie', message: 'Catégorie trop longue.' });
     } else {
       data.categorie = categorie.toLowerCase();
+    }
+  }
+
+  // Opacite de l'image de fond du contenu (0-100).
+  if (body.imageFondOpacite !== undefined && body.imageFondOpacite !== '') {
+    const opacite = Number(body.imageFondOpacite);
+    if (!Number.isInteger(opacite) || opacite < 0 || opacite > 100) {
+      errors.push({
+        field: 'imageFondOpacite',
+        message: 'L’opacité doit être un nombre entier entre 0 et 100.',
+      });
+    } else {
+      data.imageFondOpacite = opacite;
     }
   }
 

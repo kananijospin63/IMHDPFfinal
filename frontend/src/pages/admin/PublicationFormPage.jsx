@@ -11,6 +11,7 @@ import AdminPageHeader from '../../components/admin/AdminPageHeader.jsx';
 import AdminAlert from '../../components/admin/AdminAlert.jsx';
 import FormField from '../../components/admin/FormField.jsx';
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx';
+import RichTextEditor from '../../components/admin/RichTextEditor.jsx';
 
 const EMPTY_FORM = {
   titre: '',
@@ -19,6 +20,7 @@ const EMPTY_FORM = {
   categorie: 'actualite',
   statut: 'brouillon',
   datePublication: '',
+  imageFondOpacite: 30,
 };
 
 /** Convertit une date ISO en valeur `datetime-local` (heure locale). */
@@ -41,6 +43,10 @@ export default function PublicationFormPage() {
   const [imageFile, setImageFile] = useState(null);
   const [removeImage, setRemoveImage] = useState(false);
   const [currentImage, setCurrentImage] = useState(null);
+  // Image de fond du contenu : etat independant de la couverture.
+  const [imageFondFile, setImageFondFile] = useState(null);
+  const [removeImageFond, setRemoveImageFond] = useState(false);
+  const [currentImageFond, setCurrentImageFond] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const [globalError, setGlobalError] = useState('');
   const [loading, setLoading] = useState(isEdit);
@@ -60,8 +66,10 @@ export default function PublicationFormPage() {
           categorie: data.categorie || 'actualite',
           statut: data.statut || 'brouillon',
           datePublication: toDateTimeLocal(data.datePublication),
+          imageFondOpacite: data.imageFondOpacite ?? 30,
         });
         setCurrentImage(data.imageCouverture);
+        setCurrentImageFond(data.imageFond);
         setLoading(false);
       })
       .catch((error) => {
@@ -94,7 +102,13 @@ export default function PublicationFormPage() {
   const validate = () => {
     const errors = {};
     if (form.titre.trim().length < 3) errors.titre = 'Le titre doit contenir au moins 3 caractères.';
-    if (form.contenu.trim().length < 20) {
+    // Le contenu est du HTML : on compte le texte visible, pas les balises.
+    const texteContenu = form.contenu
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (texteContenu.length < 20) {
       errors.contenu = 'Le contenu doit contenir au moins 20 caractères.';
     }
     if (form.resume.length > 600) errors.resume = 'Le résumé ne peut pas dépasser 600 caractères.';
@@ -119,6 +133,9 @@ export default function PublicationFormPage() {
     }
     if (imageFile) formData.append('image', imageFile);
     if (removeImage) formData.append('supprimerImage', 'true');
+    if (imageFondFile) formData.append('imageFond', imageFondFile);
+    if (removeImageFond) formData.append('supprimerImageFond', 'true');
+    formData.append('imageFondOpacite', String(form.imageFondOpacite ?? 30));
 
     setSaving(true);
     try {
@@ -205,22 +222,19 @@ export default function PublicationFormPage() {
                   />
                 </FormField>
 
-                <FormField
+                <RichTextEditor
                   label="Contenu"
                   htmlFor="contenu"
-                  error={fieldErrors.contenu}
-                  hint="Séparez les paragraphes par une ligne vide. Aucun HTML n’est interprété."
+                  value={form.contenu}
+                  onChange={(html) => setField('contenu', html)}
+                  error={Boolean(fieldErrors.contenu)}
                   required
-                >
-                  <textarea
-                    id="contenu"
-                    className={`form-control ${fieldErrors.contenu ? 'is-invalid' : ''}`}
-                    rows={14}
-                    value={form.contenu}
-                    onChange={(event) => setField('contenu', event.target.value)}
-                    placeholder="Texte de la publication…"
-                  />
-                </FormField>
+                  hint="Mettez en forme le texte avec la barre d’outils. Séparez les paragraphes par Entrée."
+                  placeholder="Texte de la publication…"
+                />
+                {fieldErrors.contenu && (
+                  <div className="invalid-feedback d-block">{fieldErrors.contenu}</div>
+                )}
               </div>
             </div>
           </div>
@@ -299,6 +313,45 @@ export default function PublicationFormPage() {
                   }}
                   hint="Facultative. Sans image, un visuel dégradé est affiché."
                 />
+              </div>
+
+              <div className="admin-form-section">
+                <h2>Image de fond du contenu</h2>
+                <p className="small text-mhdp-muted">
+                  Affichée derrière le texte de l’article. Distincte de la couverture, qui
+                  illustre la carte dans les listes.
+                </p>
+                <ImageUploadField
+                  label=""
+                  currentUrl={removeImageFond ? null : currentImageFond}
+                  onChange={(file) => {
+                    setImageFondFile(file);
+                    setRemoveImageFond(false);
+                  }}
+                  onRemove={() => {
+                    setImageFondFile(null);
+                    setRemoveImageFond(true);
+                  }}
+                  hint="Facultative. Sans image, le fond reste uni."
+                />
+
+                <FormField
+                  label={`Opacité du fond — ${form.imageFondOpacite} %`}
+                  htmlFor="imageFondOpacite"
+                  hint="Plus le fond est opaque, moins le texte est lisible : restez entre 15 et 45 %."
+                >
+                  <input
+                    id="imageFondOpacite"
+                    type="range"
+                    className="form-range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value={form.imageFondOpacite}
+                    onChange={(event) => setField('imageFondOpacite', Number(event.target.value))}
+                    disabled={!currentImageFond && !imageFondFile}
+                  />
+                </FormField>
               </div>
             </div>
           </div>

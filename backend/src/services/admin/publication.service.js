@@ -71,6 +71,7 @@ export async function updatePublication(id, payload) {
   if (!publication) throw ApiError.notFound('Publication introuvable.');
 
   const previousImage = publication.imageCouverture;
+  const previousFond = publication.imageFond;
   const previousTitre = publication.titre;
 
   // Le slug suit le titre tant que la publication n'a jamais été publiée,
@@ -95,6 +96,10 @@ export async function updatePublication(id, payload) {
     removeUploadedFile(previousImage);
   }
 
+  if (payload.imageFond !== undefined && previousFond && previousFond !== payload.imageFond) {
+    removeUploadedFile(previousFond);
+  }
+
   return publication.reload({ include: [AUTHOR_INCLUDE] });
 }
 
@@ -103,8 +108,10 @@ export async function deletePublication(id) {
   if (!publication) throw ApiError.notFound('Publication introuvable.');
 
   const image = publication.imageCouverture;
+  const fond = publication.imageFond;
   await publication.destroy();
   if (image) removeUploadedFile(image);
+  if (fond) removeUploadedFile(fond);
 
   return { id: Number(id) };
 }

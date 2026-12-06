@@ -1,5 +1,7 @@
 // Détail d'une publication.
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import { ErrorState, LoadingState } from '../../components/public/StateMessage.jsx';
 import ShareBar from '../../components/public/ShareBar.jsx';
 import CommentSection from '../../components/public/CommentSection.jsx';
@@ -8,12 +10,36 @@ import { resolveAssetUrl } from '../../services/api.js';
 import { getPublication } from '../../services/publicationService.js';
 import { formatDate, toParagraphs } from '../../utils/format.js';
 
+// Balises autorisees dans le contenu d'une publication. Le serveur filtre deja
+// (`sanitizeHtml.js`) ; ce second passage protege les contenus plus anciens
+// enregistres avant l'arrivee de l'editeur enrichi.
+const ALLOWED_TAGS = [
+  'p', 'br', 'strong', 'b', 'em', 'i', 'u', 's', 'h2', 'h3', 'h4',
+  'ul', 'ol', 'li', 'blockquote', 'span', 'div', 'a',
+];
+const ALLOWED_ATTR = ['href', 'title', 'target', 'rel', 'style'];
+
+/** Vrai si le contenu contient du balisage (nouvelle mise en forme). */
+function hasMarkup(html) {
+  return typeof html === 'string' && /<\/?[a-z][\s\S]*>/i.test(html);
+}
+
 export default function PublicationDetailPage() {
   const { slug } = useParams();
   const { data: publication, loading, error } = useApiResource(
     () => getPublication(slug),
     [slug]
   );
+
+  // Le contenu est nettoye une seule fois par publication chargee.
+  const contenuHtml = useMemo(() => {
+    if (!publication?.contenu) return '';
+    return DOMPurify.sanitize(publication.contenu, {
+      ALLOWED_TAGS,
+      ALLOWED_ATTR,
+      FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'img'],
+    });
+  }, [publication?.contenu]);
 
   if (loading) {
     return (
@@ -44,6 +70,10 @@ export default function PublicationDetailPage() {
   const paragraphs = toParagraphs(publication.contenu);
   const date = formatDate(publication.datePublication || publication.createdAt);
   const imageUrl = resolveAssetUrl(publication.imageCouverture);
+  const fondUrl = resolveAssetUrl(publication.imageFond);
+  const fondOpacite = Number.isFinite(publication.imageFondOpacite)
+    ? publication.imageFondOpacite
+    : 30;
 
   return (
     <>
@@ -98,10 +128,28 @@ export default function PublicationDetailPage() {
             </p>
           )}
 
-          <div className="publication-body">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-            ))}
+          <div
+            className={`publication-body ${fondUrl ? 'publication-body--fond' : ''}`.trim()}
+            style={
+              fondUrl
+                ? {
+                    // L'image est posee en fond, sous un voile blanc dont
+                    // l'opacite est reglable depuis l'administration : le texte
+                    // reste lisible quelle que soit la photo choisie.
+                    backgroundImage: `linear-gradient(rgba(255,255,255,${
+                      Math.max(0, 100 - fondOpacite) / 100
+                    }), rgba(255,255,255,${Math.max(0, 100 - fondOpacite) / 100})), url("${fondUrl}")`,
+                  }
+                : undefined
+            }
+          >
+            {hasMarkup(publication.contenu) ? (
+              // Contenu mis en forme : rendu HTML deja assaini ci-dessus.
+              <div dangerouslySetInnerHTML={{ __html: contenuHtml }} />
+            ) : (
+              // Ancien contenu en texte brut : un paragraphe par ligne vide.
+              paragraphs.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)
+            )}
           </div>
 
           <ShareBar title={publication.titre} summary={publication.resume || ''} />

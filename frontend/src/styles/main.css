@@ -100,12 +100,14 @@ a {
   color: #fff;
 }
 
+/* Survol du site public : vert institutionnel #1d6f42 (demande du client).
+   Le bleu reste la couleur de repos ; seul le survol change. */
 .btn-mhdp-primary:hover,
 .btn-mhdp-primary:focus {
-  background-color: var(--mhdp-blue-dark);
-  border-color: var(--mhdp-blue-dark);
+  background-color: #1d6f42;
+  border-color: #1d6f42;
   color: #fff;
-  box-shadow: 0 10px 24px rgba(29, 96, 241, 0.28);
+  box-shadow: 0 10px 24px rgba(29, 111, 66, 0.28);
   transform: translateY(-1px);
 }
 
@@ -128,11 +130,13 @@ a {
   color: #fff;
 }
 
+/* Bouton contour sur photo : remplissage vert au survol, comme les autres
+   boutons d'action du site public. */
 .btn-mhdp-outline:hover,
 .btn-mhdp-outline:focus {
-  background-color: #fff;
-  border-color: #fff;
-  color: var(--mhdp-bg-dark);
+  background-color: #1d6f42;
+  border-color: #1d6f42;
+  color: #fff;
 }
 
 .btn-mhdp-ghost {
@@ -141,9 +145,11 @@ a {
   color: var(--mhdp-blue);
 }
 
+/* Meme vert de survol que le bouton principal. */
 .btn-mhdp-ghost:hover,
 .btn-mhdp-ghost:focus {
-  background-color: var(--mhdp-blue);
+  background-color: #1d6f42;
+  border-color: #1d6f42;
   color: #fff;
 }
 
@@ -502,6 +508,74 @@ a {
   color: #fff;
   font-size: clamp(2rem, 4.4vw, 3.3rem);
   line-height: 1.12;
+}
+
+/* ---------- Titre anime du hero ----------
+   La fin de phrase est saisie puis effacee. Pour que le titre ne saute jamais
+   d'une ligne a l'autre pendant le cycle, la zone animee est un bloc en ligne
+   dont la largeur est celle de la plus longue expression (span fantome
+   invisible) : la mise en page est donc identique du debut a la fin. */
+.typewriter {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  text-align: left;
+  /* Evite qu'une expression tres longue ne casse la ligne proprement : on
+     laisse le navigateur revenir a la ligne entre deux mots. */
+  max-width: 100%;
+}
+
+.typewriter-ghost {
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+
+.typewriter-live {
+  position: absolute;
+  inset: 0;
+  white-space: pre-wrap;
+}
+
+.typewriter-text {
+  /* Teinte d'accentuation pour detacher la partie animee du reste du titre. */
+  color: var(--mhdp-gold);
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  border-radius: 1px;
+  animation: typewriter-blink 1s steps(1, end) infinite;
+}
+
+@keyframes typewriter-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sur mobile le titre occupe toute la largeur : on garde le meme mecanisme,
+   sans effet de bord sur la hauteur de ligne. */
+@media (max-width: 575.98px) {
+  .mhdp-hero h1 {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+  }
+}
+
+/* Accessibilite : si l'utilisateur refuse les animations, le curseur reste
+   fixe et le texte est deja complet (voir le composant). */
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 .mhdp-hero p {
@@ -1345,6 +1419,69 @@ a {
 
 .publication-body p:last-child {
   margin-bottom: 0;
+}
+
+/* Contenu sur image de fond : le bloc respire et la photo reste fixe pendant
+   le defilement. Le voile de lisibilite est applique en style inline (il depend
+   de l'opacite choisie dans l'administration). */
+.publication-body--fond {
+  padding: 2rem 2.25rem;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(11, 28, 45, 0.06);
+}
+
+/* Titres et listes issus de l'editeur enrichi. */
+.publication-body h2 {
+  margin: 1.6rem 0 0.7rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.publication-body h3 {
+  margin: 1.3rem 0 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.publication-body h2:first-child,
+.publication-body h3:first-child {
+  margin-top: 0;
+}
+
+.publication-body ul,
+.publication-body ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.5rem;
+}
+
+.publication-body li {
+  margin-bottom: 0.4rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.publication-body blockquote {
+  margin: 1.2rem 0;
+  padding: 0.6rem 0 0.6rem 1.2rem;
+  border-left: 4px solid var(--mhdp-blue);
+  color: var(--mhdp-text-muted);
+  font-style: italic;
+}
+
+.publication-body a {
+  color: var(--mhdp-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .publication-body--fond {
+    padding: 1.25rem 1.1rem;
+  }
 }
 
 /* ========================================================================
@@ -3070,14 +3207,14 @@ a {
 }
 
 .social-link {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 9px;
   background-color: var(--social-color, var(--mhdp-blue));
   color: #fff;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   line-height: 1;
   transition: transform 0.18s ease, filter 0.18s ease;
 }
@@ -3096,16 +3233,17 @@ a {
 
 /* Pied de page : icones plus compactes sur fond bleu nuit. */
 .social-links-footer .social-link {
-  width: 36px;
-  height: 36px;
-  font-size: 1rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 0.85rem;
 }
 
 .social-links-contact .social-link {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 0.9rem;
   box-shadow: 0 4px 10px rgba(11, 28, 45, 0.12);
 }
 
@@ -3547,9 +3685,9 @@ li {
   }
 
   .social-links-contact .social-link {
-    width: 42px;
-    height: 42px;
-    font-size: 1.2rem;
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
   }
 
   /* Les grilles de statistiques passent sur une colonne. */
@@ -3703,8 +3841,7 @@ li {
   border-color: #1d6f42;
   color: #fff;
   box-shadow: none;
-  transform: none;
-}
+  transform: none;}
 
 .admin-shell .btn-mhdp-primary:disabled,
 .admin-shell .btn-mhdp-ghost:disabled {
@@ -3773,4 +3910,249 @@ li {
   background-color: #d31212;
   border-color: #d31212;
   color: #fff;
+}
+
+/* ---------- Tableau de bord : survol rouge des boutons verts ----------
+   Dans le tableau de bord, les boutons de la famille verte (« Retirer »,
+   « Annuler », et tous les boutons d'action des cartes de listes) prennent le
+   rouge #d31212 au survol : le geste reste visible comme potentiellement
+   destructif, alors que la famille rouge (suppression franche) garde son
+   remplissage plein des le repos. */
+.admin-shell .dashboard-green-hover .btn-mhdp-primary:hover,
+.admin-shell .dashboard-green-hover .btn-mhdp-primary:focus,
+.admin-shell .dashboard-green-hover .btn-mhdp-ghost:hover,
+.admin-shell .dashboard-green-hover .btn-mhdp-ghost:focus,
+.admin-shell .dashboard-green-hover .btn-outline-primary:hover,
+.admin-shell .dashboard-green-hover .btn-outline-primary:focus {
+  background-color: #d31212;
+  border-color: #d31212;
+  color: #fff;
+}
+
+/* Le bouton « Retirer » des champs d'image : c'est une action destructive,
+   il bascule donc directement sur la famille rouge. */
+.admin-shell .btn-image-remove {
+  background-color: #fff;
+  border: 1px solid #d31212;
+  color: #d31212;
+}
+
+.admin-shell .btn-image-remove:hover,
+.admin-shell .btn-image-remove:focus {
+  background-color: #d31212;
+  border-color: #d31212;
+  color: #fff;
+}
+
+/* ---------- Editeur de contenu des publications ----------
+   Barre d'outils + zone de saisie enrichie. Les boutons reprennent la famille
+   verte de l'administration, avec un etat actif plein. */
+.rte-shell {
+  border: 1px solid var(--mhdp-border);
+  border-radius: 10px;
+  background: #fff;
+  overflow: visible;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rte-shell:focus-within {
+  border-color: #1d6f42;
+  box-shadow: 0 0 0 3px rgba(29, 111, 66, 0.12);
+}
+
+.rte-shell.is-invalid {
+  border-color: #d31212;
+}
+
+.rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--mhdp-border);
+  background: #f7f8fa;
+  border-radius: 10px 10px 0 0;
+}
+
+.rte-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #3c4257;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.13s ease, color 0.13s ease, border-color 0.13s ease;
+}
+
+.rte-btn:hover {
+  background: #fff;
+  border-color: #1d6f42;
+  color: #1d6f42;
+}
+
+.rte-btn.is-active {
+  background: #1d6f42;
+  border-color: #1d6f42;
+  color: #fff;
+}
+
+.rte-btn-wide {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.rte-caret {
+  font-size: 0.55rem;
+  opacity: 0.7;
+}
+
+.rte-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--mhdp-border);
+}
+
+.rte-dropdown {
+  position: relative;
+}
+
+.rte-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 190px;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--mhdp-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(11, 28, 45, 0.16);
+}
+
+.rte-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.rte-swatch {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.rte-swatch:hover {
+  transform: scale(1.12);
+}
+
+.rte-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--mhdp-text-muted);
+}
+
+.rte-color-input {
+  width: 40px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--mhdp-border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.rte-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mhdp-text);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rte-menu-item:hover {
+  background: rgba(29, 111, 66, 0.08);
+  color: #1d6f42;
+}
+
+.rte-menu-item span:first-child {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  font-weight: 700;
+}
+
+.rte-content {
+  min-height: 260px;
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+  outline: none;
+  font-family: var(--mhdp-font);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mhdp-text);
+}
+
+/* Texte indicatif tant que la zone est vide. */
+.rte-content:empty::before {
+  content: attr(data-placeholder);
+  color: #98a2b3;
+  pointer-events: none;
+}
+
+.rte-content p {
+  margin: 0 0 0.75rem;
+}
+
+.rte-content h2 {
+  margin: 1.1rem 0 0.5rem;
+  font-size: 1.4rem;
+  font-family: var(--mhdp-font-heading);
+}
+
+.rte-content h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.15rem;
+  font-family: var(--mhdp-font-heading);
+}
+
+.rte-content blockquote {
+  margin: 0.75rem 0;
+  padding: 0.4rem 0 0.4rem 1rem;
+  border-left: 3px solid #1d6f42;
+  color: var(--mhdp-text-muted);
+}
+
+.rte-content ul,
+.rte-content ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.rte-content a {
+  color: var(--mhdp-blue);
+  text-decoration: underline;
 }
