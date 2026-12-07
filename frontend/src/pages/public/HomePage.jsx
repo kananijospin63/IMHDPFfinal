@@ -1,9 +1,8 @@
 // Page d'accueil publique : hero, présentation, domaines, actualités, vérification, contact.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import img1 from '../../assets/images/img1.webp';
-import img2 from '../../assets/images/img2.jpg';
 import PublicationCard from '../../components/public/PublicationCard.jsx';
+import ProfilePanel from '../../components/public/ProfilePanel.jsx';
 import { EmptyState, LoadingState } from '../../components/public/StateMessage.jsx';
 import TypewriterText from '../../components/public/TypewriterText.jsx';
 import useApiResource from '../../hooks/useApiResource.js';
@@ -12,9 +11,13 @@ import {
   INTERVENTION_AREAS,
   MISSION_PILLARS,
   ORGANIZATION,
+  PROFILE_PANEL,
 } from '../../utils/constants.js';
 
-const HERO_IMAGES = [img1, img2];
+// Les visuels du heros vivent dans `public/` : leur nom reste stable, ce qui
+// permet de les precharger depuis index.html et de les mettre en cache
+// durablement (au lieu d'un nom hache qui change a chaque build).
+const HERO_IMAGES = ['/hero-1.webp', '/hero-2.webp'];
 const SLIDE_DURATION = 5000;
 
 function HeroSlider() {
@@ -44,6 +47,10 @@ function HeroSlider() {
         src={HERO_IMAGES[current]}
         alt=""
         className="mhdp-hero-slide is-current"
+        // La premiere image est au-dessus de la ligne de flottaison : elle est
+        // chargee en priorite, la suivante attendra.
+        fetchPriority={current === 0 ? 'high' : 'auto'}
+        decoding="async"
       />
       {next !== null && (
         <img
@@ -51,6 +58,8 @@ function HeroSlider() {
           src={HERO_IMAGES[next]}
           alt=""
           className={`mhdp-hero-slide is-next ${transitioning ? 'is-visible' : ''}`}
+          loading="lazy"
+          decoding="async"
         />
       )}
       <div className="mhdp-hero-overlay" />
@@ -66,6 +75,8 @@ export default function HomePage() {
 
   return (
     <>
+      <ProfilePanel {...PROFILE_PANEL} />
+
       <section className="mhdp-hero py-5 py-lg-0">
         <HeroSlider />
         <div className="container">
@@ -215,7 +226,7 @@ export default function HomePage() {
             />
           )}
 
-          {!loading && !error && data?.items.length === 0 && (
+          {!loading && !error && data?.items?.length === 0 && (
             <EmptyState
               icon="bi-journal-text"
               title="Les publications arrivent bientôt"
@@ -223,7 +234,7 @@ export default function HomePage() {
             />
           )}
 
-          {!loading && !error && data?.items.length > 0 && (
+          {!loading && !error && data?.items?.length > 0 && (
             <div className="row g-4">
               {data.items.map((publication) => (
                 <div className="col-md-6 col-lg-4" key={publication.id}>
@@ -251,8 +262,8 @@ export default function HomePage() {
                   <i className="bi bi-qr-code-scan me-2" aria-hidden="true" />
                   Vérifier une carte
                 </Link>
-                <Link to="/agents" className="btn btn-mhdp-ghost">
-                  Voir les agents
+                <Link to="/membres" className="btn btn-mhdp-ghost">
+                  Voir les membres
                 </Link>
               </div>
             </div>

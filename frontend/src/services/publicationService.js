@@ -5,7 +5,9 @@ export async function listPublications({ page = 1, limit = 9, categorie } = {}) 
   const { data } = await api.get('/publications', {
     params: { page, limit, ...(categorie ? { categorie } : {}) },
   });
-  return { items: data.data, meta: data.meta };
+  // `items` reste toujours un tableau : une charge utile inattendue ne doit
+  // pas faire planter le rendu de la page.
+  return { items: Array.isArray(data?.data) ? data.data : [], meta: data?.meta ?? null };
 }
 
 export async function getPublication(slug) {

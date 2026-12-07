@@ -17,9 +17,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 const DEFAULTS = {
   expressions: ['chaque personne', 'chaque enfant', 'chaque famille', 'chaque communauté'],
-  typeSpeed: 85,
-  deleteSpeed: 45,
-  holdDelay: 1900,
+  // Rythme volontairement lent : la lecture doit rester confortable.
+  typeSpeed: 170,
+  deleteSpeed: 90,
+  holdDelay: 3200,
   accentColor: '#f2b705',
   cursorWidth: 3,
 };

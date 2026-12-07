@@ -30,7 +30,7 @@ export default function MembresPage() {
 
           {!loading && error && <ErrorState message={error} onRetry={() => setPage(1)} />}
 
-          {!loading && !error && data?.items.length === 0 && (
+          {!loading && !error && data?.items?.length === 0 && (
             <EmptyState
               icon="bi-people"
               title="Aucun membre publié pour le moment"
@@ -38,7 +38,7 @@ export default function MembresPage() {
             />
           )}
 
-          {!loading && !error && data?.items.length > 0 && (
+          {!loading && !error && data?.items?.length > 0 && (
             <>
               <div className="row g-4">
                 {data.items.map((membre) => (

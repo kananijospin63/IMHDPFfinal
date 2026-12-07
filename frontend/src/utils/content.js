@@ -29,11 +29,6 @@ export const PAGE_INTROS = {
     title: 'Écrivez-nous',
     lead: 'Une question, une demande de partenariat ou un signalement ? Notre équipe vous répond.',
   },
-  agents: {
-    eyebrow: 'Nos équipes',
-    title: 'Les agents de MHDP',
-    lead: 'Les agents de MHDP interviennent au plus près des communautés. Chaque agent dispose d’une carte de service vérifiable.',
-  },
   membres: {
     eyebrow: 'Nos membres',
     title: 'Les membres de MHDP',

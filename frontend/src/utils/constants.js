@@ -65,6 +65,21 @@ export const SOCIAL_LINKS = [
   },
 ];
 
+// Panneau de profil lateral, affiche uniquement sur la page d'accueil.
+// Pour modifier la fiche affichee : photo, nom, fonction, liens sociaux,
+// couleur d'accent et etat d'ouverture au chargement.
+export const PROFILE_PANEL = {
+  title: 'Follow',
+  // Image placee dans `frontend/public` : servie a la racine du site.
+  photo: '/Follow.jpeg',
+  name: 'Mission for Human Dignity and Protection',
+  role: 'Mission Humanitaire pour la Dignité et la Protection',
+  socials: SOCIAL_LINKS,
+  // `true` : le panneau s'ouvre au chargement de la page d'accueil.
+  openByDefault: false,
+  accent: '#0645A8',
+};
+
 export const ADMIN_ROLE_LABELS = {
   super_admin: 'Super administrateur',
   admin: 'Administrateur',
@@ -85,6 +100,11 @@ export const ADMIN_NAV_ITEMS = [
   { label: 'Cartes de service', to: '/admin/cartes-service', icon: 'bi-credit-card-2-front' },
   { label: 'Membres', to: '/admin/membres', icon: 'bi-people' },
   { label: 'Cartes des membres', to: '/admin/cartes-membres', icon: 'bi-person-vcard' },
+  {
+    label: 'Modèle de carte',
+    to: '/admin/modele-carte-membre',
+    icon: 'bi-layout-text-window-reverse',
+  },
   { label: 'Vérification', to: '/admin/verification', icon: 'bi-qr-code-scan' },
   { label: 'Historique', to: '/admin/historique', icon: 'bi-clock-history' },
   // Reserve aux super administrateurs (voir `roles` filtre dans AdminLayout).
@@ -139,7 +159,6 @@ export const PUBLIC_NAV_ITEMS = [
   { label: 'Présentation', to: '/a-propos' },
   { label: 'Domaines', to: '/domaines' },
   { label: 'Actualités', to: '/actualites' },
-  { label: 'Agents', to: '/agents' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -152,7 +171,6 @@ export const FOOTER_LINKS = {
     { label: 'Actualités', to: '/actualites' },
   ],
   people: [
-    { label: 'Agents', to: '/agents' },
     { label: 'Membres', to: '/membres' },
     { label: 'Vérification de carte', to: '/verification' },
     { label: 'Contact', to: '/contact' },

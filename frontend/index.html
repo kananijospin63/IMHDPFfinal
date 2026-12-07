@@ -14,13 +14,13 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#082484" />
     <title>MHDP - Mission for Human Dignity and Protection</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Typographie : Poppins pour les titres, Inter pour les textes courants. -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Typographie : Poppins pour les titres, Inter pour les textes courants.
+         Les polices sont auto-hebergees (src/assets/fonts) : aucune requete
+         vers un service tiers, donc aucun blocage du premier rendu. -->
+    <!-- Visuel principal du heros : precharge pour qu'il s'affiche sans
+         attendre l'execution du JavaScript. Le nom est stable (public/), ce
+         qui permet aussi une mise en cache longue duree. -->
+    <link rel="preload" as="image" href="/hero-1.webp" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>

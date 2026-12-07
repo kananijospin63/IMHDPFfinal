@@ -120,10 +120,18 @@ export default function AgentsPage() {
     {
       key: 'actions',
       header: 'Actions',
-      width: '190px',
+      width: '230px',
       cellClassName: 'text-end',
       render: (row) => (
         <div className="admin-row-actions">
+          <Link
+            to={`/admin/agents/${row.id}`}
+            className="admin-icon-btn"
+            title="Voir le détail"
+            aria-label="Voir le détail de la fiche"
+          >
+            <i className="bi bi-eye" aria-hidden="true" />
+          </Link>
           <Link
             to={`/admin/agents/${row.id}`}
             className="admin-icon-btn"

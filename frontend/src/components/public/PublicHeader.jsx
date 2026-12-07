@@ -1,7 +1,7 @@
 // En-tête public : barre de contact, navigation responsive, identité MHDP.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import logo from '../../assets/images/logo-mhdp.png';
+import logo from '../../assets/images/logo-mhdp.webp';
 import { ORGANIZATION, PUBLIC_NAV_ITEMS } from '../../utils/constants.js';
 
 export default function PublicHeader() {

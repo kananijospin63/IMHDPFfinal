@@ -27,7 +27,7 @@ export default function ProjetsPage() {
 
           {!loading && error && <ErrorState message={error} onRetry={() => setPage(1)} />}
 
-          {!loading && !error && data?.items.length === 0 && (
+          {!loading && !error && data?.items?.length === 0 && (
             <EmptyState
               icon="bi-kanban"
               title="Aucun projet publié pour le moment"
@@ -35,7 +35,7 @@ export default function ProjetsPage() {
             />
           )}
 
-          {!loading && !error && data?.items.length > 0 && (
+          {!loading && !error && data?.items?.length > 0 && (
             <>
               <div className="row g-4">
                 {data.items.map((publication) => (

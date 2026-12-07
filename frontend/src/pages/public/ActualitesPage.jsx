@@ -71,7 +71,7 @@ export default function ActualitesPage() {
 
           {!loading && error && <ErrorState message={error} onRetry={() => setPage(1)} />}
 
-          {!loading && !error && data?.items.length === 0 && (
+          {!loading && !error && data?.items?.length === 0 && (
             <EmptyState
               icon="bi-journal-text"
               title="Aucune publication pour le moment"
@@ -79,7 +79,7 @@ export default function ActualitesPage() {
             />
           )}
 
-          {!loading && !error && data?.items.length > 0 && (
+          {!loading && !error && data?.items?.length > 0 && (
             <>
               <div className="row g-4">
                 {data.items.map((publication) => (

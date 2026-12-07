@@ -7,7 +7,7 @@ import {
 } from '../controllers/publication.controller.js';
 import { createContactMessage } from '../controllers/contact.controller.js';
 import { createComment, listComments } from '../controllers/comment.controller.js';
-import { listAgents, listMembres } from '../controllers/directory.controller.js';
+import { listMembres } from '../controllers/directory.controller.js';
 import { verifyCard } from '../controllers/verification.controller.js';
 import { getStaticMap } from '../controllers/map.controller.js';
 import { createRateLimiter } from '../middlewares/rate-limit.middleware.js';
@@ -37,7 +37,9 @@ const commentRateLimit = createRateLimiter({
 router.get('/publications/:slug/commentaires', listComments);
 router.post('/publications/:slug/commentaires', commentRateLimit, createComment);
 
-router.get('/agents', listAgents);
+// La liste publique des agents n'est plus exposee : la page agents existe
+// uniquement dans le tableau de bord. Les membres restent publiquement
+// consultables.
 router.get('/membres', listMembres);
 
 // Carte statique du siege (Goma / ULPGL). La cle AMap reste cote backend.

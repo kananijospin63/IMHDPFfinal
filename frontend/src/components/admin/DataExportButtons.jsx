@@ -20,9 +20,9 @@ export default function DataExportButtons({ filename, title, columns, getRows, o
       const date = new Date().toLocaleDateString('fr-FR');
 
       if (type === 'excel') {
-        exportToExcel({ filename, sheetName: title, columns, rows });
+        await exportToExcel({ filename, sheetName: title, columns, rows });
       } else {
-        exportToPdf({
+        await exportToPdf({
           filename,
           title,
           subtitle: `${rows.length} enregistrement(s) — export du ${date}`,

@@ -1,9 +1,10 @@
 // Exports de listes d'administration en Excel (.xlsx) et PDF.
 // Les colonnes sont decrites comme { header, value: (row) => ... }.
-import * as XLSX from 'xlsx';
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
-
+//
+// `xlsx`, `jspdf` et `jspdf-autotable` pèsent plusieurs centaines de kilo-octets.
+// Ils ne servent qu'a l'administration et a l'action d'export : ils sont donc
+// charges a la demande (import dynamique) pour ne pas alourdir le premier
+// chargement du site public.
 const NAVY = [8, 36, 132];
 
 function downloadBlob(blob, filename) {
@@ -24,7 +25,8 @@ function cellText(column, row) {
 }
 
 /** Genere un fichier Excel a partir des colonnes et des lignes fournies. */
-export function exportToExcel({ filename, sheetName = 'Donnees', columns, rows }) {
+export async function exportToExcel({ filename, sheetName = 'Donnees', columns, rows }) {
+  const XLSX = await import('xlsx');
   const entetes = columns.map((column) => column.header);
   const donnees = rows.map((row) => columns.map((column) => cellText(column, row)));
 
@@ -51,7 +53,9 @@ export function exportToExcel({ filename, sheetName = 'Donnees', columns, rows }
 }
 
 /** Genere un PDF paysage avec en-tete MHDP, tableau et pied de page numerote. */
-export function exportToPdf({ filename, title, subtitle, columns, rows }) {
+export async function exportToPdf({ filename, title, subtitle, columns, rows }) {
+  const { jsPDF } = await import('jspdf');
+  const { default: autoTable } = await import('jspdf-autotable');
   const paysage = columns.length > 5;
   const doc = new jsPDF({ orientation: paysage ? 'landscape' : 'portrait', unit: 'pt', format: 'a4' });
   const largeur = doc.internal.pageSize.getWidth();
