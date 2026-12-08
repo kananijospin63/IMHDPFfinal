@@ -4980,3 +4980,641 @@ li {
     border: none;
   }
 }
+
+/* ==========================================================================
+   Accueil — structure de page (héros plein écran, bandes, colonnes)
+   Mise en page inspirée d'une référence éditoriale : le contenu, les
+   couleurs et les composants restent ceux de MHDP.
+   ========================================================================== */
+
+/* ---------- 1. Héros plein écran ---------- */
+.mhdp-hero--full {
+  display: flex;
+  align-items: flex-end;
+  min-height: 78svh;
+  padding: 7rem 0 2.5rem;
+}
+
+.mhdp-hero--full > .container {
+  width: 100%;
+}
+
+/* Le héros plein écran place le texte plus bas, souvent devant une zone claire
+   de la photo : le voile neutre est donc renforcé pour garantir le contraste,
+   sans ajouter de couleur à l'image. */
+.mhdp-hero--full .mhdp-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 10, 20, 0.86) 0%,
+    rgba(4, 10, 20, 0.72) 42%,
+    rgba(4, 10, 20, 0.38) 74%,
+    rgba(4, 10, 20, 0.16) 100%
+  );
+}
+
+.hero-content {
+  max-width: 46rem;
+}
+
+.hero-content p {
+  max-width: 52ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-dot {
+  width: 28px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.hero-dot.is-active {
+  width: 34px;
+  background: var(--mhdp-gold);
+}
+
+.hero-arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-arrow {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-arrow:hover,
+.hero-arrow:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- 2. Bande d'engagements ---------- */
+.engagement-band {
+  padding: 2.1rem 0;
+  background: var(--mhdp-gold);
+  color: #23241f;
+}
+
+.engagement-band-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engagement-band-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.3rem 1.75rem;
+  border-left: 1px solid rgba(35, 36, 31, 0.2);
+}
+
+.engagement-band-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.engagement-band-item > i {
+  font-size: 1.9rem;
+  color: rgba(35, 36, 31, 0.82);
+}
+
+.engagement-band-item strong {
+  display: block;
+  font-family: var(--mhdp-font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.engagement-band-item span > span {
+  display: block;
+  font-size: 0.86rem;
+  color: rgba(35, 36, 31, 0.72);
+}
+
+/* ---------- 3. Présentation en deux colonnes ---------- */
+.about-split-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--mhdp-radius-lg);
+  background: var(--mhdp-bg-light);
+  aspect-ratio: 4 / 5;
+}
+
+.about-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-deflist {
+  margin: 2rem 0 1.75rem;
+}
+
+.about-deflist-row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--mhdp-border);
+}
+
+.about-deflist-row:last-child {
+  border-bottom: 1px solid var(--mhdp-border);
+}
+
+.about-deflist-row dt {
+  font-family: var(--mhdp-font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--mhdp-blue);
+}
+
+.about-deflist-row dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--mhdp-text-muted);
+}
+
+/* Lien texte souligné, façon « En savoir plus ». */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--mhdp-blue);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.18s ease, gap 0.18s ease;
+}
+
+.link-arrow:hover,
+.link-arrow:focus-visible {
+  color: #1d6f42;
+  gap: 0.75rem;
+}
+
+/* ---------- 4. Valeurs numérotées sur fond institutionnel ---------- */
+.section-dark {
+  background: var(--mhdp-bg-dark);
+  color: #fff;
+}
+
+.section-dark .section-title {
+  color: #fff;
+}
+
+.section-dark .section-lead {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.section-dark .section-eyebrow {
+  color: var(--mhdp-gold);
+}
+
+.numbered-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numbered-list li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.numbered-list li:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.numbered-index {
+  font-family: var(--mhdp-font-heading);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mhdp-gold);
+}
+
+.numbered-list h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.12rem;
+  color: #fff;
+}
+
+.numbered-list p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- 5. Approche : trois volets dans un même cadre ---------- */
+.split-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--mhdp-border);
+  border-radius: var(--mhdp-radius);
+  background: #fff;
+  box-shadow: var(--mhdp-shadow-sm);
+}
+
+.split-card {
+  padding: 2rem 1.75rem;
+  border-left: 1px solid var(--mhdp-border);
+}
+
+.split-card:first-child {
+  border-left: 0;
+}
+
+.split-card-icon {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 1.5rem;
+  color: var(--mhdp-blue);
+}
+
+.split-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.split-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--mhdp-text-muted);
+}
+
+/* ---------- 6. Domaines en trois colonnes de listes ---------- */
+.domain-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.domain-column h3 {
+  margin: 0 0 1rem;
+  font-size: 1.32rem;
+  color: var(--mhdp-blue);
+}
+
+.domain-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--mhdp-border);
+}
+
+.domain-column li {
+  border-bottom: 1px solid var(--mhdp-border);
+}
+
+.domain-column a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0.25rem;
+  font-size: 0.95rem;
+  color: var(--mhdp-text);
+  text-decoration: none;
+  transition: color 0.16s ease, padding-left 0.16s ease;
+}
+
+.domain-column a > i {
+  flex: 0 0 auto;
+  color: var(--mhdp-text-muted);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.domain-column a:hover,
+.domain-column a:focus-visible {
+  color: var(--mhdp-blue);
+  padding-left: 0.6rem;
+}
+
+.domain-column a:hover > i {
+  color: var(--mhdp-blue);
+  transform: translateX(3px);
+}
+
+/* ---------- 7. Présence et contact ---------- */
+.presence-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--mhdp-border);
+}
+
+.presence-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--mhdp-border);
+}
+
+.presence-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--mhdp-blue-soft);
+  color: var(--mhdp-blue);
+  font-size: 1.1rem;
+}
+
+.presence-list strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.98rem;
+}
+
+.presence-list span > span,
+.presence-list a {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--mhdp-text-muted);
+}
+
+.presence-list a:hover {
+  color: var(--mhdp-blue);
+}
+
+/* ---------- 8. Actualités : une à la une + liste ---------- */
+.news-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.news-featured {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-featured-media {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--mhdp-radius);
+  background: var(--mhdp-bg-light);
+  color: var(--mhdp-text-muted);
+  font-size: 2rem;
+  aspect-ratio: 16 / 10;
+}
+
+.news-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.news-featured:hover .news-featured-media img {
+  transform: scale(1.03);
+}
+
+.news-featured h3 {
+  margin: 0.9rem 0 0.55rem;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.news-featured p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mhdp-text-muted);
+}
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--mhdp-border);
+}
+
+.news-item {
+  border-bottom: 1px solid var(--mhdp-border);
+}
+
+.news-item a {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-thumb {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 7rem;
+  border-radius: 10px;
+  background: var(--mhdp-bg-light);
+  color: var(--mhdp-text-muted);
+  aspect-ratio: 4 / 3;
+}
+
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-item h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: color 0.16s ease;
+}
+
+.news-item a:hover h3 {
+  color: var(--mhdp-blue);
+}
+
+.news-date {
+  font-size: 0.82rem;
+  color: var(--mhdp-text-muted);
+}
+
+/* ---------- 9. Double appel à l'action ---------- */
+.cta-duo-section {
+  background: var(--mhdp-blue);
+  color: #fff;
+}
+
+.cta-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cta-duo-panel {
+  padding: 0 2.5rem;
+}
+
+.cta-duo-panel:first-child {
+  padding-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cta-duo-panel:last-child {
+  padding-right: 0;
+}
+
+.cta-duo-panel h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  color: #fff;
+}
+
+.cta-duo-panel p {
+  margin-bottom: 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cta-duo-panel .link-arrow {
+  color: #fff;
+}
+
+.cta-duo-panel .link-arrow:hover,
+.cta-duo-panel .link-arrow:focus-visible {
+  color: var(--mhdp-gold);
+}
+
+/* ---------- Adaptation aux écrans intermédiaires ---------- */
+@media (max-width: 991.98px) {
+  .mhdp-hero--full {
+    min-height: 68svh;
+    padding-top: 6rem;
+  }
+
+  .news-split,
+  .domain-columns {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-split-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cta-duo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .cta-duo-panel {
+    padding: 0;
+    border-right: 0;
+  }
+
+  .cta-duo-panel:first-child {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .engagement-band-list {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .engagement-band-item {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .engagement-band-item + .engagement-band-item {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(35, 36, 31, 0.2);
+  }
+
+  .split-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .split-card {
+    border-left: 0;
+    border-top: 1px solid var(--mhdp-border);
+  }
+
+  .split-card:first-child {
+    border-top: 0;
+  }
+
+  .about-deflist-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .numbered-list li {
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1rem;
+  }
+
+  .numbered-index {
+    font-size: 1.8rem;
+  }
+
+  .hero-controls {
+    margin-top: 2rem;
+  }
+}

@@ -24,6 +24,9 @@ frontend/tests/output/*
 frontend/tests/.chrome-profiles/
 frontend/.chrome-*
 
+# Artefacts du serveur MCP Playwright (snapshots, captures)
+.playwright-mcp/
+
 # Donnees internes de l assistant
 .workbuddy-ai/
 .workbuddy/
