@@ -6,6 +6,7 @@ import { ErrorState, LoadingState } from '../../components/public/StateMessage.j
 import ShareBar from '../../components/public/ShareBar.jsx';
 import CommentSection from '../../components/public/CommentSection.jsx';
 import useApiResource from '../../hooks/useApiResource.js';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { resolveAssetUrl } from '../../services/api.js';
 import { getPublication } from '../../services/publicationService.js';
 import { formatDate, toParagraphs } from '../../utils/format.js';
@@ -26,6 +27,7 @@ function hasMarkup(html) {
 
 export default function PublicationDetailPage() {
   const { slug } = useParams();
+  const { t, lang } = useI18n();
   const { data: publication, loading, error } = useApiResource(
     () => getPublication(slug),
     [slug]
@@ -57,7 +59,7 @@ export default function PublicationDetailPage() {
         <div className="container" style={{ maxWidth: 760 }}>
           <ErrorState message={error} />
           <div className="text-center mt-4">
-            <Link to="/actualites" className="btn btn-mhdp-ghost btn-sm">
+            <Link to="/publications" className="btn btn-mhdp-ghost btn-sm">
               <i className="bi bi-arrow-left me-2" aria-hidden="true" />
               Retour aux actualités
             </Link>
@@ -68,7 +70,7 @@ export default function PublicationDetailPage() {
   }
 
   const paragraphs = toParagraphs(publication.contenu);
-  const date = formatDate(publication.datePublication || publication.createdAt);
+  const date = formatDate(publication.datePublication || publication.createdAt, {}, lang);
   const imageUrl = resolveAssetUrl(publication.imageCouverture ?? publication.image_couverture);
   // Selon la version de l'API deployee, Sequelize serialise ces deux champs en
   // camelCase (attributs du modele) ou en snake_case (colonnes brutes ajoutees
@@ -85,10 +87,10 @@ export default function PublicationDetailPage() {
     <>
       <section className="page-header page-header-compact">
         <div className="container">
-          <nav aria-label="Fil d’Ariane" className="page-breadcrumb">
-            <Link to="/">Accueil</Link>
+          <nav aria-label={t('publications.breadcrumbLabel')} className="page-breadcrumb">
+            <Link to="/">{t('nav.home')}</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/actualites">Actualités</Link>
+            <Link to="/publications">{t('nav.publications')}</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{publication.titre}</span>
           </nav>
@@ -111,7 +113,8 @@ export default function PublicationDetailPage() {
             )}
             <span>
               <i className="bi bi-eye me-1" aria-hidden="true" />
-              {publication.vues} consultation{publication.vues > 1 ? 's' : ''}
+              {publication.vues}{' '}
+              {publication.vues > 1 ? t('publications.viewsPlural') : t('publications.views')}
             </span>
           </div>
         </div>
@@ -167,13 +170,13 @@ export default function PublicationDetailPage() {
           <hr className="my-5" />
 
           <div className="d-flex flex-wrap justify-content-between gap-3">
-            <Link to="/actualites" className="btn btn-mhdp-ghost btn-sm">
+            <Link to="/publications" className="btn btn-mhdp-ghost btn-sm">
               <i className="bi bi-arrow-left me-2" aria-hidden="true" />
-              Toutes les actualités
+              {t('publications.detailBack')}
             </Link>
-            <Link to="/actualites" className="btn btn-mhdp-primary btn-sm">
+            <Link to="/publications" className="btn btn-mhdp-primary btn-sm">
               <i className="bi bi-grid me-2" aria-hidden="true" />
-              Voir toutes les publications
+              {t('publications.detailGrid')}
             </Link>
           </div>
         </div>

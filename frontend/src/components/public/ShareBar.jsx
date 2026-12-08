@@ -1,8 +1,10 @@
 // Barre de partage d'une publication (réseaux sociaux, email, copie du lien).
 import { useState } from 'react';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
 
 export default function ShareBar({ title = 'Publication MHDP', summary = '' }) {
   const [copied, setCopied] = useState(false);
+  const { t } = useI18n();
 
   const url = typeof window === 'undefined' ? '' : window.location.href;
   const encodedUrl = encodeURIComponent(url);
@@ -79,14 +81,14 @@ export default function ShareBar({ title = 'Publication MHDP', summary = '' }) {
     <div className="share-bar">
       <span className="share-bar-label">
         <i className="bi bi-share me-2" aria-hidden="true" />
-        Partager
+        {t('contact.share')}
       </span>
 
       <div className="share-bar-actions">
         {canNativeShare && (
           <button type="button" className="share-btn is-native" onClick={handleNativeShare}>
             <i className="bi bi-send" aria-hidden="true" />
-            <span>Partager</span>
+            <span>{t('contact.share')}</span>
           </button>
         )}
 
@@ -97,8 +99,8 @@ export default function ShareBar({ title = 'Publication MHDP', summary = '' }) {
             href={network.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Partager sur ${network.label}`}
-            title={`Partager sur ${network.label}`}
+            aria-label={`${t('contact.shareOn')} ${network.label}`}
+            title={`${t('contact.shareOn')} ${network.label}`}
           >
             <i className={`bi ${network.icon}`} aria-hidden="true" />
             <span>{network.label}</span>
@@ -107,7 +109,7 @@ export default function ShareBar({ title = 'Publication MHDP', summary = '' }) {
 
         <button type="button" className="share-btn is-copy" onClick={handleCopy}>
           <i className={`bi ${copied ? 'bi-check2' : 'bi-link-45deg'}`} aria-hidden="true" />
-          <span>{copied ? 'Lien copié' : 'Copier le lien'}</span>
+          <span>{copied ? t('contact.linkCopied') : t('contact.copyLink')}</span>
         </button>
       </div>
     </div>

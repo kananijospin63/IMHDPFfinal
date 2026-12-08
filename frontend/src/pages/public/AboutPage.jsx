@@ -1,43 +1,120 @@
-// Page de présentation de l'organisation.
+// Page « À propos » : présentation de l'organisation.
+//
+// Structure reprise de la page équivalente du site de référence : bandeau,
+// repères, « qui sommes-nous », histoire, ce que nous faisons, valeurs,
+// domaines, puis appel à l'action. Les textes et les couleurs restent ceux de
+// MHDP ; seules la mise en page et l'ordre des blocs changent.
 import { Link } from 'react-router-dom';
 import PageHeader from '../../components/public/PageHeader.jsx';
-import { ABOUT_PARAGRAPHS, PAGE_INTROS, VALUES } from '../../utils/content.js';
-import { MISSION_PILLARS, ORGANIZATION } from '../../utils/constants.js';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
+import {
+  ABOUT_PARAGRAPHS,
+  ABOUT_PARAGRAPHS_EN,
+  DOMAIN_DETAILS,
+  VALUES,
+} from '../../utils/content.js';
+import {
+  INTERVENTION_AREAS,
+  MISSION_PILLARS,
+  ORGANIZATION,
+  localized,
+} from '../../utils/constants.js';
+
+// Repères affichés sous le bandeau (mêmes engagements que l'accueil).
+const COMMITMENTS = [
+  { icon: 'bi-gem', titleKey: 'home.commitment1Title', textKey: 'home.commitment1Text' },
+  { icon: 'bi-shield-check', titleKey: 'home.commitment2Title', textKey: 'home.commitment2Text' },
+  { icon: 'bi-eye', titleKey: 'home.commitment3Title', textKey: 'home.commitment3Text' },
+];
 
 export default function AboutPage() {
+  const { t, lang } = useI18n();
+  const paragraphs = lang === 'en' ? ABOUT_PARAGRAPHS_EN : ABOUT_PARAGRAPHS;
+
   return (
     <>
-      <PageHeader {...PAGE_INTROS.about} />
+      <PageHeader
+        eyebrow={t('about.eyebrow')}
+        title={t('about.title')}
+        lead={t('about.lead')}
+        image="/hero-1.webp"
+      />
 
+      {/* Repères */}
+      <section className="engagement-band" aria-label={t('home.commitmentsLabel')}>
+        <div className="container">
+          <ul className="engagement-band-list">
+            {COMMITMENTS.map((item) => (
+              <li className="engagement-band-item" key={item.titleKey}>
+                <i className={`bi ${item.icon}`} aria-hidden="true" />
+                <span>
+                  <strong>{t(item.titleKey)}</strong>
+                  <span>{t(item.textKey)}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Qui sommes-nous */}
       <section className="section">
         <div className="container">
-          <div className="row g-4 align-items-start">
+          <div className="row g-4 g-lg-5 align-items-start">
+            <div className="col-lg-5">
+              <figure className="about-split-media">
+                <img src="/hero-2.webp" alt="" loading="lazy" decoding="async" />
+              </figure>
+            </div>
             <div className="col-lg-7">
-              <span className="section-eyebrow">Notre organisation</span>
-              <h2 className="section-title">Une organisation au service des personnes</h2>
-              {ABOUT_PARAGRAPHS.map((paragraph) => (
-                <p key={paragraph.slice(0, 30)} className="section-lead">
+              <span className="section-eyebrow">{t('about.introEyebrow')}</span>
+              <h2 className="section-title">{t('about.introTitle')}</h2>
+              {paragraphs.map((paragraph) => (
+                <p className="section-lead" key={paragraph.slice(0, 40)}>
                   {paragraph}
                 </p>
               ))}
+
+              <dl className="about-deflist">
+                {MISSION_PILLARS.map((pillar) => (
+                  <div className="about-deflist-row" key={pillar.title}>
+                    <dt>{localized(pillar, 'title', lang)}</dt>
+                    <dd>{localized(pillar, 'text', lang)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Notre histoire + fiche d'identité */}
+      <section className="section section-light">
+        <div className="container">
+          <div className="row g-4 g-lg-5 align-items-start">
+            <div className="col-lg-7">
+              <span className="section-eyebrow">{t('about.historyEyebrow')}</span>
+              <h2 className="section-title">{t('about.historyTitle')}</h2>
+              <p className="section-lead">{t('about.historyLead')}</p>
+              <p className="section-lead mb-0">{t('about.identityLead')}</p>
             </div>
 
             <div className="col-lg-5">
               <div className="card-mhdp p-4">
-                <h3 className="h6 mb-3">En bref</h3>
+                <h3 className="h6 mb-3">{t('about.briefTitle')}</h3>
                 <dl className="row small mb-0">
-                  <dt className="col-5 text-mhdp-muted fw-normal">Nom complet</dt>
+                  <dt className="col-5 text-mhdp-muted fw-normal">{t('about.briefName')}</dt>
                   <dd className="col-7 mb-2">{ORGANIZATION.fullName}</dd>
 
-                  <dt className="col-5 text-mhdp-muted fw-normal">Siège</dt>
+                  <dt className="col-5 text-mhdp-muted fw-normal">{t('about.briefSeat')}</dt>
                   <dd className="col-7 mb-2">{ORGANIZATION.address}</dd>
 
-                  <dt className="col-5 text-mhdp-muted fw-normal">Email</dt>
+                  <dt className="col-5 text-mhdp-muted fw-normal">{t('about.briefEmail')}</dt>
                   <dd className="col-7 mb-2">
                     <a href={`mailto:${ORGANIZATION.email}`}>{ORGANIZATION.email}</a>
                   </dd>
 
-                  <dt className="col-5 text-mhdp-muted fw-normal">Téléphone</dt>
+                  <dt className="col-5 text-mhdp-muted fw-normal">{t('about.briefPhone')}</dt>
                   <dd className="col-7 mb-0">
                     <a href={`tel:${ORGANIZATION.phone.replace(/\s/g, '')}`}>
                       {ORGANIZATION.phone}
@@ -50,50 +127,51 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section-light">
+      {/* Ce que nous faisons */}
+      <section className="section">
         <div className="container">
-          <div className="text-center mb-5">
-            <span className="section-eyebrow">Cap</span>
-            <h2 className="section-title">Mission, vision et valeurs</h2>
-          </div>
-          <div className="row g-4">
-            {MISSION_PILLARS.map((pillar) => (
-              <div className="col-md-4" key={pillar.title}>
-                <article className="card-mhdp p-4 h-100">
-                  <div className="card-mhdp-icon mb-3">
-                    <i className={`bi ${pillar.icon}`} aria-hidden="true" />
-                  </div>
-                  <h3 className="h6 mb-2">{pillar.title}</h3>
-                  <p className="small text-mhdp-muted mb-0">{pillar.text}</p>
-                </article>
-              </div>
+          <span className="section-eyebrow">{t('about.whatEyebrow')}</span>
+          <h2 className="section-title">{t('about.whatTitle')}</h2>
+          <p className="section-lead">{t('about.whatLead')}</p>
+
+          <ol className="numbered-list numbered-list--light mt-4">
+            {INTERVENTION_AREAS.map((area, position) => (
+              <li key={area.title}>
+                <span className="numbered-index" aria-hidden="true">
+                  {String(position + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{localized(area, 'title', lang)}</h3>
+                  <p>{localized(area, 'text', lang)}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="section">
+      {/* Valeurs */}
+      <section className="section section-light">
         <div className="container">
-          <div className="row g-4">
+          <div className="row g-4 g-lg-5">
             <div className="col-lg-4">
-              <span className="section-eyebrow">Nos valeurs</span>
-              <h2 className="section-title">Ce qui guide nos décisions</h2>
-              <p className="section-lead">
-                Nos valeurs ne sont pas décoratives : elles déterminent la manière dont nous
-                intervenons auprès des personnes et des communautés.
-              </p>
+              <span className="section-eyebrow">{t('about.valuesEyebrow')}</span>
+              <h2 className="section-title">{t('about.valuesTitle')}</h2>
+              <p className="section-lead">{t('about.valuesLead')}</p>
             </div>
             <div className="col-lg-8">
               <div className="row g-3">
                 {VALUES.map((value) => (
                   <div className="col-sm-6" key={value.title}>
-                    <div className="d-flex gap-3 p-3 h-100">
+                    <div className="value-tile">
                       <span className="card-mhdp-icon gold flex-shrink-0" aria-hidden="true">
                         <i className={`bi ${value.icon}`} />
                       </span>
                       <div>
-                        <h3 className="h6 mb-1">{value.title}</h3>
-                        <p className="small text-mhdp-muted mb-0">{value.text}</p>
+                        <h3 className="h6 mb-1">{localized(value, 'title', lang)}</h3>
+                        <p className="small text-mhdp-muted mb-0">
+                          {localized(value, 'text', lang)}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -104,21 +182,51 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Domaines d'intervention */}
+      <section className="section">
+        <div className="container">
+          <span className="section-eyebrow">{t('about.domainsEyebrow')}</span>
+          <h2 className="section-title">{t('about.domainsTitle')}</h2>
+          <p className="section-lead">{t('about.domainsLead')}</p>
+
+          <div className="domain-columns">
+            {DOMAIN_DETAILS.map((domain) => {
+              const points =
+                lang === 'en' && domain.en?.points ? domain.en.points : domain.points;
+              return (
+                <div className="domain-column" key={domain.title}>
+                  <h3>{localized(domain, 'title', lang)}</h3>
+                  <ul>
+                    {points.map((point) => (
+                      <li key={point}>
+                        <Link to="/domaines">
+                          <span>{point}</span>
+                          <i className="bi bi-arrow-right" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Appel à l'action */}
       <section className="section section-light">
         <div className="container">
           <div className="card-mhdp p-4 p-lg-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
             <div>
-              <h2 className="h4 mb-2">Découvrir nos domaines d’intervention</h2>
-              <p className="text-mhdp-muted mb-0">
-                Protection, promotion de la dignité et renforcement des capacités.
-              </p>
+              <h2 className="h4 mb-2">{t('about.ctaTitle')}</h2>
+              <p className="text-mhdp-muted mb-0">{t('about.ctaText')}</p>
             </div>
             <div className="d-flex flex-wrap gap-2">
               <Link to="/domaines" className="btn btn-mhdp-primary">
-                Nos domaines
+                {t('about.ctaDomains')}
               </Link>
               <Link to="/contact" className="btn btn-mhdp-ghost">
-                Nous contacter
+                {t('about.ctaContact')}
               </Link>
             </div>
           </div>

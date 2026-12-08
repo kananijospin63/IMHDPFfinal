@@ -12,7 +12,8 @@
 //   9. double appel à l'action
 //
 // Les couleurs, les textes et les composants restent ceux de MHDP : seuls
-// l'ordre et la mise en page des sections changent.
+// l'ordre et la mise en page des sections changent. Tous les libellés passent
+// par le dictionnaire (`i18n`) pour suivre la langue choisie.
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LocationMap from '../../components/public/LocationMap.jsx';
@@ -20,11 +21,18 @@ import ProfilePanel from '../../components/public/ProfilePanel.jsx';
 import { EmptyState, LoadingState } from '../../components/public/StateMessage.jsx';
 import TypewriterText from '../../components/public/TypewriterText.jsx';
 import useApiResource from '../../hooks/useApiResource.js';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { resolveAssetUrl } from '../../services/api.js';
 import { listPublications } from '../../services/publicationService.js';
 import { formatDate, truncate } from '../../utils/format.js';
-import { ABOUT_PARAGRAPHS, APPROACH_STEPS, DOMAIN_DETAILS, VALUES } from '../../utils/content.js';
-import { MISSION_PILLARS, ORGANIZATION, PROFILE_PANEL } from '../../utils/constants.js';
+import {
+  ABOUT_PARAGRAPHS,
+  ABOUT_PARAGRAPHS_EN,
+  APPROACH_STEPS,
+  DOMAIN_DETAILS,
+  VALUES,
+} from '../../utils/content.js';
+import { MISSION_PILLARS, ORGANIZATION, PROFILE_PANEL, localized } from '../../utils/constants.js';
 
 // Les visuels du heros vivent dans `public/` : leur nom reste stable, ce qui
 // permet de les precharger depuis index.html et de les mettre en cache
@@ -32,12 +40,19 @@ import { MISSION_PILLARS, ORGANIZATION, PROFILE_PANEL } from '../../utils/consta
 const HERO_IMAGES = ['/hero-1.webp', '/hero-2.webp'];
 const SLIDE_DURATION = 6000;
 
+// Fins de phrase animees du titre : meme intention dans les deux langues,
+// tableau stable pour ne pas relancer l'animation a chaque rendu.
+const HERO_EXPRESSIONS = {
+  fr: ['chaque personne', 'chaque enfant', 'chaque famille', 'chaque communauté'],
+  en: ['every person', 'every child', 'every family', 'every community'],
+};
+
 // Engagements affiches dans la bande situee sous le heros (contenu inchange :
 // ils etaient auparavant dans le panneau du heros).
 const COMMITMENTS = [
-  { icon: 'bi-gem', title: 'Dignité humaine', text: 'Chaque personne compte' },
-  { icon: 'bi-shield-check', title: 'Protection', text: 'Des personnes vulnérables' },
-  { icon: 'bi-eye', title: 'Transparence', text: 'Et redevabilité' },
+  { icon: 'bi-gem', titleKey: 'home.commitment1Title', textKey: 'home.commitment1Text' },
+  { icon: 'bi-shield-check', titleKey: 'home.commitment2Title', textKey: 'home.commitment2Text' },
+  { icon: 'bi-eye', titleKey: 'home.commitment3Title', textKey: 'home.commitment3Text' },
 ];
 
 /**
@@ -69,14 +84,15 @@ function HeroBackdrop({ index }) {
 
 /** Actualite mise en avant : grande image, categorie, titre, resume, date. */
 function FeaturedPublication({ publication }) {
+  const { t, lang } = useI18n();
   const { titre, slug, resume, categorie, datePublication, createdAt, imageCouverture } =
     publication;
   const imageUrl = resolveAssetUrl(imageCouverture);
-  const date = formatDate(datePublication || createdAt);
+  const date = formatDate(datePublication || createdAt, {}, lang);
   const [imageBroken, setImageBroken] = useState(false);
 
   return (
-    <Link to={`/actualites/${slug}`} className="news-featured">
+    <Link to={`/publications/${slug}`} className="news-featured">
       <span className="news-featured-media">
         {imageUrl && !imageBroken ? (
           <img src={imageUrl} alt="" loading="lazy" onError={() => setImageBroken(true)} />
@@ -85,7 +101,7 @@ function FeaturedPublication({ publication }) {
         )}
       </span>
       <span className="d-flex align-items-center gap-2 mt-3 flex-wrap">
-        <span className="badge-mhdp text-capitalize">{categorie || 'actualité'}</span>
+        <span className="badge-mhdp text-capitalize">{categorie || t('common.publication')}</span>
         {date && <time className="news-date">{date}</time>}
       </span>
       <h3>{titre}</h3>
@@ -96,13 +112,14 @@ function FeaturedPublication({ publication }) {
 
 /** Ligne d'actualite : vignette, titre, date. */
 function NewsRow({ publication }) {
+  const { lang } = useI18n();
   const { titre, slug, datePublication, createdAt, imageCouverture } = publication;
   const imageUrl = resolveAssetUrl(imageCouverture);
-  const date = formatDate(datePublication || createdAt);
+  const date = formatDate(datePublication || createdAt, {}, lang);
 
   return (
     <li className="news-item">
-      <Link to={`/actualites/${slug}`}>
+      <Link to={`/publications/${slug}`}>
         <span className="news-thumb">
           {imageUrl ? (
             <img src={imageUrl} alt="" loading="lazy" />
@@ -120,6 +137,7 @@ function NewsRow({ publication }) {
 }
 
 export default function HomePage() {
+  const { t, lang } = useI18n();
   const [slide, setSlide] = useState(0);
   const { data, loading, error } = useApiResource(
     () => listPublications({ limit: 4 }),
@@ -141,6 +159,7 @@ export default function HomePage() {
 
   const publications = data?.items ?? [];
   const [featured, ...others] = publications;
+  const paragraphs = lang === 'en' ? ABOUT_PARAGRAPHS_EN : ABOUT_PARAGRAPHS;
 
   return (
     <>
@@ -153,33 +172,31 @@ export default function HomePage() {
           <div className="hero-content">
             <span className="mhdp-hero-badge mb-3">
               <i className="bi bi-globe2" aria-hidden="true" />
-              <span>{ORGANIZATION.fullName}</span>
+              <span>{t('home.heroBadge')}</span>
             </span>
             <h1 className="mb-3">
-              Agir pour la dignité et la protection de <TypewriterText />
+              {t('home.heroTitleBefore')}{' '}
+              <TypewriterText expressions={HERO_EXPRESSIONS[lang] || HERO_EXPRESSIONS.fr} />
             </h1>
-            <p className="mb-4">
-              MHDP accompagne les personnes vulnérables, défend leurs droits fondamentaux et
-              mobilise les communautés autour d’une même exigence : la dignité humaine.
-            </p>
+            <p className="mb-4">{t('home.heroLead')}</p>
             <div className="hero-actions">
               <Link to="/a-propos" className="btn btn-mhdp-primary">
-                Découvrir MHDP
+                {t('home.heroPrimary')}
                 <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
               </Link>
               <Link to="/contact" className="btn btn-mhdp-outline">
-                Nous contacter
+                {t('home.heroSecondary')}
               </Link>
             </div>
 
             <div className="hero-controls">
-              <div className="hero-dots" role="group" aria-label="Images du héros">
+              <div className="hero-dots" role="group" aria-label={t('home.heroDotsLabel')}>
                 {HERO_IMAGES.map((source, position) => (
                   <button
                     key={source}
                     type="button"
                     className={`hero-dot${position === slide ? ' is-active' : ''}`}
-                    aria-label={`Image ${position + 1} sur ${HERO_IMAGES.length}`}
+                    aria-label={`${position + 1} / ${HERO_IMAGES.length}`}
                     aria-current={position === slide}
                     onClick={() => goTo(position)}
                   />
@@ -189,7 +206,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   className="hero-arrow"
-                  aria-label="Image précédente"
+                  aria-label={t('home.heroPrev')}
                   onClick={() => goTo(slide - 1)}
                 >
                   <i className="bi bi-chevron-left" aria-hidden="true" />
@@ -197,7 +214,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   className="hero-arrow"
-                  aria-label="Image suivante"
+                  aria-label={t('home.heroNext')}
                   onClick={() => goTo(slide + 1)}
                 >
                   <i className="bi bi-chevron-right" aria-hidden="true" />
@@ -209,15 +226,15 @@ export default function HomePage() {
       </section>
 
       {/* 2 — Bande d'engagements */}
-      <section className="engagement-band" aria-label="Nos engagements">
+      <section className="engagement-band" aria-label={t('home.commitmentsLabel')}>
         <div className="container">
           <ul className="engagement-band-list">
             {COMMITMENTS.map((item) => (
-              <li className="engagement-band-item" key={item.title}>
+              <li className="engagement-band-item" key={item.titleKey}>
                 <i className={`bi ${item.icon}`} aria-hidden="true" />
                 <span>
-                  <strong>{item.title}</strong>
-                  <span>{item.text}</span>
+                  <strong>{t(item.titleKey)}</strong>
+                  <span>{t(item.textKey)}</span>
                 </span>
               </li>
             ))}
@@ -235,11 +252,9 @@ export default function HomePage() {
               </figure>
             </div>
             <div className="col-lg-7">
-              <span className="section-eyebrow">Qui sommes-nous</span>
-              <h2 className="section-title">
-                Une organisation engagée au service des personnes
-              </h2>
-              {ABOUT_PARAGRAPHS.map((paragraph) => (
+              <span className="section-eyebrow">{t('home.aboutEyebrow')}</span>
+              <h2 className="section-title">{t('home.aboutTitle')}</h2>
+              {paragraphs.map((paragraph) => (
                 <p className="section-lead" key={paragraph.slice(0, 40)}>
                   {paragraph}
                 </p>
@@ -248,14 +263,14 @@ export default function HomePage() {
               <dl className="about-deflist">
                 {MISSION_PILLARS.map((pillar) => (
                   <div className="about-deflist-row" key={pillar.title}>
-                    <dt>{pillar.title}</dt>
-                    <dd>{pillar.text}</dd>
+                    <dt>{localized(pillar, 'title', lang)}</dt>
+                    <dd>{localized(pillar, 'text', lang)}</dd>
                   </div>
                 ))}
               </dl>
 
               <Link to="/a-propos" className="link-arrow">
-                Découvrir MHDP
+                {t('home.aboutLink')}
                 <i className="bi bi-arrow-right" aria-hidden="true" />
               </Link>
             </div>
@@ -270,12 +285,9 @@ export default function HomePage() {
               négative du `.row` et provoque un défilement horizontal. */}
           <div className="row g-4 g-lg-5">
             <div className="col-lg-4">
-              <span className="section-eyebrow">Nos valeurs</span>
-              <h2 className="section-title">Ce qui guide notre action</h2>
-              <p className="section-lead mb-0">
-                Dignité humaine, intégrité, solidarité, transparence et redevabilité envers les
-                communautés servies.
-              </p>
+              <span className="section-eyebrow">{t('home.valuesEyebrow')}</span>
+              <h2 className="section-title">{t('home.valuesTitle')}</h2>
+              <p className="section-lead mb-0">{t('home.valuesLead')}</p>
             </div>
             <div className="col-lg-8">
               <ol className="numbered-list">
@@ -285,8 +297,8 @@ export default function HomePage() {
                       {String(position + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3>{value.title}</h3>
-                      <p>{value.text}</p>
+                      <h3>{localized(value, 'title', lang)}</h3>
+                      <p>{localized(value, 'text', lang)}</p>
                     </div>
                   </li>
                 ))}
@@ -299,18 +311,15 @@ export default function HomePage() {
       {/* 5 — Approche */}
       <section className="section section-light">
         <div className="container">
-          <span className="section-eyebrow">Notre approche</span>
-          <h2 className="section-title">Identifier, orienter, accompagner</h2>
-          <p className="section-lead">
-            Chaque situation signalée suit le même chemin, du premier entretien au suivi de la
-            personne accompagnée.
-          </p>
+          <span className="section-eyebrow">{t('home.approachEyebrow')}</span>
+          <h2 className="section-title">{t('home.approachTitle')}</h2>
+          <p className="section-lead">{t('home.approachLead')}</p>
           <div className="split-cards">
             {APPROACH_STEPS.map((step) => (
               <article className="split-card" key={step.title}>
                 <i className={`bi ${step.icon} split-card-icon`} aria-hidden="true" />
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <h3>{localized(step, 'title', lang)}</h3>
+                <p>{localized(step, 'text', lang)}</p>
               </article>
             ))}
           </div>
@@ -320,34 +329,35 @@ export default function HomePage() {
       {/* 6 — Domaines d'intervention */}
       <section className="section">
         <div className="container">
-          <span className="section-eyebrow">Domaines d’intervention</span>
-          <h2 className="section-title">Nos axes d’action</h2>
-          <p className="section-lead">
-            Nos interventions s’organisent autour de la protection, de la promotion de la
-            dignité et du renforcement des capacités locales.
-          </p>
+          <span className="section-eyebrow">{t('home.domainsEyebrow')}</span>
+          <h2 className="section-title">{t('home.domainsTitle')}</h2>
+          <p className="section-lead">{t('home.domainsLead')}</p>
 
           <div className="domain-columns">
-            {DOMAIN_DETAILS.map((domain) => (
-              <div className="domain-column" key={domain.title}>
-                <h3>{domain.title}</h3>
-                <ul>
-                  {domain.points.map((point) => (
-                    <li key={point}>
-                      <Link to="/domaines">
-                        <span>{point}</span>
-                        <i className="bi bi-arrow-right" aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {DOMAIN_DETAILS.map((domain) => {
+              const points =
+                lang === 'en' && domain.en?.points ? domain.en.points : domain.points;
+              return (
+                <div className="domain-column" key={domain.title}>
+                  <h3>{localized(domain, 'title', lang)}</h3>
+                  <ul>
+                    {points.map((point) => (
+                      <li key={point}>
+                        <Link to="/domaines">
+                          <span>{point}</span>
+                          <i className="bi bi-arrow-right" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-4">
             <Link to="/domaines" className="btn btn-mhdp-ghost btn-sm">
-              Tous nos domaines
+              {t('home.domainsCta')}
               <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
             </Link>
           </div>
@@ -357,12 +367,9 @@ export default function HomePage() {
       {/* 7 — Présence et contact */}
       <section className="section section-light">
         <div className="container">
-          <span className="section-eyebrow">Nous trouver</span>
-          <h2 className="section-title">Une présence au plus près des communautés</h2>
-          <p className="section-lead">
-            MHDP agit depuis son siège de Bukavu, en partenariat avec les acteurs locaux engagés
-            dans la protection des populations.
-          </p>
+          <span className="section-eyebrow">{t('home.presenceEyebrow')}</span>
+          <h2 className="section-title">{t('home.presenceTitle')}</h2>
+          <p className="section-lead">{t('home.presenceLead')}</p>
 
           <div className="row g-4 g-lg-5 align-items-start mt-2">
             <div className="col-lg-6">
@@ -372,7 +379,7 @@ export default function HomePage() {
                     <i className="bi bi-geo-alt" aria-hidden="true" />
                   </span>
                   <span>
-                    <strong>Siège</strong>
+                    <strong>{t('home.presenceSeat')}</strong>
                     <span>{ORGANIZATION.address}</span>
                   </span>
                 </li>
@@ -381,7 +388,7 @@ export default function HomePage() {
                     <i className="bi bi-envelope" aria-hidden="true" />
                   </span>
                   <span>
-                    <strong>Email</strong>
+                    <strong>{t('home.presenceEmail')}</strong>
                     <a href={`mailto:${ORGANIZATION.email}`}>{ORGANIZATION.email}</a>
                   </span>
                 </li>
@@ -390,7 +397,7 @@ export default function HomePage() {
                     <i className="bi bi-telephone" aria-hidden="true" />
                   </span>
                   <span>
-                    <strong>Téléphone</strong>
+                    <strong>{t('home.presencePhone')}</strong>
                     <a href={`tel:${ORGANIZATION.phone.replace(/\s/g, '')}`}>
                       {ORGANIZATION.phone}
                     </a>
@@ -399,7 +406,7 @@ export default function HomePage() {
               </ul>
               <Link to="/contact" className="btn btn-mhdp-primary mt-4">
                 <i className="bi bi-send me-2" aria-hidden="true" />
-                Accéder au formulaire
+                {t('home.presenceCta')}
               </Link>
             </div>
             <div className="col-lg-6">
@@ -414,30 +421,30 @@ export default function HomePage() {
         <div className="container">
           <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
-              <span className="section-eyebrow">Actualités</span>
-              <h2 className="section-title mb-0">Publications et communiqués</h2>
+              <span className="section-eyebrow">{t('home.newsEyebrow')}</span>
+              <h2 className="section-title mb-0">{t('home.newsTitle')}</h2>
             </div>
-            <Link to="/actualites" className="btn btn-mhdp-ghost btn-sm">
-              Toutes les actualités
+            <Link to="/publications" className="btn btn-mhdp-ghost btn-sm">
+              {t('home.newsCta')}
               <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
             </Link>
           </div>
 
-          {loading && <LoadingState label="Chargement des publications…" />}
+          {loading && <LoadingState label={t('home.newsLoading')} />}
 
           {!loading && error && (
             <EmptyState
               icon="bi-wifi-off"
-              title="Publications momentanément indisponibles"
-              text="Les actualités ne peuvent pas être chargées pour le moment. Merci de réessayer plus tard."
+              title={t('home.newsErrorTitle')}
+              text={t('home.newsErrorText')}
             />
           )}
 
           {!loading && !error && publications.length === 0 && (
             <EmptyState
               icon="bi-journal-text"
-              title="Les publications arrivent bientôt"
-              text="Les actualités de MHDP seront affichées ici dès leur mise en ligne."
+              title={t('home.newsEmptyTitle')}
+              text={t('home.newsEmptyText')}
             />
           )}
 
@@ -461,24 +468,18 @@ export default function HomePage() {
         <div className="container">
           <div className="cta-duo">
             <div className="cta-duo-panel">
-              <h2>Une demande à formuler ?</h2>
-              <p>
-                Une question, une demande de partenariat ou un signalement ? Notre équipe vous
-                répond dans les meilleurs délais.
-              </p>
+              <h2>{t('home.ctaLeftTitle')}</h2>
+              <p>{t('home.ctaLeftText')}</p>
               <Link to="/contact" className="btn btn-mhdp-gold">
                 <i className="bi bi-envelope me-2" aria-hidden="true" />
-                Écrivez-nous
+                {t('home.ctaLeftButton')}
               </Link>
             </div>
             <div className="cta-duo-panel">
-              <h2>Un partenaire de confiance</h2>
-              <p>
-                Votre message est enregistré et traité directement par l’équipe MHDP, dans le
-                respect de la confidentialité des personnes accompagnées.
-              </p>
+              <h2>{t('home.ctaRightTitle')}</h2>
+              <p>{t('home.ctaRightText')}</p>
               <Link to="/contact" className="link-arrow">
-                Accéder au formulaire de contact
+                {t('home.ctaRightLink')}
                 <i className="bi bi-arrow-right" aria-hidden="true" />
               </Link>
             </div>

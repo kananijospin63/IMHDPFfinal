@@ -1,35 +1,42 @@
 // Page des domaines d'intervention.
 import { Link } from 'react-router-dom';
 import PageHeader from '../../components/public/PageHeader.jsx';
-import { APPROACH_STEPS, DOMAIN_DETAILS, PAGE_INTROS } from '../../utils/content.js';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
+import { APPROACH_STEPS, DOMAIN_DETAILS, pageIntro } from '../../utils/content.js';
+import { localized } from '../../utils/constants.js';
 
 export default function DomainesPage() {
+  const { t, lang } = useI18n();
+
   return (
     <>
-      <PageHeader {...PAGE_INTROS.domaines} />
+      <PageHeader {...pageIntro('domaines', lang)} />
 
       <section className="section">
         <div className="container">
           <div className="row g-4">
-            {DOMAIN_DETAILS.map((domain) => (
-              <div className="col-lg-4" key={domain.title}>
-                <article className="card-mhdp p-4 h-100">
-                  <div className="card-mhdp-icon gold mb-3">
-                    <i className={`bi ${domain.icon}`} aria-hidden="true" />
-                  </div>
-                  <h2 className="h6 mb-2">{domain.title}</h2>
-                  <p className="small text-mhdp-muted">{domain.text}</p>
-                  <ul className="list-unstyled small text-mhdp-muted d-grid gap-2 mb-0">
-                    {domain.points.map((point) => (
-                      <li key={point} className="d-flex gap-2">
-                        <i className="bi bi-check2 text-primary" aria-hidden="true" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </div>
-            ))}
+            {DOMAIN_DETAILS.map((domain) => {
+              const points = (lang === 'en' && domain.en?.points) || domain.points;
+              return (
+                <div className="col-lg-4" key={domain.title}>
+                  <article className="card-mhdp p-4 h-100">
+                    <div className="card-mhdp-icon gold mb-3">
+                      <i className={`bi ${domain.icon}`} aria-hidden="true" />
+                    </div>
+                    <h2 className="h6 mb-2">{localized(domain, 'title', lang)}</h2>
+                    <p className="small text-mhdp-muted">{localized(domain, 'text', lang)}</p>
+                    <ul className="list-unstyled small text-mhdp-muted d-grid gap-2 mb-0">
+                      {points.map((point) => (
+                        <li key={point} className="d-flex gap-2">
+                          <i className="bi bi-check2 text-primary" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -37,12 +44,9 @@ export default function DomainesPage() {
       <section className="section section-light">
         <div className="container">
           <div className="text-center mb-5">
-            <span className="section-eyebrow">Notre approche</span>
-            <h2 className="section-title">Comment nous agissons</h2>
-            <p className="section-lead mx-auto">
-              Chaque situation est traitée avec la même exigence : comprendre, orienter, puis
-              accompagner dans la durée.
-            </p>
+            <span className="section-eyebrow">{t('domains.approachEyebrow')}</span>
+            <h2 className="section-title">{t('domains.approachTitle')}</h2>
+            <p className="section-lead mx-auto">{t('domains.approachLead')}</p>
           </div>
           <div className="row g-4">
             {APPROACH_STEPS.map((step, index) => (
@@ -56,8 +60,8 @@ export default function DomainesPage() {
                       <i className={`bi ${step.icon}`} />
                     </span>
                   </div>
-                  <h3 className="h6 mb-2">{step.title}</h3>
-                  <p className="small text-mhdp-muted mb-0">{step.text}</p>
+                  <h3 className="h6 mb-2">{localized(step, 'title', lang)}</h3>
+                  <p className="small text-mhdp-muted mb-0">{localized(step, 'text', lang)}</p>
                 </article>
               </div>
             ))}
@@ -69,13 +73,11 @@ export default function DomainesPage() {
         <div className="container">
           <div className="card-mhdp p-4 p-lg-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
             <div>
-              <h2 className="h4 mb-2">Un projet, un partenariat ?</h2>
-              <p className="text-mhdp-muted mb-0">
-                Écrivez-nous pour construire une réponse adaptée aux besoins identifiés.
-              </p>
+              <h2 className="h4 mb-2">{t('domains.ctaTitle')}</h2>
+              <p className="text-mhdp-muted mb-0">{t('domains.ctaText')}</p>
             </div>
             <Link to="/contact" className="btn btn-mhdp-primary">
-              Nous contacter
+              {t('domains.ctaButton')}
             </Link>
           </div>
         </div>

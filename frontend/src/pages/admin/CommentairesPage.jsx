@@ -98,7 +98,7 @@ export default function CommentairesPage() {
       render: (row) =>
         row.publication ? (
           <Link
-            to={`/actualites/${row.publication.slug}`}
+            to={`/publications/${row.publication.slug}`}
             className="small"
             target="_blank"
             rel="noopener noreferrer"

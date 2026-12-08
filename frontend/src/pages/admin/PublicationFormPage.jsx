@@ -280,7 +280,7 @@ export default function PublicationFormPage() {
                   htmlFor="categorie"
                   hint={
                     slugPreview
-                      ? `Adresse publique : /actualites/${slugPreview}`
+                      ? `Adresse publique : /publications/${slugPreview}`
                       : 'Ex. actualite, projet, communique'
                   }
                 >

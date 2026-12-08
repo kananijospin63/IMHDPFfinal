@@ -1,6 +1,7 @@
 // Commentaires d'une publication : lecture publique + dépôt d'un commentaire.
 import { useEffect, useState } from 'react';
 import { createComment, listComments } from '../../services/commentService.js';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { formatDate, initials } from '../../utils/format.js';
 
 const EMPTY_FORM = { email: '', contenu: '' };
@@ -8,6 +9,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_LENGTH = 1500;
 
 export default function CommentSection({ slug }) {
+  const { t, lang } = useI18n();
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -132,7 +134,7 @@ export default function CommentSection({ slug }) {
               <div className="min-w-0">
                 <div className="d-flex flex-wrap align-items-baseline gap-2">
                   <strong className="small">{comment.nom}</strong>
-                  <span className="small text-mhdp-muted">{formatDate(comment.createdAt)}</span>
+                  <span className="small text-mhdp-muted">{formatDate(comment.createdAt, {}, lang)}</span>
                 </div>
                 <p className="mb-0 small comment-body">{comment.contenu}</p>
               </div>
@@ -142,7 +144,7 @@ export default function CommentSection({ slug }) {
       )}
 
       <form className="comment-form card-mhdp p-4" onSubmit={handleSubmit} noValidate>
-        <h3 className="h6 mb-3">Laisser un commentaire</h3>
+        <h3 className="h6 mb-3">{t('contact.commentTitle')}</h3>
 
         {feedback && (
           <div className={`alert alert-${feedback.tone} py-2 small`} role="alert">
@@ -153,7 +155,7 @@ export default function CommentSection({ slug }) {
         <div className="row g-3">
           <div className="col-12 col-md-6">
             <label htmlFor="comment-email" className="form-label">
-              Adresse email <span className="text-danger">*</span>
+              {t('contact.formEmail')} <span className="text-danger">*</span>
             </label>
             <input
               type="email"
@@ -169,12 +171,12 @@ export default function CommentSection({ slug }) {
             {fieldErrors.email && (
               <div className="invalid-feedback d-block">{fieldErrors.email}</div>
             )}
-            <div className="form-text">Votre email ne sera jamais publié.</div>
+            <div className="form-text">{t('contact.commentPrivacy')}</div>
           </div>
 
           <div className="col-12">
             <label htmlFor="comment-contenu" className="form-label">
-              Commentaire <span className="text-danger">*</span>
+              {t('contact.commentLabel')} <span className="text-danger">*</span>
             </label>
             <textarea
               id="comment-contenu"
@@ -190,7 +192,7 @@ export default function CommentSection({ slug }) {
               <div className="invalid-feedback d-block">{fieldErrors.contenu}</div>
             )}
             <div className="form-text">
-              {form.contenu.length} / {MAX_LENGTH} caractères
+              {form.contenu.length} / {MAX_LENGTH} {t('contact.formChars')}
             </div>
           </div>
         </div>
@@ -199,12 +201,12 @@ export default function CommentSection({ slug }) {
           {submitting ? (
             <>
               <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
-              Envoi…
+              {t('contact.formSending')}
             </>
           ) : (
             <>
               <i className="bi bi-chat-dots me-2" aria-hidden="true" />
-              Publier le commentaire
+              {t('contact.commentSubmit')}
             </>
           )}
         </button>

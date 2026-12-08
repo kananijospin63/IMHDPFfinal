@@ -156,44 +156,72 @@ export const CARD_ACTION_LABELS = {
 };
 
 // Navigation principale du site public.
+// `key` désigne le libellé dans le dictionnaire (`nav.<key>`) : la navigation
+// suit ainsi la langue choisie sans dupliquer les routes.
 export const PUBLIC_NAV_ITEMS = [
-  { label: 'Accueil', to: '/', end: true },
-  { label: 'Présentation', to: '/a-propos' },
-  { label: 'Domaines', to: '/domaines' },
-  { label: 'Actualités', to: '/actualites' },
-  { label: 'Contact', to: '/contact' },
+  { key: 'home', to: '/', end: true },
+  { key: 'about', to: '/a-propos' },
+  { key: 'domains', to: '/domaines' },
+  {
+    key: 'publications',
+    to: '/publications',
+    children: [
+      { key: 'news', to: '/publications/actualites' },
+      { key: 'reports', to: '/publications/rapports' },
+      { key: 'galleries', to: '/publications/galeries' },
+    ],
+  },
+  { key: 'contact', to: '/contact' },
 ];
+
+// Appel à l'action permanent de l'en-tête.
+export const DONATE_LINK = { key: 'donate', to: '/faire-un-don' };
 
 // Plan du site (pied de page).
 export const FOOTER_LINKS = {
   organization: [
-    { label: 'Présentation', to: '/a-propos' },
-    { label: 'Domaines d’intervention', to: '/domaines' },
-    { label: 'Projets et réalisations', to: '/projets' },
-    { label: 'Actualités', to: '/actualites' },
+    { key: 'about', to: '/a-propos' },
+    { key: 'domains', to: '/domaines' },
+    { key: 'projects', to: '/projets' },
+    { key: 'publications', to: '/publications' },
   ],
   people: [
-    { label: 'Membres', to: '/membres' },
-    { label: 'Contact', to: '/contact' },
+    { key: 'members', to: '/membres' },
+    { key: 'contact', to: '/contact' },
+    { key: 'donate', to: '/faire-un-don' },
   ],
 };
 
 // Contenus institutionnels (à valider avec MHDP avant mise en production).
+// `en` porte la traduction anglaise : elle n'est jamais utilisée qu'en mode
+// anglais, le texte français reste la référence.
 export const MISSION_PILLARS = [
   {
     icon: 'bi-compass',
     title: 'Notre mission',
     text: 'Protéger les personnes vulnérables, défendre leur dignité et favoriser leur insertion dans la société.',
+    en: {
+      title: 'Our mission',
+      text: 'Protect vulnerable people, defend their dignity and support their integration into society.',
+    },
   },
   {
     icon: 'bi-eye',
     title: 'Notre vision',
     text: 'Un monde où chaque personne jouit de ses droits fondamentaux, dans la sécurité et le respect.',
+    en: {
+      title: 'Our vision',
+      text: 'A world where every person enjoys their fundamental rights, in safety and respect.',
+    },
   },
   {
     icon: 'bi-gem',
     title: 'Nos valeurs',
     text: 'Dignité humaine, intégrité, solidarité, transparence et redevabilité envers les communautés servies.',
+    en: {
+      title: 'Our values',
+      text: 'Human dignity, integrity, solidarity, transparency and accountability towards the communities we serve.',
+    },
   },
 ];
 
@@ -202,15 +230,34 @@ export const INTERVENTION_AREAS = [
     icon: 'bi-shield-check',
     title: 'Protection des personnes vulnérables',
     text: 'Identification, orientation et accompagnement des personnes en situation de vulnérabilité.',
+    en: {
+      title: 'Protection of vulnerable people',
+      text: 'Identification, referral and support for people in vulnerable situations.',
+    },
   },
   {
     icon: 'bi-people',
     title: 'Promotion de la dignité humaine',
     text: 'Actions de sensibilisation et de défense des droits fondamentaux au sein des communautés.',
+    en: {
+      title: 'Promotion of human dignity',
+      text: 'Awareness-raising and advocacy for fundamental rights within communities.',
+    },
   },
   {
     icon: 'bi-mortarboard',
     title: 'Renforcement des capacités',
     text: 'Formation et appui aux acteurs locaux engagés dans la protection des populations.',
+    en: {
+      title: 'Capacity building',
+      text: 'Training and support for local actors involved in protecting populations.',
+    },
   },
 ];
+
+/** Renvoie le champ traduit d'un contenu (`item.en.title`) ou le français. */
+export function localized(item, field, lang) {
+  if (!item) return '';
+  if (lang === 'en' && item.en && item.en[field]) return item.en[field];
+  return item[field];
+}

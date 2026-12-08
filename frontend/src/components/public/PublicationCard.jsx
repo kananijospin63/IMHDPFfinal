@@ -1,13 +1,15 @@
 // Carte d'aperçu d'une publication.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { resolveAssetUrl } from '../../services/api.js';
 import { formatDate, truncate } from '../../utils/format.js';
 
 export default function PublicationCard({ publication }) {
+  const { lang } = useI18n();
   const { titre, slug, resume, categorie, datePublication, createdAt, imageCouverture, vues } =
     publication;
-  const date = formatDate(datePublication || createdAt);
+  const date = formatDate(datePublication || createdAt, {}, lang);
   const imageUrl = resolveAssetUrl(imageCouverture);
   // Une image manquante ou supprimée retombe sur le visuel dégradé.
   const [imageBroken, setImageBroken] = useState(false);
@@ -15,7 +17,7 @@ export default function PublicationCard({ publication }) {
 
   return (
     <article className="card-mhdp publication-card h-100">
-      <Link to={`/actualites/${slug}`} className="publication-card-media" aria-hidden="true" tabIndex={-1}>
+      <Link to={`/publications/${slug}`} className="publication-card-media" aria-hidden="true" tabIndex={-1}>
         {showImage ? (
           <img src={imageUrl} alt="" loading="lazy" onError={() => setImageBroken(true)} />
         ) : (
@@ -32,7 +34,7 @@ export default function PublicationCard({ publication }) {
         </div>
 
         <h2 className="h6 mb-2">
-          <Link to={`/actualites/${slug}`} className="text-reset">
+          <Link to={`/publications/${slug}`} className="text-reset">
             {titre}
           </Link>
         </h2>
@@ -40,7 +42,7 @@ export default function PublicationCard({ publication }) {
         <p className="small text-mhdp-muted mb-0">{truncate(resume, 140)}</p>
 
         <div className="publication-card-actions mt-auto pt-3">
-          <Link to={`/actualites/${slug}`} className="btn btn-mhdp-primary btn-sm">
+          <Link to={`/publications/${slug}`} className="btn btn-mhdp-primary btn-sm">
             <i className="bi bi-eye me-2" aria-hidden="true" />
             Voir
           </Link>

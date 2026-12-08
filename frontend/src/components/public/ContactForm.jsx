@@ -1,5 +1,6 @@
 // Formulaire de contact public (validation client + gestion des erreurs API).
 import { useState } from 'react';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { sendContactMessage } from '../../services/contactService.js';
 
 const EMPTY_FORM = { nom: '', email: '', telephone: '', sujet: '', message: '' };
@@ -11,6 +12,7 @@ export default function ContactForm() {
   const [globalError, setGlobalError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const { t } = useI18n();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -73,12 +75,10 @@ export default function ContactForm() {
         <div className="card-mhdp-icon mx-auto mb-3" style={{ background: 'rgba(61,220,151,.15)', color: '#1c7c54' }}>
           <i className="bi bi-check2-circle" aria-hidden="true" />
         </div>
-        <h2 className="h5 mb-2">Message envoyé</h2>
-        <p className="text-mhdp-muted">
-          Merci de nous avoir écrit. Notre équipe vous répondra dans les meilleurs délais.
-        </p>
+        <h2 className="h5 mb-2">{t('contact.formSent')}</h2>
+        <p className="text-mhdp-muted">{t('contact.formSentText')}</p>
         <button type="button" className="btn btn-mhdp-ghost btn-sm" onClick={() => setSent(false)}>
-          Envoyer un autre message
+          {t('contact.formAgain')}
         </button>
       </div>
     );
@@ -86,7 +86,7 @@ export default function ContactForm() {
 
   return (
     <form className="card-mhdp contact-form p-4 p-lg-5" onSubmit={handleSubmit} noValidate>
-      <h2 className="h6 mb-3">Formulaire de contact</h2>
+      <h2 className="h6 mb-3">{t('contact.formTitle')}</h2>
 
       {globalError && (
         <div className="alert alert-danger d-flex align-items-start gap-2" role="alert">
@@ -98,7 +98,7 @@ export default function ContactForm() {
       <div className="row g-3">
         <div className="col-md-6">
           <label htmlFor="nom" className="form-label">
-            Nom complet <span className="text-danger">*</span>
+            {t('contact.formName')} <span className="text-danger">*</span>
           </label>
           <input
             type="text"
@@ -116,7 +116,7 @@ export default function ContactForm() {
 
         <div className="col-md-6">
           <label htmlFor="email" className="form-label">
-            Adresse email <span className="text-danger">*</span>
+            {t('contact.formEmail')} <span className="text-danger">*</span>
           </label>
           <input
             type="email"
@@ -134,7 +134,7 @@ export default function ContactForm() {
 
         <div className="col-md-6">
           <label htmlFor="telephone" className="form-label">
-            Téléphone
+            {t('contact.formPhone')}
           </label>
           <input
             type="tel"
@@ -151,7 +151,7 @@ export default function ContactForm() {
 
         <div className="col-md-6">
           <label htmlFor="sujet" className="form-label">
-            Sujet
+            {t('contact.formSubject')}
           </label>
           <input
             type="text"
@@ -167,7 +167,7 @@ export default function ContactForm() {
 
         <div className="col-12">
           <label htmlFor="message" className="form-label">
-            Message <span className="text-danger">*</span>
+            {t('contact.formMessage')} <span className="text-danger">*</span>
           </label>
           <textarea
             id="message"
@@ -180,7 +180,7 @@ export default function ContactForm() {
             required
           />
           {errors.message && <div className="invalid-feedback d-block">{errors.message}</div>}
-          <div className="form-text">{form.message.length} / 5000 caractères</div>
+          <div className="form-text">{form.message.length} / 5000 {t('contact.formChars')}</div>
         </div>
       </div>
 
@@ -188,12 +188,12 @@ export default function ContactForm() {
         {submitting ? (
           <>
             <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
-            Envoi…
+            {t('contact.formSending')}
           </>
         ) : (
           <>
             <i className="bi bi-send me-2" aria-hidden="true" />
-            Envoyer le message
+            {t('contact.formSubmit')}
           </>
         )}
       </button>

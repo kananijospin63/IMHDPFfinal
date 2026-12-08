@@ -1,10 +1,14 @@
 // Formatage des données affichées.
 
-export function formatDate(value, options = {}) {
+// Locale de rendu des dates selon la langue du site : le mois doit suivre la
+// langue choisie (« décembre » en français, « December » en anglais).
+export const DATE_LOCALES = { fr: 'fr-FR', en: 'en-GB' };
+
+export function formatDate(value, options = {}, lang = 'fr') {
   if (!value) return '';
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('fr-FR', {
+  return date.toLocaleDateString(DATE_LOCALES[lang] || 'fr-FR', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',

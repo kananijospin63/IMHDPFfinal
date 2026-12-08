@@ -3,32 +3,42 @@ import ContactForm from '../../components/public/ContactForm.jsx';
 import PageHeader from '../../components/public/PageHeader.jsx';
 import SocialLinks from '../../components/public/SocialLinks.jsx';
 import LocationMap from '../../components/public/LocationMap.jsx';
-import { PAGE_INTROS } from '../../utils/content.js';
+import { useI18n } from '../../i18n/LanguageContext.jsx';
+import { pageIntro } from '../../utils/content.js';
 import { ORGANIZATION } from '../../utils/constants.js';
 
-const CONTACT_CHANNELS = [
-  { icon: 'bi-envelope', label: 'Email', value: ORGANIZATION.email, href: `mailto:${ORGANIZATION.email}` },
-  {
-    icon: 'bi-telephone',
-    label: 'Téléphone',
-    value: ORGANIZATION.phone,
-    href: `tel:${ORGANIZATION.phone.replace(/\s/g, '')}`,
-  },
-  { icon: 'bi-geo-alt', label: 'Adresse', value: ORGANIZATION.address },
-];
-
 export default function ContactPage() {
+  const { t, lang } = useI18n();
+
+  // Les libellés de canal sont traduits ici : la valeur (adresse, courriel,
+  // téléphone) reste identique dans les deux langues.
+  const channels = [
+    {
+      icon: 'bi-envelope',
+      label: t('contact.email'),
+      value: ORGANIZATION.email,
+      href: `mailto:${ORGANIZATION.email}`,
+    },
+    {
+      icon: 'bi-telephone',
+      label: t('contact.phone'),
+      value: ORGANIZATION.phone,
+      href: `tel:${ORGANIZATION.phone.replace(/\s/g, '')}`,
+    },
+    { icon: 'bi-geo-alt', label: t('contact.address'), value: ORGANIZATION.address },
+  ];
+
   return (
     <>
-      <PageHeader {...PAGE_INTROS.contact} />
+      <PageHeader {...pageIntro('contact', lang)} />
 
       <section className="section">
         <div className="container">
           <div className="row g-4 g-lg-5">
             <div className="col-lg-5">
-              <h2 className="h5 mb-3">Nos coordonnées</h2>
+              <h2 className="h5 mb-3">{t('contact.detailsTitle')}</h2>
               <ul className="list-unstyled d-grid gap-3 mb-0">
-                {CONTACT_CHANNELS.map((channel) => (
+                {channels.map((channel) => (
                   <li key={channel.label} className="d-flex gap-3">
                     <span className="card-mhdp-icon flex-shrink-0" aria-hidden="true">
                       <i className={`bi ${channel.icon}`} />
@@ -50,7 +60,7 @@ export default function ContactPage() {
               {/* La carte est placee juste sous le bloc des coordonnees :
                   elle reste immediatement visible sous l'adresse. */}
               <div className="contact-map-zone mt-4">
-                <h2 className="h6 mb-3">Nous trouver</h2>
+                <h2 className="h6 mb-3">{t('contact.findUs')}</h2>
                 <LocationMap />
               </div>
             </div>
@@ -60,7 +70,7 @@ export default function ContactPage() {
 
               {/* Reseaux sociaux remontes juste sous le formulaire. */}
               <div className="contact-social-zone mt-4">
-                <h2 className="h6 mb-3">Suivez-nous</h2>
+                <h2 className="h6 mb-3">{t('contact.followUs')}</h2>
                 <SocialLinks variant="contact" />
               </div>
             </div>
