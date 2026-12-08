@@ -1,0 +1,938 @@
+{
+  "/": {
+    "path": "/",
+    "title": "MHDP — Mission for Human Dignity and Protection",
+    "description": "Protection des personnes vulnérables, promotion de la dignité humaine et renforcement des capacités locales en RDC.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/",
+    "robots": "index, follow",
+    "og": {
+      "title": "MHDP — Mission for Human Dignity and Protection",
+      "description": "Protection des personnes vulnérables, promotion de la dignité humaine et renforcement des capacités locales en RDC.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "MHDP — Mission for Human Dignity and Protection",
+      "description": "Protection des personnes vulnérables, promotion de la dignité humaine et renforcement des capacités locales en RDC.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "MHDP — Mission for Human Dignity and Protection",
+          "description": "Protection des personnes vulnérables, promotion de la dignité humaine et renforcement des capacités locales en RDC.",
+          "url": "https://mhdp.vercel.app/",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/a-propos": {
+    "path": "/a-propos",
+    "title": "À propos — MHDP ASBL",
+    "description": "Découvrez la mission, la vision, l’histoire et les valeurs de MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/a-propos",
+    "robots": "index, follow",
+    "og": {
+      "title": "À propos — MHDP ASBL",
+      "description": "Découvrez la mission, la vision, l’histoire et les valeurs de MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/a-propos",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "À propos — MHDP ASBL",
+      "description": "Découvrez la mission, la vision, l’histoire et les valeurs de MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "À propos — MHDP ASBL",
+          "description": "Découvrez la mission, la vision, l’histoire et les valeurs de MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/a-propos",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/domaines": {
+    "path": "/domaines",
+    "title": "Domaines d’intervention — MHDP",
+    "description": "Protection, dignité humaine et renforcement des capacités : nos axes d’action.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/domaines",
+    "robots": "index, follow",
+    "og": {
+      "title": "Domaines d’intervention — MHDP",
+      "description": "Protection, dignité humaine et renforcement des capacités : nos axes d’action.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/domaines",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Domaines d’intervention — MHDP",
+      "description": "Protection, dignité humaine et renforcement des capacités : nos axes d’action.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Domaines d’intervention — MHDP",
+          "description": "Protection, dignité humaine et renforcement des capacités : nos axes d’action.",
+          "url": "https://mhdp.vercel.app/domaines",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/projets": {
+    "path": "/projets",
+    "title": "Projets et réalisations — MHDP",
+    "description": "Les projets et réalisations menés par MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/projets",
+    "robots": "index, follow",
+    "og": {
+      "title": "Projets et réalisations — MHDP",
+      "description": "Les projets et réalisations menés par MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/projets",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Projets et réalisations — MHDP",
+      "description": "Les projets et réalisations menés par MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Projets et réalisations — MHDP",
+          "description": "Les projets et réalisations menés par MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/projets",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications": {
+    "path": "/publications",
+    "title": "Publications — MHDP",
+    "description": "Actualités, rapports et galeries publiés par MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications",
+    "robots": "index, follow",
+    "og": {
+      "title": "Publications — MHDP",
+      "description": "Actualités, rapports et galeries publiés par MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/publications",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Publications — MHDP",
+      "description": "Actualités, rapports et galeries publiés par MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Publications — MHDP",
+          "description": "Actualités, rapports et galeries publiés par MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/publications",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/actualites": {
+    "path": "/publications/actualites",
+    "title": "Actualités — MHDP",
+    "description": "Les actualités et communiqués de MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/actualites",
+    "robots": "index, follow",
+    "og": {
+      "title": "Actualités — MHDP",
+      "description": "Les actualités et communiqués de MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/publications/actualites",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Actualités — MHDP",
+      "description": "Les actualités et communiqués de MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Actualités — MHDP",
+          "description": "Les actualités et communiqués de MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/publications/actualites",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/rapports": {
+    "path": "/publications/rapports",
+    "title": "Rapports — MHDP",
+    "description": "Rapports et documents publiés par MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/rapports",
+    "robots": "index, follow",
+    "og": {
+      "title": "Rapports — MHDP",
+      "description": "Rapports et documents publiés par MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/publications/rapports",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Rapports — MHDP",
+      "description": "Rapports et documents publiés par MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Rapports — MHDP",
+          "description": "Rapports et documents publiés par MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/publications/rapports",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/galeries": {
+    "path": "/publications/galeries",
+    "title": "Galeries — MHDP",
+    "description": "Images et galeries publiées par MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/galeries",
+    "robots": "index, follow",
+    "og": {
+      "title": "Galeries — MHDP",
+      "description": "Images et galeries publiées par MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/publications/galeries",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Galeries — MHDP",
+      "description": "Images et galeries publiées par MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Galeries — MHDP",
+          "description": "Images et galeries publiées par MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/publications/galeries",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/contact": {
+    "path": "/contact",
+    "title": "Contact — MHDP",
+    "description": "Contactez l’équipe de MHDP ASBL à Bukavu.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/contact",
+    "robots": "index, follow",
+    "og": {
+      "title": "Contact — MHDP",
+      "description": "Contactez l’équipe de MHDP ASBL à Bukavu.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/contact",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Contact — MHDP",
+      "description": "Contactez l’équipe de MHDP ASBL à Bukavu.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Contact — MHDP",
+          "description": "Contactez l’équipe de MHDP ASBL à Bukavu.",
+          "url": "https://mhdp.vercel.app/contact",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/faire-un-don": {
+    "path": "/faire-un-don",
+    "title": "Faire un don — MHDP",
+    "description": "Soutenez les actions de MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/faire-un-don",
+    "robots": "index, follow",
+    "og": {
+      "title": "Faire un don — MHDP",
+      "description": "Soutenez les actions de MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/faire-un-don",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Faire un don — MHDP",
+      "description": "Soutenez les actions de MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Faire un don — MHDP",
+          "description": "Soutenez les actions de MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/faire-un-don",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/membres": {
+    "path": "/membres",
+    "title": "Nos membres — MHDP",
+    "description": "Les membres qui soutiennent les actions de MHDP ASBL.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/membres",
+    "robots": "index, follow",
+    "og": {
+      "title": "Nos membres — MHDP",
+      "description": "Les membres qui soutiennent les actions de MHDP ASBL.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/membres",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Nos membres — MHDP",
+      "description": "Les membres qui soutiennent les actions de MHDP ASBL.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Nos membres — MHDP",
+          "description": "Les membres qui soutiennent les actions de MHDP ASBL.",
+          "url": "https://mhdp.vercel.app/membres",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/verification": {
+    "path": "/verification",
+    "title": "Vérification de carte — MHDP",
+    "description": "Vérifiez l’authenticité d’une carte MHDP par QR Code.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/verification",
+    "robots": "index, follow",
+    "og": {
+      "title": "Vérification de carte — MHDP",
+      "description": "Vérifiez l’authenticité d’une carte MHDP par QR Code.",
+      "image": null,
+      "type": "website",
+      "url": "https://mhdp.vercel.app/verification",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Vérification de carte — MHDP",
+      "description": "Vérifiez l’authenticité d’une carte MHDP par QR Code.",
+      "image": null,
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Vérification de carte — MHDP",
+          "description": "Vérifiez l’authenticité d’une carte MHDP par QR Code.",
+          "url": "https://mhdp.vercel.app/verification",
+          "isPartOf": {
+            "@id": "https://mhdp.vercel.app/#website"
+          }
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-3": {
+    "path": "/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-3",
+    "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+    "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-3",
+    "robots": "index, follow",
+    "og": {
+      "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+      "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522739953-1fe11d9a47916d35a8740919.jpg",
+      "type": "article",
+      "url": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-3",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+      "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522739953-1fe11d9a47916d35a8740919.jpg",
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son",
+          "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+          "datePublished": "2026-12-05T19:10:00.000Z",
+          "dateModified": "2026-12-08T15:23:33.921Z",
+          "mainEntityOfPage": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-3",
+          "author": {
+            "@type": "Organization",
+            "name": "MHDP"
+          },
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          },
+          "image": "https://mhdp.vercel.app/uploads/1796522739953-1fe11d9a47916d35a8740919.jpg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Accueil",
+              "item": "https://mhdp.vercel.app"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Publications",
+              "item": "https://mhdp.vercel.app/publications"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son",
+              "item": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-3"
+            }
+          ]
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-2": {
+    "path": "/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-2",
+    "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+    "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-2",
+    "robots": "index, follow",
+    "og": {
+      "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+      "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522761006-8eee3156b28d1c85c8c31f29.jpg",
+      "type": "article",
+      "url": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-2",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+      "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522761006-8eee3156b28d1c85c8c31f29.jpg",
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son",
+          "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+          "datePublished": "2026-12-05T19:09:00.000Z",
+          "dateModified": "2026-12-06T16:55:46.050Z",
+          "mainEntityOfPage": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-2",
+          "author": {
+            "@type": "Organization",
+            "name": "MHDP"
+          },
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          },
+          "image": "https://mhdp.vercel.app/uploads/1796522761006-8eee3156b28d1c85c8c31f29.jpg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Accueil",
+              "item": "https://mhdp.vercel.app"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Publications",
+              "item": "https://mhdp.vercel.app/publications"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son",
+              "item": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son-2"
+            }
+          ]
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son": {
+    "path": "/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son",
+    "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+    "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son",
+    "robots": "index, follow",
+    "og": {
+      "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+      "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522776067-bdd9e352cdd38a6b713d47f7.jpg",
+      "type": "article",
+      "url": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son — MHDP",
+      "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522776067-bdd9e352cdd38a6b713d47f7.jpg",
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son",
+          "description": "📢 À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+          "datePublished": "2026-12-05T19:08:00.000Z",
+          "dateModified": "2026-12-06T17:53:58.158Z",
+          "mainEntityOfPage": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son",
+          "author": {
+            "@type": "Organization",
+            "name": "MHDP"
+          },
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          },
+          "image": "https://mhdp.vercel.app/uploads/1796522776067-bdd9e352cdd38a6b713d47f7.jpg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Accueil",
+              "item": "https://mhdp.vercel.app"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Publications",
+              "item": "https://mhdp.vercel.app/publications"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son",
+              "item": "https://mhdp.vercel.app/publications/a-l-occasion-de-la-journee-internationale-des-migrants-la-mhdp-asbl-mission-for-human-dignity-and-protection-reaffirme-son"
+            }
+          ]
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  },
+  "/publications/journee-internationale-des-migrants": {
+    "path": "/publications/journee-internationale-des-migrants",
+    "title": "Journée internationale des migrants — MHDP",
+    "description": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+    "keywords": "",
+    "canonical": "https://mhdp.vercel.app/publications/journee-internationale-des-migrants",
+    "robots": "index, follow",
+    "og": {
+      "title": "Journée internationale des migrants — MHDP",
+      "description": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522789927-a7c6dc9d4e1b7c0539137ec7.jpg",
+      "type": "article",
+      "url": "https://mhdp.vercel.app/publications/journee-internationale-des-migrants",
+      "locale": "fr_FR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Journée internationale des migrants — MHDP",
+      "description": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+      "image": "https://mhdp.vercel.app/uploads/1796522789927-a7c6dc9d4e1b7c0539137ec7.jpg",
+      "site": null
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app"
+        },
+        {
+          "@type": "WebSite",
+          "name": "MHDP",
+          "url": "https://mhdp.vercel.app",
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Journée internationale des migrants",
+          "description": "À l’occasion de la Journée internationale des migrants, la MHDP ASBL (Mission for Human Dignity and Protection) réaffirme son engagement en faveur de la dignité humaine, de la protection des personnes vulnérables et de la promotion des droits de chaque individu, quel que soit son origine ou son parcours.",
+          "datePublished": "2026-12-05T12:02:00.000Z",
+          "dateModified": "2026-12-06T02:06:29.998Z",
+          "mainEntityOfPage": "https://mhdp.vercel.app/publications/journee-internationale-des-migrants",
+          "author": {
+            "@type": "Organization",
+            "name": "MHDP"
+          },
+          "publisher": {
+            "@id": "https://mhdp.vercel.app/#organization"
+          },
+          "image": "https://mhdp.vercel.app/uploads/1796522789927-a7c6dc9d4e1b7c0539137ec7.jpg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Accueil",
+              "item": "https://mhdp.vercel.app"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Publications",
+              "item": "https://mhdp.vercel.app/publications"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Journée internationale des migrants",
+              "item": "https://mhdp.vercel.app/publications/journee-internationale-des-migrants"
+            }
+          ]
+        }
+      ]
+    },
+    "siteName": "MHDP"
+  }
+}

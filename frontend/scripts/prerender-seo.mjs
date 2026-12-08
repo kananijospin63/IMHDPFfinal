@@ -10,6 +10,7 @@ import path from 'node:path';
 const distDir = path.resolve('dist');
 const indexPath = path.join(distDir, 'index.html');
 const apiBase = (process.env.SEO_API_URL || 'https://imhdpffinal.onrender.com/api').replace(/\/+$/, '');
+const snapshotPath = path.resolve('seo-snapshot.json');
 
 const STATIC_PATHS = [
   '/',
@@ -74,14 +75,15 @@ async function fetchJson(url) {
 
 async function main() {
   const template = await fs.readFile(indexPath, 'utf8');
-  let paths = [...STATIC_PATHS];
+  const snapshot = JSON.parse(await fs.readFile(snapshotPath, 'utf8').catch(() => '{}'));
+  let paths = [...new Set([...STATIC_PATHS, ...Object.keys(snapshot)])];
 
   try {
     const publications = await fetchJson(`${apiBase}/publications?limit=100`);
     const list = Array.isArray(publications) ? publications : publications.rows || publications.items || [];
-    paths.push(...list.map((item) => `/publications/${item.slug}`));
+    paths = [...new Set([...paths, ...list.map((item) => `/publications/${item.slug}`)])];
   } catch (error) {
-    console.warn('[seo] publications indisponibles, pré-rendu des pages statiques uniquement :', error.message);
+    console.warn('[seo] API indisponible, utilisation de seo-snapshot.json :', error.message);
   }
 
   let generated = 0;
@@ -89,7 +91,7 @@ async function main() {
     // eslint-disable-next-line no-await-in-loop
     const metadata = await fetchJson(
       `${apiBase}/seo/metadata?path=${encodeURIComponent(route)}`
-    ).catch(() => null);
+    ).catch(() => snapshot[route] || null);
     if (!metadata) continue;
 
     const tags = buildTags(metadata);
