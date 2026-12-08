@@ -48,8 +48,9 @@ function HeroSlider() {
         alt=""
         className="mhdp-hero-slide is-current"
         // La premiere image est au-dessus de la ligne de flottaison : elle est
-        // chargee en priorite, la suivante attendra.
-        fetchPriority={current === 0 ? 'high' : 'auto'}
+        // chargee en priorite, la suivante attendra. Attribut en minuscules :
+        // React 18 ne connait pas `fetchPriority` et avertirait en console.
+        fetchpriority={current === 0 ? 'high' : 'auto'}
         decoding="async"
       />
       {next !== null && (

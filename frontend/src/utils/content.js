@@ -3,41 +3,50 @@
 // mise en production. Ils sont statiques car aucune table « projets » ou « domaines »
 // n'existe dans le schéma ; les projets publiés passent par les publications (catégorie « projet »).
 
+// `image` : photo de fond du bandeau de page (fichiers de `public/`, les memes
+// visuels que le heros de la page d'accueil).
 export const PAGE_INTROS = {
   about: {
     eyebrow: 'Qui sommes-nous',
     title: 'Présentation de MHDP',
     lead: 'Mission for Human Dignity and Protection œuvre pour la protection des personnes vulnérables et la promotion de la dignité humaine.',
+    image: '/hero-1.webp',
   },
   domaines: {
     eyebrow: 'Domaines d’intervention',
     title: 'Nos axes d’action',
     lead: 'Nos interventions s’organisent autour de la protection, de la promotion de la dignité et du renforcement des capacités locales.',
+    image: '/hero-2.webp',
   },
   projets: {
     eyebrow: 'Projets et réalisations',
     title: 'Ce que nous construisons',
     lead: 'Découvrez les projets et réalisations publiés par les équipes de MHDP.',
+    image: '/hero-2.webp',
   },
   actualites: {
     eyebrow: 'Actualités',
     title: 'Publications et communiqués',
     lead: 'Suivez la vie de l’organisation : communiqués, rapports et actualités de terrain.',
+    image: '/hero-1.webp',
   },
   contact: {
     eyebrow: 'Contact',
     title: 'Écrivez-nous',
     lead: 'Une question, une demande de partenariat ou un signalement ? Notre équipe vous répond.',
+    image: '/hero-2.webp',
   },
   membres: {
     eyebrow: 'Nos membres',
     title: 'Les membres de MHDP',
     lead: 'Les membres soutiennent et portent les actions de l’organisation sur le terrain.',
+    image: '/hero-1.webp',
   },
   verification: {
     eyebrow: 'Vérification',
     title: 'Vérifier une carte MHDP',
     lead: 'Contrôlez l’authenticité d’une carte de service ou d’une carte de membre à partir du QR Code.',
+    image: '/hero-2.webp',
   },
 };
 

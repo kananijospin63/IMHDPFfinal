@@ -1,15 +1,24 @@
 // Carte de localisation de l'organisation — Google Maps embed.
-// Aucune clé API requise : utilise l'URL d'intégration publique de Google Maps.
+// Aucune clé API requise : l'URL `output=embed` est l'intégration publique de
+// Google Maps. La requête vient de `ORGANIZATION` (constants.js) : changer
+// l'adresse du siège met à jour la carte partout sur le site.
 
-const GOOGLE_MAPS_EMBED =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.5!2d29.2185!3d-1.6799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dd0319999999%3A0x1!2sGoma%2C+Nord-Kivu%2C+RDC!5e0!3m2!1sfr!2scd!4v1700000000000!5m2!1sfr!2scd';
+import { ORGANIZATION } from '../../utils/constants.js';
+
+const { mapQuery, mapCoordinates } = ORGANIZATION;
+
+// `q` accepte une adresse ou un couple « latitude,longitude ».
+const query = mapQuery || `${mapCoordinates.latitude},${mapCoordinates.longitude}`;
+
+const EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&hl=fr&output=embed`;
+const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 export default function LocationMap() {
   return (
     <div className="contact-map">
       <iframe
-        title="Localisation MHDP — Goma, Nord-Kivu, RDC"
-        src={GOOGLE_MAPS_EMBED}
+        title={`Localisation MHDP — ${ORGANIZATION.address}`}
+        src={EMBED_URL}
         className="contact-map-canvas"
         width="100%"
         height="320"
@@ -18,6 +27,15 @@ export default function LocationMap() {
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
+      <a
+        className="contact-map-link"
+        href={DIRECTIONS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i className="bi bi-geo-alt me-2" aria-hidden="true" />
+        Ouvrir dans Google Maps
+      </a>
     </div>
   );
 }

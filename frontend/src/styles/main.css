@@ -1150,11 +1150,25 @@ a {
 }
 
 /* ---------- En-tête de page intérieure ---------- */
+/* Bandeau des pages interieures : photo de terrain en fond (meme banque que
+   le heros) + voile neutre pour garder le titre lisible. L'image est passee
+   par la prop `image` du composant PageHeader (variable CSS). */
 .page-header {
   position: relative;
   overflow: hidden;
   padding: 3rem 0 3.25rem;
-  background: linear-gradient(140deg, #082484 0%, #082484 100%);
+  background-color: #0a1626;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 10, 20, 0.88) 0%,
+      rgba(4, 10, 20, 0.7) 40%,
+      rgba(4, 10, 20, 0.38) 100%
+    ),
+    var(--page-header-image, url('/hero-1.webp'));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #fff;
 }
 
@@ -1162,9 +1176,12 @@ a {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(213, 168, 75, 0.18), transparent 40%),
-    radial-gradient(circle at 5% 90%, rgba(29, 96, 241, 0.22), transparent 45%);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 10, 20, 0.2) 0%,
+    rgba(4, 10, 20, 0) 45%,
+    rgba(4, 10, 20, 0.3) 100%
+  );
   pointer-events: none;
 }
 
@@ -3319,6 +3336,32 @@ a {
   object-fit: cover;
   object-position: center;
   background-color: var(--mhdp-bg-light);
+}
+
+/* Lien direct vers Google Maps, pose sur la carte. */
+.contact-map-link {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--mhdp-border);
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--mhdp-blue);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(11, 28, 45, 0.16);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.contact-map-link:hover {
+  background-color: var(--mhdp-blue);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .contact-map-erreur {

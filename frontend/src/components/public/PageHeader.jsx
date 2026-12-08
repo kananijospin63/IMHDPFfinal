@@ -1,9 +1,13 @@
 // Bandeau d'en-tête commun aux pages intérieures.
+// `image` : photo de fond du bandeau (fichier de `public/`, ex. « /hero-1.webp »).
 import { Link } from 'react-router-dom';
 
-export default function PageHeader({ eyebrow, title, lead, children }) {
+export default function PageHeader({ eyebrow, title, lead, image, children }) {
   return (
-    <section className="page-header">
+    <section
+      className="page-header"
+      style={image ? { '--page-header-image': `url(${image})` } : undefined}
+    >
       <div className="container">
         <nav aria-label="Fil d’Ariane" className="page-breadcrumb">
           <Link to="/">Accueil</Link>

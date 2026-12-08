@@ -38,7 +38,21 @@ const HistoriquePage = lazy(() => import('../pages/admin/HistoriquePage.jsx'));
 const UtilisateursPage = lazy(() => import('../pages/admin/UtilisateursPage.jsx'));
 const ProfilPage = lazy(() => import('../pages/admin/ProfilPage.jsx'));
 const MemberCardDesignPage = lazy(() => import('../pages/admin/MemberCardDesignPage.jsx'));
-const CartesAdmin = lazy(() => import('../pages/admin/cartesRoutes.jsx'));
+
+// Les six ecrans « cartes » vivent dans un seul module : on le charge une seule
+// fois (un chunk partage) tout en exposant chaque page comme un vrai composant.
+// Attention : `lazy(() => import(module))` renvoie le composant par defaut du
+// module, pas ses exports nommes — d'ou le passage par `module[nom]`.
+const chargerCartes = () => import('../pages/admin/cartesRoutes.jsx');
+const lazyNomme = (charger, nom) =>
+  lazy(() => charger().then((module) => ({ default: module[nom] })));
+
+const CartesServicePage = lazyNomme(chargerCartes, 'CartesServicePage');
+const CarteServiceFormPage = lazyNomme(chargerCartes, 'CarteServiceFormPage');
+const CarteServiceDetailPage = lazyNomme(chargerCartes, 'CarteServiceDetailPage');
+const CartesMembresPage = lazyNomme(chargerCartes, 'CartesMembresPage');
+const CarteMembreFormPage = lazyNomme(chargerCartes, 'CarteMembreFormPage');
+const CarteMembreDetailPage = lazyNomme(chargerCartes, 'CarteMembreDetailPage');
 
 // Ecran de chargement partage, le temps que le chunk arrive.
 function RouteFallback() {
@@ -100,10 +114,10 @@ export default function AppRoutes() {
             <Route path="agents/:id" element={<AgentFormPage />} />
 
             {/* Cartes de service */}
-            <Route path="cartes-service" element={<CartesAdmin.CartesServicePage />} />
-            <Route path="cartes-service/nouvelle" element={<CartesAdmin.CarteServiceFormPage />} />
-            <Route path="cartes-service/:id" element={<CartesAdmin.CarteServiceDetailPage />} />
-            <Route path="cartes-service/:id/modifier" element={<CartesAdmin.CarteServiceFormPage />} />
+            <Route path="cartes-service" element={<CartesServicePage />} />
+            <Route path="cartes-service/nouvelle" element={<CarteServiceFormPage />} />
+            <Route path="cartes-service/:id" element={<CarteServiceDetailPage />} />
+            <Route path="cartes-service/:id/modifier" element={<CarteServiceFormPage />} />
 
             {/* Membres */}
             <Route path="membres" element={<AdminMembresPage />} />
@@ -111,10 +125,10 @@ export default function AppRoutes() {
             <Route path="membres/:id" element={<MembreFormPage />} />
 
             {/* Cartes des membres */}
-            <Route path="cartes-membres" element={<CartesAdmin.CartesMembresPage />} />
-            <Route path="cartes-membres/nouvelle" element={<CartesAdmin.CarteMembreFormPage />} />
-            <Route path="cartes-membres/:id" element={<CartesAdmin.CarteMembreDetailPage />} />
-            <Route path="cartes-membres/:id/modifier" element={<CartesAdmin.CarteMembreFormPage />} />
+            <Route path="cartes-membres" element={<CartesMembresPage />} />
+            <Route path="cartes-membres/nouvelle" element={<CarteMembreFormPage />} />
+            <Route path="cartes-membres/:id" element={<CarteMembreDetailPage />} />
+            <Route path="cartes-membres/:id/modifier" element={<CarteMembreFormPage />} />
 
             {/* Modele imprime de la carte de membre */}
             <Route path="modele-carte-membre" element={<MemberCardDesignPage />} />

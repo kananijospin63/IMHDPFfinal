@@ -5,10 +5,12 @@ export const ORGANIZATION = {
   tagline: 'Dignité, protection et espoir pour chaque personne',
   email: 'contact@mhdp.org',
   phone: '+000 000 000 000',
-  address: 'RDC, Nord-Kivu, Goma, ULPGL',
-  // Siege de la mission (coordonnees GCJ-02) et lien de recherche cartographique.
-  mapQuery: 'ULPGL Goma, Nord-Kivu, RDC',
-  mapCoordinates: { longitude: 29.2185, latitude: -1.6795 },
+  address:
+    'N°30, Av. Kalehe, quartier Nyalukemba, commune d’Ibanda, ville de Bukavu.',
+  // Siege de la mission : requete de recherche cartographique et coordonnees
+  // (Bukavu, quartier Nyalukemba, commune d'Ibanda).
+  mapQuery: 'Avenue Kalehe, Nyalukemba, Ibanda, Bukavu, République démocratique du Congo',
+  mapCoordinates: { longitude: 28.8552, latitude: -2.4951 },
 };
 
 // Réseaux sociaux officiels (couleurs de marque utilisées en fond).
