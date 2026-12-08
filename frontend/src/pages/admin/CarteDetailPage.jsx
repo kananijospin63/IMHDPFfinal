@@ -425,9 +425,8 @@ function PrintPreviewDialog({ card, type, onClose, onPrint }) {
               Imprimer la carte
             </h2>
             <p className="text-mhdp-muted small mb-0">
-              {type === 'membre'
-                ? 'Carte verticale 85,6 × 135,6 mm : recto et verso imprimés chacun sur une page. Vérifiez que le QR Code reste net et scannable.'
-                : 'Format CR80 (85,6 × 54 mm), recto et verso sur une feuille A4. Vérifiez le QR Code après impression : il doit rester net et scannable.'}
+              Carte verticale 85,6 × 135,6 mm : recto et verso imprimés chacun sur une page.
+              Vérifiez que le QR Code reste net et scannable.
             </p>
           </div>
         </div>

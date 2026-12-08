@@ -1,12 +1,33 @@
-// Pied de page public : identité, plan du site, contact + barre fixe de bas d'écran.
+// Pied de page public : identité, plan du site, contact, newsletter et barre fixe.
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/images/logo-mhdp.webp';
 import { useI18n } from '../../i18n/LanguageContext.jsx';
+import { subscribeToNewsletter } from '../../services/newsletterService.js';
 import { FOOTER_LINKS, ORGANIZATION } from '../../utils/constants.js';
 import SocialLinks from './SocialLinks.jsx';
 
 export default function PublicFooter() {
   const { t } = useI18n();
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubscribe = async (event) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setStatus(null);
+    try {
+      await subscribeToNewsletter(email.trim());
+      setStatus('success');
+      setEmail('');
+    } catch {
+      setStatus('error');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -75,6 +96,39 @@ export default function PublicFooter() {
                   <a href={`tel:${ORGANIZATION.phone.replace(/\s/g, '')}`}>{ORGANIZATION.phone}</a>
                 </li>
               </ul>
+
+              <form className="mhdp-newsletter mt-3" onSubmit={handleSubscribe}>
+                <h6 className="text-uppercase small fw-bold mb-1">{t('footer.newsletterTitle')}</h6>
+                <p className="small text-mhdp-muted mb-2">{t('footer.newsletterText')}</p>
+                <div className="d-flex gap-2">
+                  <input
+                    type="email"
+                    className="form-control form-control-sm"
+                    aria-label={t('footer.newsletterPlaceholder')}
+                    placeholder={t('footer.newsletterPlaceholder')}
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setStatus(null);
+                    }}
+                    maxLength={190}
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="btn btn-mhdp-primary btn-sm flex-shrink-0"
+                    disabled={submitting}
+                  >
+                    <i className="bi bi-envelope-paper" aria-hidden="true" />
+                    <span className="visually-hidden">{t('footer.newsletterButton')}</span>
+                  </button>
+                </div>
+                {status && (
+                  <p className={`small mt-2 mb-0 ${status === 'success' ? 'text-success' : 'text-danger'}`} role="status">
+                    {t(status === 'success' ? 'footer.newsletterSuccess' : 'footer.newsletterError')}
+                  </p>
+                )}
+              </form>
             </div>
           </div>
         </div>

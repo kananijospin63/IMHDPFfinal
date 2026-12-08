@@ -28,6 +28,7 @@ const DashboardPage = lazy(() => import('../pages/admin/DashboardPage.jsx'));
 const PublicationsPageAdmin = lazy(() => import('../pages/admin/PublicationsPage.jsx'));
 const PublicationFormPage = lazy(() => import('../pages/admin/PublicationFormPage.jsx'));
 const MessagesPage = lazy(() => import('../pages/admin/MessagesPage.jsx'));
+const NewsletterPage = lazy(() => import('../pages/admin/NewsletterPage.jsx'));
 const MessageDetailPage = lazy(() => import('../pages/admin/MessageDetailPage.jsx'));
 const CommentairesPage = lazy(() => import('../pages/admin/CommentairesPage.jsx'));
 const AdminAgentsPage = lazy(() => import('../pages/admin/AgentsPage.jsx'));
@@ -53,6 +54,20 @@ const CarteServiceDetailPage = lazyNomme(chargerCartes, 'CarteServiceDetailPage'
 const CartesMembresPage = lazyNomme(chargerCartes, 'CartesMembresPage');
 const CarteMembreFormPage = lazyNomme(chargerCartes, 'CarteMembreFormPage');
 const CarteMembreDetailPage = lazyNomme(chargerCartes, 'CarteMembreDetailPage');
+
+// Module SEO : un seul chunk pour les 11 écrans du menu.
+const chargerSeo = () => import('../pages/admin/seoRoutes.jsx');
+const SeoOverviewPage = lazyNomme(chargerSeo, 'SeoOverviewPage');
+const SeoPagesPage = lazyNomme(chargerSeo, 'SeoPagesPage');
+const SeoPublicationsPage = lazyNomme(chargerSeo, 'SeoPublicationsPage');
+const SeoImagesPage = lazyNomme(chargerSeo, 'SeoImagesPage');
+const SeoSocialPage = lazyNomme(chargerSeo, 'SeoSocialPage');
+const SeoSitemapPage = lazyNomme(chargerSeo, 'SeoSitemapPage');
+const SeoRobotsPage = lazyNomme(chargerSeo, 'SeoRobotsPage');
+const SeoStructuredDataPage = lazyNomme(chargerSeo, 'SeoStructuredDataPage');
+const SeoRedirectsPage = lazyNomme(chargerSeo, 'SeoRedirectsPage');
+const SeoAnalysisPage = lazyNomme(chargerSeo, 'SeoAnalysisPage');
+const SeoSettingsPage = lazyNomme(chargerSeo, 'SeoSettingsPage');
 
 // Ancienne adresse d'un article (/actualites/:slug) : les liens deja partages
 // doivent continuer a fonctionner.
@@ -120,6 +135,9 @@ export default function AppRoutes() {
             <Route path="publications/nouvelle" element={<PublicationFormPage />} />
             <Route path="publications/:id" element={<PublicationFormPage />} />
 
+            {/* Newsletter */}
+            <Route path="newsletter" element={<NewsletterPage />} />
+
             {/* Messages */}
             <Route path="messages" element={<MessagesPage />} />
             <Route path="messages/:id" element={<MessageDetailPage />} />
@@ -152,6 +170,19 @@ export default function AppRoutes() {
             {/* Controle et tracabilite */}
             <Route path="verification" element={<AdminVerificationPage />} />
             <Route path="historique" element={<HistoriquePage />} />
+
+            {/* SEO – Référencement */}
+            <Route path="seo" element={<SeoOverviewPage />} />
+            <Route path="seo/pages" element={<SeoPagesPage />} />
+            <Route path="seo/publications" element={<SeoPublicationsPage />} />
+            <Route path="seo/images" element={<SeoImagesPage />} />
+            <Route path="seo/social" element={<SeoSocialPage />} />
+            <Route path="seo/sitemap" element={<SeoSitemapPage />} />
+            <Route path="seo/robots" element={<SeoRobotsPage />} />
+            <Route path="seo/structured-data" element={<SeoStructuredDataPage />} />
+            <Route path="seo/redirects" element={<SeoRedirectsPage />} />
+            <Route path="seo/analysis" element={<SeoAnalysisPage />} />
+            <Route path="seo/settings" element={<SeoSettingsPage />} />
 
             {/* Profil de l'administrateur connecte */}
             <Route path="profil" element={<ProfilPage />} />

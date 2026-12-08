@@ -2,7 +2,11 @@
 import { ApiError } from '../utils/http.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_PATTERN = /^[0-9+\s().-]{6,40}$/;
+// Lettres accentuées incluses ; espaces, apostrophes et tirets uniquement
+// entre deux mots. Aucun chiffre ni symbole n'est toléré.
+const LETTERS_PATTERN = /^\p{L}+(?:[ '\u2019-]\p{L}+)*$/u;
+// Chiffres uniquement, avec « + » accepté en premier caractère.
+const PHONE_PATTERN = /^\+?\d{6,29}$/;
 
 export function validateContactPayload(body = {}) {
   const errors = [];
@@ -12,8 +16,10 @@ export function validateContactPayload(body = {}) {
   const sujet = typeof body.sujet === 'string' ? body.sujet.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
-  if (nom.length < 2 || nom.length > 120) {
-    errors.push({ field: 'nom', message: 'Le nom doit contenir entre 2 et 120 caractères.' });
+  if (nom.length < 5 || nom.length > 30) {
+    errors.push({ field: 'nom', message: 'Le nom complet doit contenir entre 5 et 30 caractères.' });
+  } else if (!LETTERS_PATTERN.test(nom)) {
+    errors.push({ field: 'nom', message: 'Le nom complet ne doit contenir que des lettres.' });
   }
 
   if (!email) {
@@ -26,8 +32,11 @@ export function validateContactPayload(body = {}) {
     errors.push({ field: 'telephone', message: 'Le numéro de téléphone est invalide.' });
   }
 
-  if (sujet.length > 180) {
-    errors.push({ field: 'sujet', message: 'Le sujet ne peut pas dépasser 180 caractères.' });
+  if (sujet && (sujet.length > 30 || !LETTERS_PATTERN.test(sujet))) {
+    errors.push({
+      field: 'sujet',
+      message: 'Le sujet ne doit contenir que des lettres (30 caractères maximum).',
+    });
   }
 
   if (message.length < 10 || message.length > 5000) {

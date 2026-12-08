@@ -9,6 +9,7 @@ import { ADMIN_NAV_ITEMS, ADMIN_ROLE_LABELS, ORGANIZATION } from '../utils/const
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [openMenus, setOpenMenus] = useState([]);
   const { admin, logout } = useAuth();
   const badges = useAdminBadges();
   const navigate = useNavigate();
@@ -70,26 +71,74 @@ export default function AdminLayout() {
         <nav className="admin-nav flex-grow-1 px-2">
           {ADMIN_NAV_ITEMS.filter(
             (item) => !item.roles || item.roles.includes(admin?.role)
-          ).map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) => `admin-nav-link ${isActive ? 'is-active' : ''}`}
-            >
-              <i className={`bi ${item.icon}`} aria-hidden="true" />
-              <span>{item.label}</span>
-              {badgeFor(item) > 0 && (
-                <span
-                  className="admin-nav-badge"
-                  aria-label={`${badgeFor(item)} en attente`}
-                  title={`${badgeFor(item)} en attente`}
-                >
-                  {badgeFor(item) > 99 ? '99+' : badgeFor(item)}
-                </span>
-              )}
-            </NavLink>
-          ))}
+          ).map((item) => {
+            if (item.children) {
+              const isOpen =
+                openMenus.includes(item.to) || location.pathname.startsWith(`${item.to}/`);
+              return (
+                <div className="admin-nav-group" key={item.to}>
+                  <button
+                    type="button"
+                    className={`admin-nav-link admin-nav-parent ${
+                      location.pathname.startsWith(item.to) ? 'is-active' : ''
+                    }`}
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenMenus((previous) =>
+                        previous.includes(item.to)
+                          ? previous.filter((value) => value !== item.to)
+                          : [...previous, item.to]
+                      )
+                    }
+                  >
+                    <i className={`bi ${item.icon}`} aria-hidden="true" />
+                    <span>{item.label}</span>
+                    <i
+                      className={`bi bi-chevron-down admin-nav-caret ${isOpen ? 'is-open' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="admin-nav-children">
+                      {item.children.map((child) => (
+                        <NavLink
+                          key={child.to}
+                          to={child.to}
+                          end={child.to === item.to}
+                          className={({ isActive }) =>
+                            `admin-nav-child ${isActive ? 'is-active' : ''}`
+                          }
+                        >
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => `admin-nav-link ${isActive ? 'is-active' : ''}`}
+              >
+                <i className={`bi ${item.icon}`} aria-hidden="true" />
+                <span>{item.label}</span>
+                {badgeFor(item) > 0 && (
+                  <span
+                    className="admin-nav-badge"
+                    aria-label={`${badgeFor(item)} en attente`}
+                    title={`${badgeFor(item)} en attente`}
+                  >
+                    {badgeFor(item) > 99 ? '99+' : badgeFor(item)}
+                  </span>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="admin-sidebar-footer">

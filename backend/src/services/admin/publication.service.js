@@ -46,7 +46,9 @@ export async function listPublications({ page, limit, offset, recherche, categor
 }
 
 export async function getPublicationById(id) {
-  const publication = await Publication.findByPk(id, { include: [AUTHOR_INCLUDE] });
+  const publication = await Publication.findByPk(id, {
+    include: [AUTHOR_INCLUDE, { association: 'seo' }],
+  });
   if (!publication) throw ApiError.notFound('Publication introuvable.');
   return publication;
 }

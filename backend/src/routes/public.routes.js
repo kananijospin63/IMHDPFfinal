@@ -10,6 +10,13 @@ import { createComment, listComments } from '../controllers/comment.controller.j
 import { listMembres } from '../controllers/directory.controller.js';
 import { verifyCard } from '../controllers/verification.controller.js';
 import { getStaticMap } from '../controllers/map.controller.js';
+import { subscribeNewsletter } from '../controllers/admin/newsletter.controller.js';
+import {
+  getSiteMetadata,
+  gscCallback,
+  robotsTxt,
+  sitemapXml,
+} from '../controllers/admin/seo.controller.js';
 import { createRateLimiter } from '../middlewares/rate-limit.middleware.js';
 
 const router = Router();
@@ -26,6 +33,14 @@ router.get('/publications/categories', listPublicationCategories);
 router.get('/publications/:slug', getPublication);
 
 router.post('/contact', contactRateLimit, createContactMessage);
+
+// Inscription newsletter : 5 tentatives par IP et par tranche de 10 minutes.
+const newsletterRateLimit = createRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  max: 5,
+  message: 'Trop de tentatives. Veuillez réessayer dans quelques minutes.',
+});
+router.post('/newsletter/subscribe', newsletterRateLimit, subscribeNewsletter);
 
 // Commentaires : 5 dépôts par IP et par tranche de 10 minutes.
 const commentRateLimit = createRateLimiter({
@@ -46,5 +61,11 @@ router.get('/membres', listMembres);
 router.get('/carte', getStaticMap);
 
 router.get('/verify/:token', verifyCard);
+
+// SEO public : fichiers et métadonnées consommés par le pré-rendu et les robots.
+router.get('/sitemap.xml', sitemapXml);
+router.get('/robots.txt', robotsTxt);
+router.get('/seo/metadata', getSiteMetadata);
+router.get('/seo/gsc/callback', gscCallback);
 
 export default router;

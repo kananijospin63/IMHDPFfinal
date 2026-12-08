@@ -47,6 +47,27 @@ export async function deletePublication(id) {
   return unwrap(await api.delete(`/admin/publications/${id}`));
 }
 
+// --- Newsletter ---
+export async function listNewsletter(params = {}) {
+  return unwrap(await api.get('/admin/newsletter', { params: cleanParams(params) }));
+}
+
+export async function getNewsletterStats() {
+  return unwrap(await api.get('/admin/newsletter/stats'));
+}
+
+export async function createNewsletterSubscriber(payload) {
+  return unwrap(await api.post('/admin/newsletter', payload));
+}
+
+export async function updateNewsletterStatus(id, statut) {
+  return unwrap(await api.patch(`/admin/newsletter/${id}/statut`, { statut }));
+}
+
+export async function deleteNewsletterSubscriber(id) {
+  return unwrap(await api.delete(`/admin/newsletter/${id}`));
+}
+
 // --- Messages ---
 export async function listMessages(params = {}) {
   return unwrap(await api.get('/admin/messages', { params: cleanParams(params) }));

@@ -91,6 +91,7 @@ export const ADMIN_ROLE_LABELS = {
 export const ADMIN_NAV_ITEMS = [
   { label: 'Tableau de bord', to: '/admin', icon: 'bi-speedometer2', end: true },
   { label: 'Publications', to: '/admin/publications', icon: 'bi-journal-text' },
+  { label: 'Newsletter', to: '/admin/newsletter', icon: 'bi-mailbox2' },
   { label: 'Messages', to: '/admin/messages', icon: 'bi-envelope', badge: 'messages' },
   {
     label: 'Commentaires',
@@ -104,6 +105,24 @@ export const ADMIN_NAV_ITEMS = [
   { label: 'Cartes des membres', to: '/admin/cartes-membres', icon: 'bi-person-vcard' },
   { label: 'Vérification', to: '/admin/verification', icon: 'bi-qr-code-scan' },
   { label: 'Historique', to: '/admin/historique', icon: 'bi-clock-history' },
+  {
+    label: 'SEO – Référencement',
+    to: '/admin/seo',
+    icon: 'bi-search-engine-optimization',
+    children: [
+      { label: 'Vue générale SEO', to: '/admin/seo' },
+      { label: 'SEO des pages', to: '/admin/seo/pages' },
+      { label: 'SEO des publications', to: '/admin/seo/publications' },
+      { label: 'SEO des images', to: '/admin/seo/images' },
+      { label: 'Réseaux sociaux', to: '/admin/seo/social' },
+      { label: 'Sitemap XML', to: '/admin/seo/sitemap' },
+      { label: 'Robots.txt', to: '/admin/seo/robots' },
+      { label: 'Données structurées', to: '/admin/seo/structured-data' },
+      { label: 'Redirections URL', to: '/admin/seo/redirects' },
+      { label: 'Analyse SEO', to: '/admin/seo/analysis' },
+      { label: 'Paramètres généraux', to: '/admin/seo/settings' },
+    ],
+  },
   // Reserve aux super administrateurs (voir `roles` filtre dans AdminLayout).
   {
     label: 'Utilisateurs',

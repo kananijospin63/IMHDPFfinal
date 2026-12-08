@@ -5,6 +5,11 @@ import { sendContactMessage } from '../../services/contactService.js';
 
 const EMPTY_FORM = { nom: '', email: '', telephone: '', sujet: '', message: '' };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Lettres (accentuées comprises), avec espaces, apostrophes ou tirets entre
+// les mots : aucun chiffre ni symbole n'est accepté.
+const LETTERS_PATTERN = /^\p{L}+(?:[ '\u2019-]\p{L}+)*$/u;
+// Téléphone : chiffres uniquement, le préfixe « + » étant autorisé.
+const PHONE_PATTERN = /^\+?\d+$/;
 
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY_FORM);
@@ -24,14 +29,30 @@ export default function ContactForm() {
   const validate = () => {
     const nextErrors = {};
 
-    if (form.nom.trim().length < 2) {
-      nextErrors.nom = 'Indiquez votre nom (2 caractères minimum).';
+    const nom = form.nom.trim();
+    if (nom.length < 5 || nom.length > 30) {
+      nextErrors.nom = 'Le nom complet doit contenir entre 5 et 30 caractères.';
+    } else if (!LETTERS_PATTERN.test(nom)) {
+      nextErrors.nom = 'Le nom complet ne doit contenir que des lettres.';
     }
-    if (!form.email.trim()) {
+
+    const email = form.email.trim();
+    if (!email) {
       nextErrors.email = "L'adresse email est obligatoire.";
-    } else if (!EMAIL_PATTERN.test(form.email.trim())) {
-      nextErrors.email = "L'adresse email est invalide.";
+    } else if (!EMAIL_PATTERN.test(email)) {
+      nextErrors.email = "Saisissez une adresse email valide (ex. nom@exemple.org).";
     }
+
+    const telephone = form.telephone.trim();
+    if (telephone && !PHONE_PATTERN.test(telephone)) {
+      nextErrors.telephone = 'Le numéro ne doit contenir que des chiffres (le symbole + est autorisé).';
+    }
+
+    const sujet = form.sujet.trim();
+    if (sujet && (sujet.length > 30 || !LETTERS_PATTERN.test(sujet))) {
+      nextErrors.sujet = 'Le sujet ne doit contenir que des lettres (30 caractères maximum).';
+    }
+
     if (form.message.trim().length < 10) {
       nextErrors.message = 'Votre message doit contenir au moins 10 caractères.';
     }
@@ -108,7 +129,8 @@ export default function ContactForm() {
             value={form.nom}
             onChange={handleChange}
             autoComplete="name"
-            maxLength={120}
+            minLength={5}
+            maxLength={30}
             required
           />
           {errors.nom && <div className="invalid-feedback d-block">{errors.nom}</div>}
@@ -144,7 +166,10 @@ export default function ContactForm() {
             value={form.telephone}
             onChange={handleChange}
             autoComplete="tel"
-            maxLength={40}
+            inputMode="numeric"
+            pattern="\+?[0-9]+"
+            title="Chiffres uniquement ; le symbole + est autorisé en début de numéro."
+            maxLength={30}
           />
           {errors.telephone && <div className="invalid-feedback d-block">{errors.telephone}</div>}
         </div>
@@ -160,7 +185,7 @@ export default function ContactForm() {
             className={`form-control ${errors.sujet ? 'is-invalid' : ''}`}
             value={form.sujet}
             onChange={handleChange}
-            maxLength={180}
+            maxLength={30}
           />
           {errors.sujet && <div className="invalid-feedback d-block">{errors.sujet}</div>}
         </div>

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-seo.mjs",
     "preview": "vite preview",
     "test:e2e:print": "node tests/e2e-print.mjs",
     "test:e2e:public": "node tests/e2e-public.mjs",

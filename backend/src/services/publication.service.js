@@ -54,7 +54,9 @@ export async function listPublished({ page, limit, offset, categorie } = {}) {
 export async function getPublishedBySlug(slug) {
   const publication = await Publication.findOne({
     where: publishedWhere({ slug }),
-    include: [AUTHOR_INCLUDE],
+    // Les paramètres SEO sont renvoyés avec l'article : le site public peut
+    // ainsi appliquer immédiatement les métadonnées choisies par l'administrateur.
+    include: [AUTHOR_INCLUDE, { association: 'seo' }],
   });
 
   if (!publication) {

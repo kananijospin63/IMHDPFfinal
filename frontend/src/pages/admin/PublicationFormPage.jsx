@@ -13,6 +13,8 @@ import AdminAlert from '../../components/admin/AdminAlert.jsx';
 import FormField from '../../components/admin/FormField.jsx';
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx';
 import RichTextEditor from '../../components/admin/RichTextEditor.jsx';
+import { SeoFields } from './seoRoutes.jsx';
+import { EMPTY_SEO, analyzeSeoForm } from '../../utils/seo.js';
 
 // Categories proposees par defaut ; celles deja presentes en base s'ajoutent
 // automatiquement au chargement (une publication peut en introduire une autre).
@@ -26,6 +28,7 @@ const EMPTY_FORM = {
   statut: 'brouillon',
   datePublication: '',
   imageFondOpacite: 30,
+  seo: { ...EMPTY_SEO },
 };
 
 /** Convertit une date ISO en valeur `datetime-local` (heure locale). */
@@ -89,6 +92,9 @@ export default function PublicationFormPage() {
           // L'API peut renvoyer ces champs en camelCase (modele Sequelize) ou en
           // snake_case (colonnes brutes issues de la migration). On lit les deux.
           imageFondOpacite: data.imageFondOpacite ?? data.image_fond_opacite ?? 30,
+          // L'API renvoie `seo` (table seo_publications) : les réglages sont
+          // donc automatiquement rechargés lors d'une modification.
+          seo: { ...EMPTY_SEO, ...(data.seo || {}) },
         });
         setCurrentImage(data.imageCouverture ?? data.image_couverture);
         setCurrentImageFond(data.imageFond ?? data.image_fond);
@@ -119,6 +125,11 @@ export default function PublicationFormPage() {
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, ''),
     [form.titre]
+  );
+
+  const seoAnalysis = useMemo(
+    () => analyzeSeoForm({ titre: form.titre, resume: form.resume, contenu: form.contenu, seo: form.seo }),
+    [form.titre, form.resume, form.contenu, form.seo]
   );
 
   const validate = () => {
@@ -158,6 +169,16 @@ export default function PublicationFormPage() {
     if (imageFondFile) formData.append('imageFond', imageFondFile);
     if (removeImageFond) formData.append('supprimerImageFond', 'true');
     formData.append('imageFondOpacite', String(form.imageFondOpacite ?? 30));
+
+    // Bloc « Optimisation SEO » : enregistré avec la publication dans la table
+    // seo_publications, puis rechargé automatiquement à l'édition.
+    Object.entries(form.seo || EMPTY_SEO).forEach(([key, value]) => {
+      if (['indexable', 'followLinks'].includes(key)) {
+        formData.append(key, value ? 'true' : 'false');
+      } else if (value !== undefined && value !== null) {
+        formData.append(key, String(value));
+      }
+    });
 
     setSaving(true);
     try {
@@ -377,6 +398,79 @@ export default function PublicationFormPage() {
                     disabled={!currentImageFond && !imageFondFile}
                   />
                 </FormField>
+              </div>
+            </div>
+          </div>
+
+          {/* Optimisation SEO intégrée au formulaire existant de Publication. */}
+          <div className="col-12">
+            <div className="admin-form-card">
+              <div className="admin-form-section">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <h2 className="mb-0">Optimisation SEO</h2>
+                  <span
+                    className={`badge ${seoAnalysis.score >= 60 ? 'text-bg-success' : 'text-bg-warning'}`}
+                    title="Score SEO calculé sur 100"
+                  >
+                    Score SEO : {seoAnalysis.score}/100
+                  </span>
+                </div>
+
+                <SeoFields
+                  form={form.seo || EMPTY_SEO}
+                  idPrefix="pub-seo"
+                  update={(key, value) =>
+                    setField('seo', { ...(form.seo || EMPTY_SEO), [key]: value })
+                  }
+                />
+
+                <div className="row g-3 mt-3">
+                  <div className="col-12 col-lg-6">
+                    <h3 className="h6">Aperçu Google</h3>
+                    <div className="border rounded p-3 h-100">
+                      <div className="small text-primary text-break">
+                        {window.location.origin}/publications/{slugPreview || 'votre-article'}
+                      </div>
+                      <div className="fw-semibold text-primary">
+                        {form.seo?.metaTitle || form.titre || 'Titre de la publication'}
+                      </div>
+                      <div className="small text-mhdp-muted">
+                        {form.seo?.metaDescription || form.resume || 'Description de la publication…'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-12 col-lg-6">
+                    <h3 className="h6">Aperçu réseaux sociaux</h3>
+                    <div className="border rounded p-3 h-100">
+                      <div className="small text-mhdp-muted">{window.location.origin}</div>
+                      <div className="fw-semibold">
+                        {form.seo?.ogTitle || form.seo?.metaTitle || form.titre || 'Titre'}
+                      </div>
+                      <div className="small">
+                        {form.seo?.ogDescription || form.seo?.metaDescription || form.resume || 'Description…'}
+                      </div>
+                      {form.seo?.ogImage && (
+                        <img
+                          src={form.seo.ogImage}
+                          alt="Aperçu Open Graph"
+                          className="img-fluid rounded mt-2"
+                          style={{ maxHeight: 120 }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {seoAnalysis.recommendations.length > 0 && (
+                  <div className="mt-3">
+                    <h3 className="h6">Recommandations d’optimisation</h3>
+                    <ul className="small mb-0">
+                      {seoAnalysis.recommendations.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           </div>

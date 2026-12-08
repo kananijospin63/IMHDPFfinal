@@ -8,6 +8,27 @@ import {
 } from '../../validators/publication.validator.js';
 import { publicUploadUrl } from '../../middlewares/upload.middleware.js';
 import * as publicationService from '../../services/admin/publication.service.js';
+import * as seoService from '../../services/admin/seo.service.js';
+
+// Champs du bloc « Optimisation SEO » du formulaire Publication. Ils sont
+// enregistrés dans la table dédiée seo_publications, sans toucher aux colonnes
+// métier de la publication.
+const SEO_FIELDS = [
+  'metaTitle', 'metaDescription', 'focusKeyword', 'secondaryKeywords', 'canonicalUrl',
+  'indexable', 'followLinks', 'ogTitle', 'ogDescription', 'ogImage', 'twitterCard',
+  'twitterTitle', 'twitterDescription', 'twitterImage', 'schemaType',
+];
+
+function seoPayloadFrom(body = {}) {
+  const payload = {};
+  SEO_FIELDS.forEach((field) => {
+    if (body[field] === undefined) return;
+    payload[field] = ['indexable', 'followLinks'].includes(field)
+      ? body[field] === 'true' || body[field] === true
+      : body[field];
+  });
+  return payload;
+}
 
 export const listPublications = asyncHandler(async (req, res) => {
   const { page, limit, offset } = parsePagination(req.query, { defaultLimit: 10 });
@@ -39,6 +60,10 @@ export const createPublication = asyncHandler(async (req, res) => {
   payload.imageFond = publicUploadUrl(req.fileFond);
 
   const publication = await publicationService.createPublication(payload, req.admin.id);
+  const seoPayload = seoPayloadFrom(req.body);
+  if (Object.keys(seoPayload).length) {
+    await seoService.savePublicationSeo(publication.id, seoPayload);
+  }
 
   return sendSuccess(res, publication, {
     status: 201,
@@ -71,6 +96,10 @@ export const updatePublication = asyncHandler(async (req, res) => {
   }
 
   const publication = await publicationService.updatePublication(id, payload);
+  const seoPayload = seoPayloadFrom(req.body);
+  if (Object.keys(seoPayload).length) {
+    await seoService.savePublicationSeo(id, seoPayload);
+  }
   return sendSuccess(res, publication, { message: 'Publication mise à jour.' });
 });
 

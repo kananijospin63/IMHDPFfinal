@@ -19,6 +19,8 @@ import {
 } from '../controllers/admin/card.controller.js';
 import { verifyCard } from '../controllers/admin/verification.controller.js';
 import * as userController from '../controllers/admin/user.controller.js';
+import * as newsletterController from '../controllers/admin/newsletter.controller.js';
+import * as seoController from '../controllers/admin/seo.controller.js';
 
 const router = Router();
 
@@ -45,6 +47,40 @@ router.delete(
   requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
   publicationController.deletePublication
 );
+
+// --- Newsletter ---
+router.get('/newsletter', newsletterController.listNewsletter);
+router.get('/newsletter/stats', newsletterController.getNewsletterStats);
+router.post('/newsletter', newsletterController.createNewsletterSubscriber);
+router.patch('/newsletter/:id/statut', newsletterController.updateNewsletterStatus);
+router.delete(
+  '/newsletter/:id',
+  requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
+  newsletterController.deleteNewsletterSubscriber
+);
+
+// --- SEO – Référencement ---
+router.get('/seo/settings', seoController.getSettings);
+router.put('/seo/settings', seoController.updateSettings);
+router.get('/seo/pages', seoController.listPages);
+router.put('/seo/pages', seoController.updatePage);
+router.get('/seo/publications', seoController.listPublicationSeo);
+router.get('/seo/publications/:id', seoController.getPublicationSeo);
+router.put('/seo/publications/:id', seoController.savePublicationSeo);
+router.get('/seo/images', seoController.listImages);
+router.put('/seo/images', seoController.upsertImage);
+router.get('/seo/redirects', seoController.listRedirects);
+router.post('/seo/redirects', seoController.createRedirect);
+router.put('/seo/redirects/:id', seoController.updateRedirect);
+router.delete('/seo/redirects/:id', seoController.deleteRedirect);
+router.get('/seo/sitemap', seoController.sitemapXml);
+router.get('/seo/robots', seoController.getRobotsAdmin);
+router.put('/seo/robots', seoController.updateRobots);
+router.get('/seo/structured-data', seoController.getStructuredData);
+router.get('/seo/analysis', seoController.globalAnalysis);
+router.get('/seo/analysis/:id', seoController.analyzePublication);
+router.get('/seo/gsc/auth-url', seoController.getGscAuthUrl);
+router.get('/seo/gsc/stats', seoController.getGscStats);
 
 // --- Messages ---
 router.get('/messages', messageController.listMessages);

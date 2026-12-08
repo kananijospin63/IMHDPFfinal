@@ -1,9 +1,10 @@
-// Carte de membre MHDP ASBL — recto et verso verticaux, prêts à imprimer.
+// Carte MHDP ASBL — recto et verso verticaux, prêts à imprimer.
 //
-// Ce composant est le gabarit utilisé par le menu « Cartes des membres ».
-// Il reçoit les données réelles du membre (nom, prénom, photo, catégorie,
-// date d'adhésion), son numéro unique et l'URL du QR Code généré par le
-// système. Aucune donnée n'est inventée : un champ absent affiche « — ».
+// Gabarit unique partagé par les cartes de membres et les cartes de service :
+// il reçoit les données réelles du titulaire (nom, prénom, photo, fonction
+// ou catégorie, date d'adhésion ou d'émission), son numéro unique et l'URL du
+// QR Code généré par le système. Aucune donnée n'est inventée : un champ
+// absent affiche « — ».
 //
 // Dimensions proportionnelles : 85,6 × 135,6 mm (format vertical).
 // Palette : #0645A8, #06358C, #0879E8, #16C9F2, #FFFFFF.
@@ -150,7 +151,16 @@ function IdentityField({ label, value }) {
 
 const EMPTY = '—';
 
-function CardRecto({ membre, numeroCarte, photoUrl, categorie, dateAdhesion }) {
+function CardRecto({
+  membre,
+  numeroCarte,
+  photoUrl,
+  categorie,
+  dateValeur,
+  isService,
+  categorieLabel,
+  dateLabel,
+}) {
   return (
     <div className="mhmc-face mhmc-recto">
       <header className="mhmc-recto-head">
@@ -162,12 +172,12 @@ function CardRecto({ membre, numeroCarte, photoUrl, categorie, dateAdhesion }) {
         </div>
       </header>
 
-      <div className="mhmc-title-band">Carte de membre</div>
+      <div className="mhmc-title-band">{isService ? 'Carte de service' : 'Carte de membre'}</div>
 
       <div className="mhmc-recto-body">
         <div className="mhmc-photo-frame">
           {photoUrl ? (
-            <img src={photoUrl} alt="Photo du membre" />
+            <img src={photoUrl} alt={isService ? 'Photo du titulaire' : 'Photo du membre'} />
           ) : (
             <i className="bi bi-person-bounding-box" aria-hidden="true" />
           )}
@@ -177,9 +187,9 @@ function CardRecto({ membre, numeroCarte, photoUrl, categorie, dateAdhesion }) {
           <IdentityField label="Nom :" value={membre?.nom} />
           <IdentityField label="Postnom :" value={membre?.postnom} />
           <IdentityField label="Prénom :" value={membre?.prenom} />
-          <IdentityField label="N° Membre :" value={numeroCarte} />
-          <IdentityField label="Catégorie :" value={categorie} />
-          <IdentityField label="Date d'adhésion :" value={dateAdhesion} />
+          <IdentityField label={isService ? 'N° Carte :' : 'N° Membre :'} value={numeroCarte} />
+          <IdentityField label={categorieLabel} value={categorie} />
+          <IdentityField label={dateLabel} value={dateValeur} />
         </div>
       </div>
 
@@ -212,7 +222,13 @@ const CONTACTS = [
   { icon: 'bi-globe', label: 'Site web', value: 'www.mhdp.org' },
 ];
 
-function CardVerso({ qrSrc, numeroCarte }) {
+function CardVerso({ qrSrc, numeroCarte, isService }) {
+  const conditions = CONDITIONS.map((condition, index) =>
+    index === 1 && isService
+      ? 'Elle est valable pour la durée de l’affectation au sein de MHDP ASBL.'
+      : condition
+  );
+
   return (
     <div className="mhmc-face mhmc-verso">
       <header className="mhmc-verso-head">
@@ -227,7 +243,7 @@ function CardVerso({ qrSrc, numeroCarte }) {
       <section className="mhmc-conditions">
         <h3 className="mhmc-conditions-title">Conditions d’utilisation</h3>
         <ol className="mhmc-conditions-list">
-          {CONDITIONS.map((condition, index) => (
+          {conditions.map((condition, index) => (
             <li key={index} className="mhmc-condition">
               <span className="mhmc-condition-number">{index + 1}</span>
               <span className="mhmc-condition-text">{condition}</span>
@@ -279,20 +295,24 @@ function CardVerso({ qrSrc, numeroCarte }) {
 
 /**
  * @param {object} props
- * @param {object} props.membre      Titulaire issu de la base (card.titulaire).
- * @param {string} props.numeroCarte Numéro unique de la carte.
+ * @param {object} props.card        Carte sérialisée par l'API (titulaire inclus).
+ * @param {string} props.type        'membre' ou 'service'.
  * @param {string} props.qrSrc       URL du QR Code déjà généré par le système.
  * @param {string} props.face        'both' | 'recto' | 'verso'.
  */
-export default function MemberCardDesign({
-  membre = null,
-  numeroCarte = '',
-  qrSrc = '',
-  face = 'both',
-}) {
+export default function MemberCardDesign({ card = null, type = 'membre', qrSrc = '', face = 'both' }) {
+  const membre = card?.titulaire || null;
+  const numeroCarte = card?.numeroCarte || '';
+  const isService = type === 'service';
   const photoUrl = membre?.photo ? resolveAssetUrl(membre.photo) : null;
-  const categorie = membre?.fonction || membre?.qualite || EMPTY;
-  const dateAdhesion = formatDate(membre?.dateAdhesion) || EMPTY;
+  const categorie = isService
+    ? membre?.service || membre?.fonction || EMPTY
+    : membre?.fonction || membre?.qualite || EMPTY;
+  const dateValeur = isService
+    ? formatDate(card?.dateEmission) || EMPTY
+    : formatDate(membre?.dateAdhesion) || EMPTY;
+  const categorieLabel = isService ? 'Service :' : 'Catégorie :';
+  const dateLabel = isService ? "Date d'émission :" : "Date d'adhésion :";
   const showRecto = face === 'both' || face === 'recto';
   const showVerso = face === 'both' || face === 'verso';
 
@@ -300,20 +320,25 @@ export default function MemberCardDesign({
     <div className={`mhmc-sheet${face !== 'both' ? ' mhmc-sheet--single' : ''}`}>
       {showRecto && (
         <div className="mhmc-side">
-          <div className="mhmc-side-label">Recto — Identification du membre</div>
+          <div className="mhmc-side-label">
+            Recto — Identification {isService ? 'du titulaire' : 'du membre'}
+          </div>
           <CardRecto
             membre={membre}
             numeroCarte={numeroCarte}
             photoUrl={photoUrl}
             categorie={categorie}
-            dateAdhesion={dateAdhesion}
+            dateValeur={dateValeur}
+            isService={isService}
+            categorieLabel={categorieLabel}
+            dateLabel={dateLabel}
           />
         </div>
       )}
       {showVerso && (
         <div className="mhmc-side">
           <div className="mhmc-side-label">Verso — Conditions d’utilisation</div>
-          <CardVerso qrSrc={qrSrc} numeroCarte={numeroCarte} />
+          <CardVerso qrSrc={qrSrc} numeroCarte={numeroCarte} isService={isService} />
         </div>
       )}
     </div>
