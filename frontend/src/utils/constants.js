@@ -73,7 +73,7 @@ export const PROFILE_PANEL = {
   // Image placee dans `frontend/public` : servie a la racine du site.
   photo: '/Follow.jpeg',
   name: 'Mission for Human Dignity and Protection',
-  role: 'Mission Humanitaire pour la Dignité et la Protection',
+  role: 'Directeur Général de Mission for Human Dignity and Protection.',
   socials: SOCIAL_LINKS,
   // `true` : le panneau s'ouvre au chargement de la page d'accueil.
   openByDefault: false,
@@ -172,7 +172,6 @@ export const FOOTER_LINKS = {
   ],
   people: [
     { label: 'Membres', to: '/membres' },
-    { label: 'Vérification de carte', to: '/verification' },
     { label: 'Contact', to: '/contact' },
   ],
 };

@@ -14,15 +14,7 @@ export default function MembresPage() {
 
   return (
     <>
-      <PageHeader {...PAGE_INTROS.membres}>
-        <p className="small mb-0" style={{ color: 'rgba(255,255,255,0.65)' }}>
-          <i className="bi bi-qr-code-scan me-2" aria-hidden="true" />
-          Une carte de membre à vérifier ?{' '}
-          <a href="/verification" className="text-mhdp-gold">
-            Accéder à la vérification
-          </a>
-        </p>
-      </PageHeader>
+      <PageHeader {...PAGE_INTROS.membres} />
 
       <section className="section">
         <div className="container">

@@ -246,43 +246,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-light">
-        <div className="container">
-          <div className="row g-4 align-items-center">
-            <div className="col-lg-7">
-              <span className="section-eyebrow">Cartes et agents</span>
-              <h2 className="section-title">Vérifier l’authenticité d’une carte MHDP</h2>
-              <p className="section-lead">
-                Les cartes de service des agents et les cartes des membres comportent un QR Code.
-                En le scannant, vous accédez à la page de vérification qui confirme la validité de
-                la carte auprès de MHDP.
-              </p>
-              <div className="d-flex flex-wrap gap-2">
-                <Link to="/verification" className="btn btn-mhdp-primary">
-                  <i className="bi bi-qr-code-scan me-2" aria-hidden="true" />
-                  Vérifier une carte
-                </Link>
-                <Link to="/membres" className="btn btn-mhdp-ghost">
-                  Voir les membres
-                </Link>
-              </div>
-            </div>
-            <div className="col-lg-5">
-              <div className="card-mhdp p-4">
-                <h3 className="h6 mb-3">
-                  <i className="bi bi-shield-check me-2 text-primary" aria-hidden="true" />
-                  Comment vérifier une carte
-                </h3>
-                <ol className="small text-mhdp-muted mb-0 ps-3 d-grid gap-2">
-                  <li>Scannez le QR Code imprimé sur la carte.</li>
-                  <li>La page de vérification s’ouvre automatiquement.</li>
-                  <li>Le statut de la carte est confirmé par nos serveurs.</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* La verification des cartes est reservee a l'espace d'administration
+          (/admin/verification) : aucun point d'entree n'est expose ici. */}
 
       <section className="section">
         <div className="container">

@@ -1,4 +1,4 @@
-// Panneau lateral de profil, fixe sur le bord de l'ecran.
+// Panneau lateral de profil, fixe sur le bord droit de l'ecran.
 //
 // Le widget se deploye depuis un onglet vertical (double chevron) pour
 // afficher une fiche profil complete : photo circulaire, nom, fonction et

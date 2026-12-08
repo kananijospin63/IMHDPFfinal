@@ -75,13 +75,6 @@ export default function PublicHeader() {
                   {item.label}
                 </NavLink>
               ))}
-              <Link
-                to="/verification"
-                className="mhdp-nav-cta btn btn-mhdp-primary btn-sm ms-lg-3 mt-3 mt-lg-0"
-              >
-                <i className="bi bi-qr-code-scan me-2" aria-hidden="true" />
-                Vérifier une carte
-              </Link>
             </div>
           </div>
         </div>

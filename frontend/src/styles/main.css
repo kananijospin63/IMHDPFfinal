@@ -449,7 +449,9 @@ a {
 .mhdp-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(140deg, #082484 0%, #082484 100%);
+  /* Fond de secours (avant chargement des photos) : neutre et sombre, pour
+     ne jamais teinter les visuels d'un aplat bleu. */
+  background: #0a1626;
   color: #fff;
 }
 
@@ -486,32 +488,55 @@ a {
   opacity: 1;
 }
 
+/* Voile du heros : aucun filtre colore (le bleu masquait la photo).
+   Un simple degrade neutre, transparent a droite, garantit seulement la
+   lisibilite du texte blanc sans alterer les couleurs de l'image. */
 .mhdp-hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 3;
   background: linear-gradient(
-    140deg,
-    rgba(8, 36, 132, 0.82) 0%,
-    rgba(8, 36, 132, 0.65) 50%,
-    rgba(8, 36, 132, 0.5) 100%
+    90deg,
+    rgba(4, 10, 20, 0.66) 0%,
+    rgba(4, 10, 20, 0.48) 44%,
+    rgba(4, 10, 20, 0.14) 70%,
+    rgba(4, 10, 20, 0) 100%
   );
 }
 
+/* Fin liseré sombre haut/bas : contraste de l'en-tete et du pied du heros,
+   sans teinte bleue sur la photographie. */
 .mhdp-hero::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 4;
-  background:
-    radial-gradient(circle at 82% 18%, rgba(213, 168, 75, 0.22), transparent 42%),
-    radial-gradient(circle at 8% 88%, rgba(29, 96, 241, 0.3), transparent 46%);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 10, 20, 0.24) 0%,
+    rgba(4, 10, 20, 0) 26%,
+    rgba(4, 10, 20, 0) 72%,
+    rgba(4, 10, 20, 0.26) 100%
+  );
   pointer-events: none;
 }
 
 .mhdp-hero > .container {
   position: relative;
   z-index: 5;
+}
+
+/* Sous 992px le texte occupe toute la largeur : le voile devient vertical
+   pour rester lisible partout, toujours sans couleur ajoutee a la photo. */
+@media (max-width: 991.98px) {
+  .mhdp-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(4, 10, 20, 0.62) 0%,
+      rgba(4, 10, 20, 0.5) 55%,
+      rgba(4, 10, 20, 0.62) 100%
+    );
+  }
 }
 
 .mhdp-hero h1 {
@@ -624,8 +649,10 @@ a {
 
 .mhdp-hero-panel {
   border-radius: var(--mhdp-radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  /* Fond assombri : la photo reste visible derriere, mais le texte blanc
+     garde un contraste suffisant quel que soit le visuel affiche. */
+  background: rgba(4, 10, 20, 0.42);
   padding: 1.75rem;
   backdrop-filter: blur(6px);
 }
@@ -4168,21 +4195,22 @@ li {
 }
 
 /* ---------- Panneau lateral de profil (page d'accueil) ---------- */
-/* Widget fixe sur le bord de l'ecran. Il flotte au-dessus du contenu et
+/* Widget fixe sur le bord droit de l'ecran. Il flotte au-dessus du contenu et
    reste refermable : il ne bloque jamais la navigation. */
 
 .profile-panel {
   position: fixed;
   top: 50%;
-  left: 0;
+  right: 0;
   z-index: 1040;
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   transform: translateY(-50%);
   font-family: var(--mhdp-font);
 }
 
-/* Onglet vertical (double chevron) */
+/* Onglet vertical (double chevron), colle au bord droit de la fenetre. */
 .profile-panel-toggle {
   display: grid;
   place-items: center;
@@ -4190,8 +4218,8 @@ li {
   height: 62px;
   padding: 0;
   border: 1px solid var(--mhdp-border);
-  border-left: none;
-  border-radius: 0 12px 12px 0;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
   background-color: var(--profile-accent, var(--mhdp-blue));
   color: #fff;
   font-size: 0.85rem;
@@ -4203,7 +4231,7 @@ li {
 
 .profile-panel-toggle:hover {
   background-color: var(--mhdp-blue-dark);
-  transform: translateX(1px);
+  transform: translateX(-1px);
 }
 
 .profile-panel-toggle:focus-visible {
@@ -4217,12 +4245,12 @@ li {
   max-height: calc(100vh - 40px);
   overflow-y: auto;
   border: 1px solid var(--mhdp-border);
-  border-left: none;
-  border-radius: 0 var(--mhdp-radius) var(--mhdp-radius) 0;
+  border-right: none;
+  border-radius: var(--mhdp-radius) 0 0 var(--mhdp-radius);
   background-color: #fff;
   box-shadow: var(--mhdp-shadow);
   opacity: 0;
-  transform: translateX(-16px);
+  transform: translateX(16px);
   visibility: hidden;
   transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
 }
@@ -4251,7 +4279,7 @@ li {
   padding: 0.9rem 1.1rem;
   background-color: var(--profile-accent, var(--mhdp-blue));
   color: #fff;
-  border-radius: 0 var(--mhdp-radius) 0 0;
+  border-radius: var(--mhdp-radius) 0 0 0;
 }
 
 .profile-panel-title {

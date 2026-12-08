@@ -90,10 +90,6 @@ export default function PublicFooter() {
             <i className="bi bi-envelope" aria-hidden="true" />
             <span className="hide-xs">Contact</span>
           </a>
-          <Link to="/verification">
-            <i className="bi bi-qr-code-scan" aria-hidden="true" />
-            <span className="hide-xs">Vérifier une carte</span>
-          </Link>
           <button
             type="button"
             className="top-link"
