@@ -1,21 +1,16 @@
-// Carte de membre MHDP ASBL — recto et verso, prets a imprimer.
+// Carte de membre MHDP ASBL — recto et verso verticaux, prêts à imprimer.
 //
-// Deux visuels distincts, aux memes dimensions et a la meme identite
-// graphique :
-//   - RECTO : logo, initiales, bandeau « CARTE DE MEMBRE », cadre photo et
-//     six champs d'identification vides ;
-//   - VERSO : slogan, conditions d'utilisation, QR Code, sceau, coordonnees
-//     et cadre de signature.
+// Ce composant est le gabarit utilisé par le menu « Cartes des membres ».
+// Il reçoit les données réelles du membre (nom, prénom, photo, catégorie,
+// date d'adhésion), son numéro unique et l'URL du QR Code généré par le
+// système. Aucune donnée n'est inventée : un champ absent affiche « — ».
 //
-// Les champs restent vides : ils sont personnalises a l'impression pour
-// chaque membre. Aucune donnee n'est inventee.
-//
-// Palette : #0645A8 (bleu principal), #06358C (bleu fonce), #0879E8 (bleu
-// secondaire), #16C9F2 (cyan), #FFFFFF (blanc).
+// Dimensions proportionnelles : 85,6 × 135,6 mm (format vertical).
+// Palette : #0645A8, #06358C, #0879E8, #16C9F2, #FFFFFF.
 import logoAlpha from '../../assets/images/logo-mhdp-alpha.png';
-// Version du logo limitée au symbole (les mains protégeant une personne),
-// pour la placer à côté du bloc d'initiales M H / D P.
 import logoSymbole from '../../assets/images/logo-mhdp-symbole.png';
+import { resolveAssetUrl } from '../../services/api.js';
+import { formatDate } from '../../utils/format.js';
 
 /** Logo officiel, sur fond blanc (le PNG transparent reste lisible partout). */
 function MhdpLogo({ className = '', src = logoAlpha }) {
@@ -26,10 +21,7 @@ function MhdpLogo({ className = '', src = logoAlpha }) {
   );
 }
 
-/**
- * Initiales MHDP en quatre cases : M et H en haut, D et P en bas.
- * Dessinees en CSS pour rester nettes a toute taille d'impression.
- */
+/** Initiales MHDP en quatre cases : M et H en haut, D et P en bas. */
 function MhdpInitials() {
   return (
     <span className="mhmc-initials" aria-hidden="true">
@@ -45,7 +37,7 @@ function MhdpInitials() {
   );
 }
 
-/** Vagues decoratives bleues et cyan, en pied de bloc. */
+/** Vagues décoratives bleues et cyan, en pied de bloc. */
 function Waves() {
   return (
     <svg
@@ -68,18 +60,12 @@ function Waves() {
   );
 }
 
-/** Illustration du globe terrestre, en bas a droite du recto. */
+/** Illustration du globe terrestre, en bas à droite du recto. */
 function GlobeIllustration() {
   return (
-    <svg
-      className="mhmc-globe"
-      viewBox="0 0 120 120"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className="mhmc-globe" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
       <circle cx="60" cy="60" r="52" fill="#0879E8" opacity="0.22" />
       <circle cx="60" cy="60" r="46" fill="#0645A8" />
-      {/* Continents stylises */}
       <path
         d="M32,32 C42,22 58,20 66,26 C72,31 66,38 58,40 C50,42 44,50 38,52 C30,54 24,44 26,38 Z"
         fill="#16C9F2"
@@ -95,7 +81,6 @@ function GlobeIllustration() {
         fill="#16C9F2"
         opacity="0.9"
       />
-      {/* Meridiens */}
       <circle cx="60" cy="60" r="46" fill="none" stroke="#FFFFFF" strokeWidth="1.6" opacity="0.55" />
       <ellipse cx="60" cy="60" rx="20" ry="46" fill="none" stroke="#FFFFFF" strokeWidth="1.4" opacity="0.45" />
       <ellipse cx="60" cy="60" rx="34" ry="46" fill="none" stroke="#FFFFFF" strokeWidth="1.1" opacity="0.3" />
@@ -109,12 +94,7 @@ function GlobeIllustration() {
 /** Sceau circulaire officiel : symbole, initiales et inscription circulaire. */
 function OfficialSeal() {
   return (
-    <svg
-      className="mhmc-seal"
-      viewBox="0 0 140 140"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className="mhmc-seal" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
       <defs>
         <path
           id="mhmc-seal-arc"
@@ -122,13 +102,10 @@ function OfficialSeal() {
           fill="none"
         />
       </defs>
-
       <circle cx="70" cy="70" r="66" fill="#0645A8" />
       <circle cx="70" cy="70" r="62" fill="none" stroke="#16C9F2" strokeWidth="2" />
       <circle cx="70" cy="70" r="48" fill="#FFFFFF" />
       <circle cx="70" cy="70" r="48" fill="none" stroke="#0645A8" strokeWidth="1.6" />
-
-      {/* Inscription circulaire */}
       <text
         className="mhmc-seal-text"
         fill="#FFFFFF"
@@ -140,8 +117,6 @@ function OfficialSeal() {
           MISSION FOR HUMAN DIGNITY AND PROTECTION
         </textPath>
       </text>
-
-      {/* Symbole : deux mains protegeant une personne */}
       <g transform="translate(70,60) scale(0.78)">
         <path
           d="M-16,4 C-20,-6 -14,-18 -8,-22 C-4,-25 -2,-21 -5,-17 C-8,-13 -12,-8 -11,-2 C-10,3 -13,7 -16,4 Z"
@@ -152,15 +127,10 @@ function OfficialSeal() {
           fill="#0645A8"
         />
         <circle cx="0" cy="-9" r="4" fill="#0645A8" />
-        <path
-          d="M-7,-3 L0,-3 L0,7 L-7,7 Z M0,-3 L7,-3 L7,7 L0,7 Z"
-          fill="#0645A8"
-        />
+        <path d="M-7,-3 L0,-3 L0,7 L-7,7 Z M0,-3 L7,-3 L7,7 L0,7 Z" fill="#0645A8" />
         <path d="M-1,-1 L-8,3 M1,-1 L8,3" stroke="#0645A8" strokeWidth="2.6" strokeLinecap="round" />
         <path d="M-2.4,8 L-3.4,15 M2.4,8 L3.4,15" stroke="#0645A8" strokeWidth="2.6" strokeLinecap="round" />
       </g>
-
-      {/* Initiales */}
       <text x="70" y="106" textAnchor="middle" fill="#0645A8" fontSize="9" fontWeight="800">
         MHDP ASBL
       </text>
@@ -168,19 +138,19 @@ function OfficialSeal() {
   );
 }
 
-/** Champ d'identification : etiquette bleu fonce + espace blanc a remplir. */
-function IdentityField({ label }) {
+/** Champ d'identification : étiquette bleu foncé + valeur réelle du membre. */
+function IdentityField({ label, value }) {
   return (
     <div className="mhmc-field">
       <span className="mhmc-field-label">{label}</span>
-      <span className="mhmc-field-space" />
+      <span className={`mhmc-field-value${value ? '' : ' is-empty'}`}>{value || '—'}</span>
     </div>
   );
 }
 
-/* ---------------------------------------------------------------- RECTO --- */
+const EMPTY = '—';
 
-function CardRecto() {
+function CardRecto({ membre, numeroCarte, photoUrl, categorie, dateAdhesion }) {
   return (
     <div className="mhmc-face mhmc-recto">
       <header className="mhmc-recto-head">
@@ -196,25 +166,27 @@ function CardRecto() {
 
       <div className="mhmc-recto-body">
         <div className="mhmc-photo-frame">
-          <span className="mhmc-photo-hint" aria-hidden="true" />
+          {photoUrl ? (
+            <img src={photoUrl} alt="Photo du membre" />
+          ) : (
+            <i className="bi bi-person-bounding-box" aria-hidden="true" />
+          )}
         </div>
 
         <div className="mhmc-fields">
-          <IdentityField label="Nom :" />
-          <IdentityField label="Postnom :" />
-          <IdentityField label="Prénom :" />
-          <IdentityField label="N° Membre :" />
-          <IdentityField label="Catégorie :" />
-          <IdentityField label="Date d'adhésion :" />
+          <IdentityField label="Nom :" value={membre?.nom} />
+          <IdentityField label="Postnom :" value={membre?.postnom} />
+          <IdentityField label="Prénom :" value={membre?.prenom} />
+          <IdentityField label="N° Membre :" value={numeroCarte} />
+          <IdentityField label="Catégorie :" value={categorie} />
+          <IdentityField label="Date d'adhésion :" value={dateAdhesion} />
         </div>
       </div>
 
       <footer className="mhmc-recto-foot">
         <Waves />
         <div className="mhmc-recto-foot-text">
-          <p className="mhmc-recto-org">
-            Mission Humanitaire pour la Dignité et la Protection
-          </p>
+          <p className="mhmc-recto-org">Mission Humanitaire pour la Dignité et la Protection</p>
           <p className="mhmc-recto-org-short">(MHDP ASBL)</p>
         </div>
         <GlobeIllustration />
@@ -226,10 +198,10 @@ function CardRecto() {
 /* --------------------------------------------------------------- VERSO --- */
 
 const CONDITIONS = [
-  "Cette carte est personnelle et non transférable.",
-  "Elle est valable pour la durée de l’adhésion à MHDP ASBL.",
-  "En cas de perte, veuillez contacter le siège de l’organisation.",
-  "Toute utilisation frauduleuse est passible de sanctions conformément aux statuts et règlements.",
+  'Cette carte est personnelle et non transférable.',
+  'Elle est valable pour la durée de l’adhésion à MHDP ASBL.',
+  'En cas de perte, veuillez contacter le siège de l’organisation.',
+  'Toute utilisation frauduleuse est passible de sanctions conformément aux statuts et règlements.',
 ];
 
 const CONTACTS = [
@@ -240,7 +212,7 @@ const CONTACTS = [
   { icon: 'bi-globe', label: 'Site web', value: 'www.mhdp.org' },
 ];
 
-function CardVerso() {
+function CardVerso({ qrSrc, numeroCarte }) {
   return (
     <div className="mhmc-face mhmc-verso">
       <header className="mhmc-verso-head">
@@ -267,7 +239,11 @@ function CardVerso() {
       <section className="mhmc-verso-bottom">
         <div className="mhmc-verso-left">
           <div className="mhmc-qr">
-            <span className="mhmc-qr-hint">QR Code</span>
+            {qrSrc ? (
+              <img src={qrSrc} alt={`QR Code de vérification de la carte ${numeroCarte}`} />
+            ) : (
+              <span className="mhmc-qr-hint">QR Code</span>
+            )}
           </div>
           <OfficialSeal />
         </div>
@@ -301,17 +277,45 @@ function CardVerso() {
 
 /* ----------------------------------------------------------------- API --- */
 
-export default function MemberCardDesign() {
+/**
+ * @param {object} props
+ * @param {object} props.membre      Titulaire issu de la base (card.titulaire).
+ * @param {string} props.numeroCarte Numéro unique de la carte.
+ * @param {string} props.qrSrc       URL du QR Code déjà généré par le système.
+ * @param {string} props.face        'both' | 'recto' | 'verso'.
+ */
+export default function MemberCardDesign({
+  membre = null,
+  numeroCarte = '',
+  qrSrc = '',
+  face = 'both',
+}) {
+  const photoUrl = membre?.photo ? resolveAssetUrl(membre.photo) : null;
+  const categorie = membre?.fonction || membre?.qualite || EMPTY;
+  const dateAdhesion = formatDate(membre?.dateAdhesion) || EMPTY;
+  const showRecto = face === 'both' || face === 'recto';
+  const showVerso = face === 'both' || face === 'verso';
+
   return (
-    <div className="mhmc-sheet">
-      <div className="mhmc-side">
-        <div className="mhmc-side-label">Visuel 1 — Recto</div>
-        <CardRecto />
-      </div>
-      <div className="mhmc-side">
-        <div className="mhmc-side-label">Visuel 2 — Verso</div>
-        <CardVerso />
-      </div>
+    <div className={`mhmc-sheet${face !== 'both' ? ' mhmc-sheet--single' : ''}`}>
+      {showRecto && (
+        <div className="mhmc-side">
+          <div className="mhmc-side-label">Recto — Identification du membre</div>
+          <CardRecto
+            membre={membre}
+            numeroCarte={numeroCarte}
+            photoUrl={photoUrl}
+            categorie={categorie}
+            dateAdhesion={dateAdhesion}
+          />
+        </div>
+      )}
+      {showVerso && (
+        <div className="mhmc-side">
+          <div className="mhmc-side-label">Verso — Conditions d’utilisation</div>
+          <CardVerso qrSrc={qrSrc} numeroCarte={numeroCarte} />
+        </div>
+      )}
     </div>
   );
 }

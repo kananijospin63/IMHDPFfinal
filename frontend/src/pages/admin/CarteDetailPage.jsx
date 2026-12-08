@@ -384,6 +384,14 @@ export default function CarteDetailPage({ type }) {
  */
 function PrintPreviewDialog({ card, type, onClose, onPrint }) {
   const verifyUrl = `${window.location.origin}/verification/${card.token}`;
+  // Les deux faces sont affichées par défaut ; l'administrateur peut isoler
+  // une face pour vérifier la photo ou le QR Code avant impression.
+  const [face, setFace] = useState('both');
+  const faces = [
+    { key: 'both', label: 'Les deux faces' },
+    { key: 'recto', label: 'Recto' },
+    { key: 'verso', label: 'Verso' },
+  ];
 
   // Classe de repli pour les moteurs sans :has() : elle isole la feuille imprimable.
   useEffect(() => {
@@ -417,8 +425,9 @@ function PrintPreviewDialog({ card, type, onClose, onPrint }) {
               Imprimer la carte
             </h2>
             <p className="text-mhdp-muted small mb-0">
-              Format CR80 (85,6 × 54 mm), recto et verso sur une feuille A4. Vérifiez le QR Code
-              après impression : il doit rester net et scannable.
+              {type === 'membre'
+                ? 'Carte verticale 85,6 × 135,6 mm : recto et verso imprimés chacun sur une page. Vérifiez que le QR Code reste net et scannable.'
+                : 'Format CR80 (85,6 × 54 mm), recto et verso sur une feuille A4. Vérifiez le QR Code après impression : il doit rester net et scannable.'}
             </p>
           </div>
         </div>
@@ -431,12 +440,27 @@ function PrintPreviewDialog({ card, type, onClose, onPrint }) {
           </div>
         )}
 
+        <div className="admin-print-faces" role="group" aria-label="Face de la carte à afficher">
+          {faces.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`btn btn-sm ${face === item.key ? 'btn-mhdp-primary' : 'btn-mhdp-ghost'}`}
+              aria-pressed={face === item.key}
+              onClick={() => setFace(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
         <div className="card-print-preview">
           <CardPrintable
             card={card}
             type={type}
             qrSrc={resolveAssetUrl(card.qrCodePath)}
             verifyUrl={verifyUrl}
+            face={face}
           />
         </div>
 

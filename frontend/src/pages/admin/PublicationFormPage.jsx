@@ -6,12 +6,17 @@ import {
   getPublication,
   updatePublication,
 } from '../../services/adminService.js';
+import { listCategories } from '../../services/publicationService.js';
 import { PUBLICATION_STATUS_OPTIONS } from '../../utils/constants.js';
 import AdminPageHeader from '../../components/admin/AdminPageHeader.jsx';
 import AdminAlert from '../../components/admin/AdminAlert.jsx';
 import FormField from '../../components/admin/FormField.jsx';
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx';
 import RichTextEditor from '../../components/admin/RichTextEditor.jsx';
+
+// Categories proposees par defaut ; celles deja presentes en base s'ajoutent
+// automatiquement au chargement (une publication peut en introduire une autre).
+const DEFAULT_CATEGORIES = ['actualite', 'projet', 'communique'];
 
 const EMPTY_FORM = {
   titre: '',
@@ -40,6 +45,7 @@ export default function PublicationFormPage() {
   const isEdit = Boolean(id);
 
   const [form, setForm] = useState(EMPTY_FORM);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [imageFile, setImageFile] = useState(null);
   const [removeImage, setRemoveImage] = useState(false);
   const [currentImage, setCurrentImage] = useState(null);
@@ -51,6 +57,20 @@ export default function PublicationFormPage() {
   const [globalError, setGlobalError] = useState('');
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    listCategories()
+      .then((values) => {
+        if (active && Array.isArray(values) && values.length) setCategories(values);
+      })
+      .catch(() => {
+        // Le formulaire reste utilisable avec les categories par defaut.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isEdit) return;
@@ -281,22 +301,25 @@ export default function PublicationFormPage() {
                   hint={
                     slugPreview
                       ? `Adresse publique : /publications/${slugPreview}`
-                      : 'Ex. actualite, projet, communique'
+                      : 'Choisissez une catégorie parmi celles enregistrées'
                   }
                 >
-                  <input
+                  <select
                     id="categorie"
-                    type="text"
-                    className="form-control"
-                    list="categories-suggestions"
+                    className="form-select"
                     value={form.categorie}
                     onChange={(event) => setField('categorie', event.target.value)}
-                  />
-                  <datalist id="categories-suggestions">
-                    <option value="actualite" />
-                    <option value="projet" />
-                    <option value="communique" />
-                  </datalist>
+                  >
+                    {Array.from(
+                      new Set([...DEFAULT_CATEGORIES, ...categories, form.categorie].filter(Boolean))
+                    )
+                      .sort((a, b) => a.localeCompare(b, 'fr'))
+                      .map((value) => (
+                        <option key={value} value={value}>
+                          {value}
+                        </option>
+                      ))}
+                  </select>
                 </FormField>
               </div>
 

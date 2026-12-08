@@ -38,7 +38,6 @@ const AdminVerificationPage = lazy(() => import('../pages/admin/VerificationPage
 const HistoriquePage = lazy(() => import('../pages/admin/HistoriquePage.jsx'));
 const UtilisateursPage = lazy(() => import('../pages/admin/UtilisateursPage.jsx'));
 const ProfilPage = lazy(() => import('../pages/admin/ProfilPage.jsx'));
-const MemberCardDesignPage = lazy(() => import('../pages/admin/MemberCardDesignPage.jsx'));
 
 // Les six ecrans « cartes » vivent dans un seul module : on le charge une seule
 // fois (un chunk partage) tout en exposant chaque page comme un vrai composant.
@@ -149,9 +148,6 @@ export default function AppRoutes() {
             <Route path="cartes-membres/nouvelle" element={<CarteMembreFormPage />} />
             <Route path="cartes-membres/:id" element={<CarteMembreDetailPage />} />
             <Route path="cartes-membres/:id/modifier" element={<CarteMembreFormPage />} />
-
-            {/* Modele imprime de la carte de membre */}
-            <Route path="modele-carte-membre" element={<MemberCardDesignPage />} />
 
             {/* Controle et tracabilite */}
             <Route path="verification" element={<AdminVerificationPage />} />

@@ -1,6 +1,7 @@
 // Carte MHDP imprimable (format CR80 : 85,6 × 54 mm).
 // Composant pur : il ne fait aucun appel réseau et n'imprime rien lui-même.
 import logo from '../../assets/images/logo-mhdp.webp';
+import MemberCardDesign from './MemberCardDesign.jsx';
 import { resolveAssetUrl } from '../../services/api.js';
 import { ORGANIZATION } from '../../utils/constants.js';
 import { formatDate, initials } from '../../utils/format.js';
@@ -129,7 +130,7 @@ function CardBack({ card, verifyUrl }) {
   );
 }
 
-export default function CardPrintable({ card, type, qrSrc, verifyUrl }) {
+export default function CardPrintable({ card, type, qrSrc, verifyUrl, face = 'both' }) {
   if (!card) return null;
 
   const normalized = {
@@ -137,6 +138,19 @@ export default function CardPrintable({ card, type, qrSrc, verifyUrl }) {
     type: card.type || type || 'service',
     statutEffectif: card.statutEffectif || card.statut || 'active',
   };
+
+  // Les cartes de membres utilisent le gabarit vertical actualisé du menu
+  // « Cartes des membres » : données réelles, photo et QR Code du système.
+  if (normalized.type === 'membre') {
+    return (
+      <MemberCardDesign
+        membre={normalized.titulaire}
+        numeroCarte={normalized.numeroCarte}
+        qrSrc={qrSrc}
+        face={face}
+      />
+    );
+  }
 
   return (
     <div className="card-print-sheet">

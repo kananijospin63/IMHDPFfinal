@@ -33,7 +33,16 @@ export const CARD_KINDS = {
     ownerAlias: 'membre',
     historyModel: HistoriqueCarteMembre,
     historyForeignKey: 'carteMembreId',
-    ownerAttributes: ['id', 'matricule', 'nom', 'prenom', 'qualite', 'photo', 'statut'],
+    ownerAttributes: [
+      'id',
+      'matricule',
+      'nom',
+      'prenom',
+      'qualite',
+      'photo',
+      'dateAdhesion',
+      'statut',
+    ],
   },
 };
 
@@ -82,8 +91,10 @@ export function serializeCard(card, kind) {
           nom: owner.nom,
           prenom: owner.prenom,
           fonction: owner.fonction || owner.qualite || null,
+          qualite: owner.qualite || null,
           service: owner.service || null,
           photo: owner.photo || null,
+          dateAdhesion: owner.dateAdhesion || null,
           statut: owner.statut,
         }
       : null,

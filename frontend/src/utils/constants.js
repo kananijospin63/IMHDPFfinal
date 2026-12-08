@@ -73,7 +73,7 @@ export const SOCIAL_LINKS = [
 export const PROFILE_PANEL = {
   title: 'Follow',
   // Image placee dans `frontend/public` : servie a la racine du site.
-  photo: '/Follow.jpeg',
+  photo: '/kk.png',
   name: 'Mission for Human Dignity and Protection',
   role: 'Directeur Général de Mission for Human Dignity and Protection.',
   socials: SOCIAL_LINKS,
@@ -102,11 +102,6 @@ export const ADMIN_NAV_ITEMS = [
   { label: 'Cartes de service', to: '/admin/cartes-service', icon: 'bi-credit-card-2-front' },
   { label: 'Membres', to: '/admin/membres', icon: 'bi-people' },
   { label: 'Cartes des membres', to: '/admin/cartes-membres', icon: 'bi-person-vcard' },
-  {
-    label: 'Modèle de carte',
-    to: '/admin/modele-carte-membre',
-    icon: 'bi-layout-text-window-reverse',
-  },
   { label: 'Vérification', to: '/admin/verification', icon: 'bi-qr-code-scan' },
   { label: 'Historique', to: '/admin/historique', icon: 'bi-clock-history' },
   // Reserve aux super administrateurs (voir `roles` filtre dans AdminLayout).
