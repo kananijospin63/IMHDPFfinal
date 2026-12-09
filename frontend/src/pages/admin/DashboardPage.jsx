@@ -5,21 +5,15 @@ import useApiResource from '../../hooks/useApiResource.js';
 import useAuth from '../../hooks/useAuth.js';
 import { getDashboardStats } from '../../services/adminService.js';
 import { ADMIN_ROLE_LABELS } from '../../utils/constants.js';
+import { ACTION_LABELS } from '../../utils/dashboard.js';
 import { formatDateTime } from '../../utils/format.js';
 import AdminPageHeader from '../../components/admin/AdminPageHeader.jsx';
 import AdminAvatar from '../../components/admin/AdminAvatar.jsx';
 import StatCard from '../../components/admin/StatCard.jsx';
+import DashboardCharts from '../../components/admin/DashboardCharts.jsx';
 import AdminAlert from '../../components/admin/AdminAlert.jsx';
 import StatusBadge from '../../components/admin/StatusBadge.jsx';
 import HistoriqueClearButton from '../../components/admin/HistoriqueClearButton.jsx';
-
-const ACTION_LABELS = {
-  creation: 'Création',
-  mise_a_jour: 'Mise à jour',
-  revocation: 'Révocation',
-  expiration: 'Expiration',
-  verification: 'Vérification',
-};
 
 // Rafraîchissement automatique : les nouveaux messages/commentaires remontent
 // sans que l'administrateur ait à recharger la page.
@@ -131,6 +125,8 @@ export default function DashboardPage() {
               />
             </div>
           </div>
+
+          <DashboardCharts stats={stats} />
 
           <div className="admin-moderate-strip mb-4">
             <span className="admin-moderate-icon" aria-hidden="true">

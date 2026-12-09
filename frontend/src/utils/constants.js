@@ -4,7 +4,7 @@ export const ORGANIZATION = {
   fullName: 'Mission for Human Dignity and Protection',
   tagline: 'Dignité, protection et espoir pour chaque personne',
   email: 'contact@mhdp.org',
-  phone: '+000 000 000 000',
+  phone: '+243 998 591 642',
   address:
     'N°30, Av. Kalehe, quartier Nyalukemba, commune d’Ibanda, ville de Bukavu.',
   // Siege de la mission : requete de recherche cartographique et coordonnees
@@ -27,7 +27,7 @@ export const SOCIAL_LINKS = [
     key: 'whatsapp',
     label: 'WhatsApp',
     icon: 'bi-whatsapp',
-    href: 'https://wa.me/000000000000',
+    href: 'https://wa.me/243998591642',
     color: '#25D366',
   },
   {
@@ -48,7 +48,7 @@ export const SOCIAL_LINKS = [
     key: 'linkedin',
     label: 'LinkedIn',
     icon: 'bi-linkedin',
-    href: 'https://www.linkedin.com/company/mhdp',
+    href: 'https://www.linkedin.com/in/mission-for-human-dignity-protection-mhdp-60089b346/',
     color: '#0A66C2',
   },
   {

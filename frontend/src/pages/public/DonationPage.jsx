@@ -44,9 +44,18 @@ export default function DonationPage() {
               <h2 className="section-title">{t('don.howTitle')}</h2>
               <p className="section-lead">{t('don.howLead')}</p>
 
-              <ol className="numbered-list numbered-list--light mt-3">
+              {/* Les trois etapes se succedent dans un meme emplacement :
+                  01 s'affiche en premier, sort vers le coin superieur droit,
+                  puis 02 et enfin 03. L'animation est en CSS (voir
+                  `.donation-steps`) ; les trois textes restent dans le DOM
+                  pour les lecteurs d'ecran. */}
+              <ol className="donation-steps" aria-label={t('don.howTitle')}>
                 {steps.map((key, position) => (
-                  <li key={key}>
+                  <li
+                    className="donation-step"
+                    key={key}
+                    style={{ '--step-index': position }}
+                  >
                     <span className="numbered-index" aria-hidden="true">
                       {String(position + 1).padStart(2, '0')}
                     </span>

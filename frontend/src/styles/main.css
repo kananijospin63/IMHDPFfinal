@@ -190,17 +190,22 @@ a {
   transform: translateY(-1px);
 }
 
+/* Bouton de don et bouton « Écrivez-nous » : fond bleu institutionnel
+   rgb(8, 36, 132), avec le meme vert de survol que les autres boutons
+   d'action du site (#1d6f42). Le texte passe en blanc pour rester lisible. */
 .btn-mhdp-gold {
-  background-color: var(--mhdp-gold);
-  border-color: var(--mhdp-gold);
-  color: var(--mhdp-bg-dark);
+  background-color: rgb(8, 36, 132);
+  border-color: rgb(8, 36, 132);
+  color: #fff;
 }
 
 .btn-mhdp-gold:hover,
 .btn-mhdp-gold:focus {
-  background-color: #c69a3f;
-  border-color: #c69a3f;
-  color: var(--mhdp-bg-dark);
+  background-color: #1d6f42;
+  border-color: #1d6f42;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(29, 111, 66, 0.28);
+  transform: translateY(-1px);
 }
 
 .btn-mhdp-outline {
@@ -6910,5 +6915,240 @@ li {
   .public-site .person-card::after,
   .public-site .profil-card::after {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Graphiques du tableau de bord (SVG/CSS, sans librairie)
+   ========================================================================== */
+.admin-chart-card {
+  min-height: 17rem;
+}
+
+.admin-chart-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.admin-chart-donut {
+  width: 9.5rem;
+  height: 9.5rem;
+  flex: 0 0 auto;
+}
+
+.admin-chart-donut-value {
+  font-family: var(--mhdp-font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  fill: var(--mhdp-text);
+}
+
+.admin-chart-donut-caption {
+  font-family: var(--mhdp-font-body);
+  font-size: 0.7rem;
+  fill: var(--mhdp-text-muted);
+}
+
+.admin-chart-legend {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 9rem;
+}
+
+.admin-chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--mhdp-meta-size);
+  color: var(--mhdp-text-muted);
+}
+
+.admin-chart-legend strong {
+  margin-left: auto;
+  color: var(--mhdp-text);
+}
+
+.admin-chart-legend--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+  min-width: 0;
+}
+
+.admin-chart-legend--inline strong {
+  margin-left: 0;
+}
+
+.admin-chart-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.admin-chart-bars {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.admin-chart-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: var(--mhdp-meta-size);
+  color: var(--mhdp-text-muted);
+}
+
+.admin-chart-bar-head strong {
+  color: var(--mhdp-text);
+}
+
+.admin-chart-bar-track {
+  display: flex;
+  width: 100%;
+  height: 0.85rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--mhdp-bg-light);
+}
+
+.admin-chart-bar-segment {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+}
+
+.admin-chart-columns {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  height: 12rem;
+  padding-top: 1rem;
+}
+
+.admin-chart-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  gap: 0.35rem;
+}
+
+.admin-chart-column-value {
+  font-family: var(--mhdp-font-heading);
+  font-size: var(--mhdp-minor-size);
+  font-weight: 600;
+  color: var(--mhdp-text);
+}
+
+.admin-chart-column-bar {
+  display: block;
+  width: min(3.5rem, 80%);
+  min-height: 4px;
+  border-radius: 8px 8px 0 0;
+}
+
+.admin-chart-column-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--mhdp-micro-size);
+  color: var(--mhdp-text-muted);
+}
+
+/* ==========================================================================
+   Etapes du soutien (page « Faire un don »)
+   --------------------------------------------------------------------------
+   Les trois etapes occupent le meme emplacement. L'etape 01 apparait en
+   premier, sort vers le coin superieur droit, puis 02 prend sa place, sort a
+   son tour, et enfin 03. Le cycle dure 12 s (4 s par etape).
+
+   Tout est pilote par une seule animation CSS : le retard de chaque etape
+   est calcule a partir de son index (`--step-index`), ce qui evite du JS.
+   Les trois textes restent presents dans le DOM pour les lecteurs d'ecran.
+   ========================================================================== */
+.donation-steps {
+  position: relative;
+  /* Hauteur suffisante pour les libelles les plus longs (deux lignes). */
+  min-height: 8.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.donation-step {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--mhdp-border);
+  opacity: 0;
+  animation: donation-step-cycle 12s linear infinite;
+  /* -12 s pour 01, -8 s pour 02, -4 s pour 03 : a t=0, seule 01 est visible. */
+  animation-delay: calc((var(--step-index) - 3) * 4s);
+}
+
+.donation-step p {
+  color: var(--mhdp-text-muted);
+  line-height: 1.6;
+}
+
+@keyframes donation-step-cycle {
+  0% {
+    opacity: 0;
+    transform: translate(-1.5rem, 1.25rem) rotate(-2deg);
+  }
+
+  6%,
+  22% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+
+  /* Sortie vers le coin superieur droit. */
+  30%,
+  100% {
+    opacity: 0;
+    transform: translate(4.5rem, -2.5rem) rotate(6deg);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .donation-steps {
+    min-height: 10rem;
+  }
+
+  .donation-step {
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.9rem;
+  }
+}
+
+/* Mouvement reduit : on redevient une liste statique, lisible d'un coup. */
+@media (prefers-reduced-motion: reduce) {
+  .donation-steps {
+    min-height: 0;
+  }
+
+  .donation-step {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }
