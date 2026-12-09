@@ -14,6 +14,9 @@ const TONES = {
   revoquee: 'danger',
   rejete: 'danger',
   inconnu: 'muted',
+  envoye: 'success',
+  echec: 'danger',
+  ignore: 'muted',
 };
 
 const LABELS = {
@@ -30,6 +33,9 @@ const LABELS = {
   revoquee: 'Révoquée',
   actif: 'Actif',
   inactif: 'Inactif',
+  envoye: 'Envoyé',
+  echec: 'Échec',
+  ignore: 'Ignoré',
 };
 
 export default function StatusBadge({ status, label }) {

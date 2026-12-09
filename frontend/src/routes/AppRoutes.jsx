@@ -29,6 +29,7 @@ const PublicationsPageAdmin = lazy(() => import('../pages/admin/PublicationsPage
 const PublicationFormPage = lazy(() => import('../pages/admin/PublicationFormPage.jsx'));
 const MessagesPage = lazy(() => import('../pages/admin/MessagesPage.jsx'));
 const NewsletterPage = lazy(() => import('../pages/admin/NewsletterPage.jsx'));
+const BroadcastPage = lazy(() => import('../pages/admin/BroadcastPage.jsx'));
 const MessageDetailPage = lazy(() => import('../pages/admin/MessageDetailPage.jsx'));
 const CommentairesPage = lazy(() => import('../pages/admin/CommentairesPage.jsx'));
 const AdminAgentsPage = lazy(() => import('../pages/admin/AgentsPage.jsx'));
@@ -137,6 +138,9 @@ export default function AppRoutes() {
 
             {/* Newsletter */}
             <Route path="newsletter" element={<NewsletterPage />} />
+
+            {/* Diffusion de messages aux abonnes / membres / agents */}
+            <Route path="diffusion" element={<BroadcastPage />} />
 
             {/* Messages */}
             <Route path="messages" element={<MessagesPage />} />

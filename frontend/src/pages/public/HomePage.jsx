@@ -21,6 +21,7 @@ import ProfilePanel from '../../components/public/ProfilePanel.jsx';
 import { EmptyState, LoadingState } from '../../components/public/StateMessage.jsx';
 import TypewriterText from '../../components/public/TypewriterText.jsx';
 import useApiResource from '../../hooks/useApiResource.js';
+import useScrollReveal from '../../hooks/useScrollReveal.js';
 import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { resolveAssetUrl } from '../../services/api.js';
 import { listPublications } from '../../services/publicationService.js';
@@ -38,6 +39,29 @@ import { MISSION_PILLARS, ORGANIZATION, PROFILE_PANEL, localized } from '../../u
 // permet de les precharger depuis index.html et de les mettre en cache
 // durablement (au lieu d'un nom hache qui change a chaque build).
 const HERO_IMAGES = ['/hero-1.webp', '/hero-2.webp'];
+
+// Trois visuels de terrain, chacun presente dans son propre bloc : jamais
+// deux images ensemble. `align` alterne l'illustration a gauche ou a droite.
+const SHOWCASE_IMAGES = [
+  {
+    src: '/image01.png',
+    alt: 'Enfants de Bukavu levant les mains devant l’ecole',
+    align: 'left',
+    caption: null,
+  },
+  {
+    src: '/image02.png',
+    alt: 'Groupe d’enfants souriants reunis devant leur classe',
+    align: 'right',
+    caption: null,
+  },
+  {
+    src: '/image03.png',
+    alt: 'Campagne de collecte de dons « Vous avez un super pouvoir »',
+    align: 'left',
+    caption: null,
+  },
+];
 const SLIDE_DURATION = 6000;
 
 // Fins de phrase animees du titre : meme intention dans les deux langues,
@@ -139,6 +163,9 @@ function NewsRow({ publication }) {
 export default function HomePage() {
   const { t, lang } = useI18n();
   const [slide, setSlide] = useState(0);
+  // Revelation sequentielle : les listes s'animent l'une apres l'autre
+  // quand elles entrent dans la fenetre de defilement.
+  const revealRef = useScrollReveal();
   const { data, loading, error } = useApiResource(
     () => listPublications({ limit: 4 }),
     []
@@ -162,7 +189,7 @@ export default function HomePage() {
   const paragraphs = lang === 'en' ? ABOUT_PARAGRAPHS_EN : ABOUT_PARAGRAPHS;
 
   return (
-    <>
+    <div ref={revealRef}>
       <ProfilePanel {...PROFILE_PANEL} />
 
       {/* 1 — Héros plein écran */}
@@ -228,9 +255,13 @@ export default function HomePage() {
       {/* 2 — Bande d'engagements */}
       <section className="engagement-band" aria-label={t('home.commitmentsLabel')}>
         <div className="container">
-          <ul className="engagement-band-list">
+          <ul className="engagement-band-list" data-reveal-group="engagements">
             {COMMITMENTS.map((item) => (
-              <li className="engagement-band-item" key={item.titleKey}>
+              <li
+                className="engagement-band-item"
+                key={item.titleKey}
+                data-reveal
+              >
                 <i className={`bi ${item.icon}`} aria-hidden="true" />
                 <span>
                   <strong>{t(item.titleKey)}</strong>
@@ -290,9 +321,9 @@ export default function HomePage() {
               <p className="section-lead mb-0">{t('home.valuesLead')}</p>
             </div>
             <div className="col-lg-8">
-              <ol className="numbered-list">
+              <ol className="numbered-list" data-reveal-group="valeurs">
                 {VALUES.map((value, position) => (
-                  <li key={value.title}>
+                  <li key={value.title} data-reveal>
                     <span className="numbered-index" aria-hidden="true">
                       {String(position + 1).padStart(2, '0')}
                     </span>
@@ -363,6 +394,30 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 6 bis — Trois visuels de terrain, chacun dans son propre bloc */}
+      {SHOWCASE_IMAGES.map((item) => (
+        <section
+          className={`section showcase-block showcase-block--${item.align}`}
+          key={item.src}
+        >
+          <div className="container">
+            <figure className="showcase-figure" data-reveal>
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            {item.caption ? (
+              <p className="showcase-caption" data-reveal>
+                {item.caption}
+              </p>
+            ) : null}
+          </div>
+        </section>
+      ))}
 
       {/* 7 — Présence et contact */}
       <section className="section section-light">
@@ -486,6 +541,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

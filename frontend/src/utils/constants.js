@@ -92,6 +92,7 @@ export const ADMIN_NAV_ITEMS = [
   { label: 'Tableau de bord', to: '/admin', icon: 'bi-speedometer2', end: true },
   { label: 'Publications', to: '/admin/publications', icon: 'bi-journal-text' },
   { label: 'Newsletter', to: '/admin/newsletter', icon: 'bi-mailbox2' },
+  { label: 'Diffusion de messages', to: '/admin/diffusion', icon: 'bi-megaphone' },
   { label: 'Messages', to: '/admin/messages', icon: 'bi-envelope', badge: 'messages' },
   {
     label: 'Commentaires',

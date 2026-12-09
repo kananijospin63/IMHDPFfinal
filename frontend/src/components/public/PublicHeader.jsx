@@ -2,7 +2,7 @@
 // Publications), sélecteur de langue et appel au don.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import logo from '../../assets/images/logo-mhdp.webp';
+import logo from '../../assets/images/logo-mhdp-original.jpeg';
 import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { DONATE_LINK, ORGANIZATION, PUBLIC_NAV_ITEMS } from '../../utils/constants.js';
 

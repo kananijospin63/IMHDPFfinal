@@ -13,6 +13,8 @@ import CarteMembre from './carteMembre.model.js';
 import HistoriqueCarteMembre from './historiqueCarteMembre.model.js';
 import Fichier from './fichier.model.js';
 import NewsletterSubscriber from './newsletterSubscriber.model.js';
+import BroadcastMessage from './broadcastMessage.model.js';
+import BroadcastRecipient from './broadcastRecipient.model.js';
 import SeoSettings from './seoSettings.model.js';
 import SeoPage from './seoPage.model.js';
 import SeoPublication from './seoPublication.model.js';
@@ -77,6 +79,18 @@ AdminUser.hasMany(HistoriqueCarteMembre, {
   onDelete: 'SET NULL',
 });
 
+// Diffusion de messages : un message peut viser plusieurs audiences, et
+// chaque destinataire est fige dans une ligne dediee.
+BroadcastMessage.hasMany(BroadcastRecipient, {
+  foreignKey: 'broadcastId',
+  as: 'destinataires',
+  onDelete: 'CASCADE',
+});
+BroadcastRecipient.belongsTo(BroadcastMessage, {
+  foreignKey: 'broadcastId',
+  as: 'message',
+});
+
 export {
   sequelize,
   AdminUser,
@@ -91,6 +105,8 @@ export {
   HistoriqueCarteMembre,
   Fichier,
   NewsletterSubscriber,
+  BroadcastMessage,
+  BroadcastRecipient,
   SeoSettings,
   SeoPage,
   SeoPublication,
@@ -112,6 +128,8 @@ export default {
   HistoriqueCarteMembre,
   Fichier,
   NewsletterSubscriber,
+  BroadcastMessage,
+  BroadcastRecipient,
   SeoSettings,
   SeoPage,
   SeoPublication,

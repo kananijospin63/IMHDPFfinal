@@ -48,6 +48,23 @@ export async function deletePublication(id) {
 }
 
 // --- Newsletter ---
+// --- Diffusion de messages (broadcast) ---
+export async function getBroadcastSettings() {
+  return unwrap(await api.get('/admin/broadcast/settings'));
+}
+
+export async function listBroadcasts(params = {}) {
+  return unwrap(await api.get('/admin/broadcast', { params: cleanParams(params) }));
+}
+
+export async function getBroadcast(id) {
+  return unwrap(await api.get(`/admin/broadcast/${id}`));
+}
+
+export async function sendBroadcast(payload) {
+  return unwrap(await api.post('/admin/broadcast', payload));
+}
+
 export async function listNewsletter(params = {}) {
   return unwrap(await api.get('/admin/newsletter', { params: cleanParams(params) }));
 }

@@ -20,6 +20,7 @@ import {
 import { verifyCard } from '../controllers/admin/verification.controller.js';
 import * as userController from '../controllers/admin/user.controller.js';
 import * as newsletterController from '../controllers/admin/newsletter.controller.js';
+import * as broadcastController from '../controllers/admin/broadcast.controller.js';
 import * as seoController from '../controllers/admin/seo.controller.js';
 
 const router = Router();
@@ -58,6 +59,12 @@ router.delete(
   requireRole(ADMIN_ROLES.SUPER_ADMIN, ADMIN_ROLES.ADMIN),
   newsletterController.deleteNewsletterSubscriber
 );
+
+// --- Diffusion de messages (broadcast) ---
+router.get('/broadcast/settings', broadcastController.getBroadcastSettings);
+router.get('/broadcast', broadcastController.listBroadcasts);
+router.get('/broadcast/:id', broadcastController.getBroadcast);
+router.post('/broadcast', broadcastController.sendBroadcast);
 
 // --- SEO – Référencement ---
 router.get('/seo/settings', seoController.getSettings);

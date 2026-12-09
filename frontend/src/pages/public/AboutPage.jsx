@@ -6,6 +6,7 @@
 // MHDP ; seules la mise en page et l'ordre des blocs changent.
 import { Link } from 'react-router-dom';
 import PageHeader from '../../components/public/PageHeader.jsx';
+import useScrollReveal from '../../hooks/useScrollReveal.js';
 import { useI18n } from '../../i18n/LanguageContext.jsx';
 import {
   ABOUT_PARAGRAPHS,
@@ -28,11 +29,13 @@ const COMMITMENTS = [
 ];
 
 export default function AboutPage() {
+  // Revelation sequentielle des listes au defilement.
+  const revealRef = useScrollReveal();
   const { t, lang } = useI18n();
   const paragraphs = lang === 'en' ? ABOUT_PARAGRAPHS_EN : ABOUT_PARAGRAPHS;
 
   return (
-    <>
+    <div ref={revealRef}>
       <PageHeader
         eyebrow={t('about.eyebrow')}
         title={t('about.title')}
@@ -43,9 +46,13 @@ export default function AboutPage() {
       {/* Repères */}
       <section className="engagement-band" aria-label={t('home.commitmentsLabel')}>
         <div className="container">
-          <ul className="engagement-band-list">
+          <ul className="engagement-band-list" data-reveal-group="engagements">
             {COMMITMENTS.map((item) => (
-              <li className="engagement-band-item" key={item.titleKey}>
+              <li
+                className="engagement-band-item"
+                key={item.titleKey}
+                data-reveal
+              >
                 <i className={`bi ${item.icon}`} aria-hidden="true" />
                 <span>
                   <strong>{t(item.titleKey)}</strong>
@@ -134,9 +141,12 @@ export default function AboutPage() {
           <h2 className="section-title">{t('about.whatTitle')}</h2>
           <p className="section-lead">{t('about.whatLead')}</p>
 
-          <ol className="numbered-list numbered-list--light mt-4">
+          <ol
+            className="numbered-list numbered-list--light mt-4"
+            data-reveal-group="interventions"
+          >
             {INTERVENTION_AREAS.map((area, position) => (
-              <li key={area.title}>
+              <li key={area.title} data-reveal>
                 <span className="numbered-index" aria-hidden="true">
                   {String(position + 1).padStart(2, '0')}
                 </span>
@@ -162,7 +172,7 @@ export default function AboutPage() {
             <div className="col-lg-8">
               <div className="row g-3">
                 {VALUES.map((value) => (
-                  <div className="col-sm-6" key={value.title}>
+                  <div className="col-sm-6" key={value.title} data-reveal>
                     <div className="value-tile">
                       <span className="card-mhdp-icon gold flex-shrink-0" aria-hidden="true">
                         <i className={`bi ${value.icon}`} />
@@ -232,6 +242,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
