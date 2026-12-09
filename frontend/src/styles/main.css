@@ -282,7 +282,8 @@ a {
 /* L'en-tete complet (barre de contact + navigation) reste fixe en haut de la
    page pendant le defilement. Le `sticky` doit porter sur <header> : applique
    au seul .mhdp-navbar, il etait limite a la hauteur du bloc parent.
-   Proportions de reference : topbar 39 px, navigation 104 px (total ~143 px). */
+   Proportions resserrees : topbar 32 px, navigation 74 px (total ~106 px).
+   L'ancien en-tete faisait 143 px et mangeait trop de hauteur utile. */
 .mhdp-header {
   position: sticky;
   top: 0;
@@ -290,20 +291,20 @@ a {
   box-shadow: 0 6px 18px rgba(8, 36, 132, 0.08);
 }
 
-/* Barre superieure : bleu nuit rgb(8, 36, 132), 39 px de haut. */
+/* Barre superieure : bleu nuit rgb(8, 36, 132), 32 px de haut. */
 .mhdp-topbar {
   background-color: var(--mhdp-bg-dark);
   color: rgba(255, 255, 255, 0.86);
   font-family: var(--mhdp-font-body);
-  font-size: var(--mhdp-small-size);
+  font-size: var(--mhdp-meta-size);
   font-weight: var(--mhdp-fw-medium);
-  line-height: var(--mhdp-small-line);
+  line-height: 1.35;
   letter-spacing: 0.5px;
   padding: 0;
 }
 
 .mhdp-topbar .container {
-  min-height: 39px;
+  min-height: 32px;
 }
 
 .mhdp-topbar a {
@@ -335,20 +336,20 @@ a {
 }
 
 .mhdp-nav-inner {
-  min-height: 104px;
+  min-height: 74px;
 }
 
 .mhdp-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   color: var(--mhdp-text);
 }
 
 .mhdp-brand-mark {
-  width: 60px;
-  height: 60px;
-  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
   /* `logooriginal.jpeg` : pave bleue de marque, pave entire. */
   background: #082484;
   color: #fff;
@@ -385,7 +386,7 @@ a {
 .mhdp-brand-text strong {
   display: block;
   font-family: var(--mhdp-font-heading);
-  font-size: var(--mhdp-text-xl-size);
+  font-size: var(--mhdp-text-lg-size);
   font-weight: var(--mhdp-fw-bold);
   line-height: 1.05;
   letter-spacing: 0.01em;
@@ -437,7 +438,7 @@ a {
   line-height: var(--mhdp-menu-line);
   letter-spacing: 0;
   white-space: nowrap;
-  padding: 0.55rem 0.8rem !important;
+  padding: 0.45rem 0.72rem !important;
   border-radius: 999px;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
@@ -455,7 +456,7 @@ a {
   line-height: var(--mhdp-button-line);
   letter-spacing: 0;
   white-space: nowrap;
-  padding: 0.66rem 1.1rem;
+  padding: 0.56rem 1rem;
 }
 
 .mhdp-menu-toggle {
@@ -472,20 +473,21 @@ a {
 /* ---------- En-tete : proportions mobiles ---------- */
 @media (max-width: 991.98px) {
   .mhdp-nav-inner {
-    min-height: 74px;
+    min-height: 62px;
   }
 
   .mhdp-brand-mark {
-    width: 46px;
-    height: 46px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
   }
 
   .mhdp-brand-text strong {
-    font-size: var(--mhdp-h5-size);
+    font-size: var(--mhdp-h6-size);
   }
 
   .mhdp-brand-text span {
-    font-size: var(--mhdp-mini-size);
+    font-size: var(--mhdp-micro-size);
   }
 
   .mhdp-nav-link {
@@ -498,32 +500,46 @@ a {
   }
 }
 
+/* Sous 576 px, la marque et les actions ne tiennent plus sur une seule ligne :
+   la ligne de navigation passait a la ligne (en-tete a 93 px au lieu de 62).
+   On masque le sous-titre de la marque, redondant avec le logo, pour garder
+   une barre compacte sur une seule ligne. */
+@media (max-width: 575.98px) {
+  .mhdp-brand-text span {
+    display: none;
+  }
+
+  .mhdp-nav-inner {
+    gap: 0.35rem;
+  }
+}
+
 /* ---------- En-tete : proportions intermediaires ---------- */
 /* Entre 992 et 1199 px le conteneur Bootstrap ne fait que 936 px : sans cet
    ajustement la barre de navigation passait sur deux lignes (header a 166 px). */
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .mhdp-brand-mark {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
   }
 
   .mhdp-brand-text strong {
-    font-size: var(--mhdp-text-xl-size);
+    font-size: var(--mhdp-text-lg-size);
   }
 
   .mhdp-brand-text span {
-    font-size: var(--mhdp-mini-size);
+    font-size: var(--mhdp-micro-size);
     letter-spacing: 0.08em;
   }
 
   .mhdp-nav-link {
     font-size: var(--mhdp-menu-size);
-    padding: 0.5rem 0.5rem !important;
+    padding: 0.42rem 0.45rem !important;
   }
 
   .mhdp-nav-cta {
     font-size: var(--mhdp-minor-size);
-    padding: 0.6rem 0.8rem;
+    padding: 0.52rem 0.72rem;
     margin-left: 0.4rem !important;
   }
 }
@@ -764,7 +780,9 @@ a {
   border-radius: var(--mhdp-radius);
   background: #fff;
   box-shadow: var(--mhdp-shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  /* `transform` est pilote par l'inclinaison 3D : la transition doit rester
+     courte pour suivre la souris sans trainer. */
+  transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
   height: 100%;
 }
 
@@ -775,10 +793,17 @@ a {
   height: auto;
 }
 
+/* Le survol ne deplace plus la carte sur le site public : l'inclinaison 3D
+   (voir la section « Survol 3D des cartes » en fin de feuille) remplace
+   l'ancien translateY, sinon les deux `transform` entreraient en conflit.
+   Le tableau de bord conserve le soulevement d'origine : il n'a pas le hook. */
 .card-mhdp:hover {
-  transform: translateY(-4px);
   box-shadow: var(--mhdp-shadow);
   border-color: rgba(29, 96, 241, 0.25);
+}
+
+.admin-shell .card-mhdp:hover {
+  transform: translateY(-4px);
 }
 
 .card-mhdp-icon {
@@ -4198,7 +4223,7 @@ li {
   }
 
   .mhdp-navbar {
-    padding-top: calc(0.5rem + env(safe-area-inset-top));
+    padding-top: calc(0.25rem + env(safe-area-inset-top));
   }
 }
 
@@ -5694,36 +5719,60 @@ li {
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* ---------- 5. Approche : trois volets dans un même cadre ---------- */
+/* ---------- 5. Approche : visuel a gauche, texte a droite ---------- */
+/* Le visuel occupe la colonne de gauche, les trois volets sont empiles dans
+   la colonne de droite. Chaque volet est une carte autonome (bordure,
+   rayon, ombre) pour que le survol 3D ait une vraie surface a incliner. */
+.approach-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--mhdp-radius-lg);
+  background: var(--mhdp-bg-light);
+  aspect-ratio: 6 / 5;
+}
+
+.approach-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .split-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 2.5rem;
-  overflow: hidden;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  /* Plus de `overflow: hidden` : il rognait l'inclinaison des cartes. */
+  overflow: visible;
+}
+
+.split-card {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0 1.1rem;
+  align-items: start;
+  padding: 1.35rem 1.4rem;
   border: 1px solid var(--mhdp-border);
-  border-radius: var(--mhdp-radius);
+  border-radius: 26px;
   background: #fff;
   box-shadow: var(--mhdp-shadow-sm);
 }
 
-.split-card {
-  padding: 2rem 1.75rem;
-  border-left: 1px solid var(--mhdp-border);
-}
-
-.split-card:first-child {
-  border-left: 0;
-}
-
 .split-card-icon {
   display: block;
-  margin-bottom: 0.9rem;
-  font-size: var(--mhdp-h3-size);
+  margin-bottom: 0;
+  font-size: var(--mhdp-icon-feature);
+  line-height: 1.2;
   color: var(--mhdp-blue);
 }
 
 .split-card h3 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
   font-size: var(--mhdp-h5-size);
 }
 
@@ -5732,6 +5781,12 @@ li {
   font-size: var(--mhdp-text-xs-size);
   line-height: 1.65;
   color: var(--mhdp-text-muted);
+}
+
+@media (max-width: 991.98px) {
+  .approach-media {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 /* ---------- 6. Domaines en trois colonnes de listes ---------- */
@@ -6718,47 +6773,104 @@ li {
 }
 
 /* ==========================================================================
-   Visuels de terrain : un bloc par image (jamais deux images ensemble)
+   Survol 3D des cartes
+   --------------------------------------------------------------------------
+   Quatre effets simultanes, tous pilotes par la position du curseur :
+     1. inclinaison de la carte en perspective (--rx / --ry)
+     2. zoom elastique de l'illustration interne
+     3. reflet lumineux qui suit le curseur (--mx / --my)
+     4. bordure doree au survol
+   Les variables sont posees par `useCardTilt` (src/hooks/useCardTilt.js).
+   Valeurs de repli : carte a plat et reflet centre, donc aucun saut au
+   premier survol ni si le JavaScript est desactive.
    ========================================================================== */
-.showcase-block {
-  padding-top: 0;
-  padding-bottom: 0;
+
+/* Le tout est limite au site public (`.public-site`, pose par PublicLayout) :
+   le tableau de bord garde ses cartes strictement inchangees. */
+.public-site .card-mhdp,
+.public-site .split-card,
+.public-site .person-card,
+.public-site .profil-card {
+  position: relative;
+  /* Isole la carte : le reflet ne deborde pas sur les voisines. */
+  isolation: isolate;
+  /* Sans cela, les enfants seraient aplatis dans le plan de la carte. */
+  transform-style: preserve-3d;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, border-color 0.3s, box-shadow 0.3s;
 }
 
-.showcase-block + .showcase-block {
-  padding-top: 3rem;
+/* 3. Reflet lumineux : degrade radial ancre sur le curseur. */
+.public-site .card-mhdp::after,
+.public-site .split-card::after,
+.public-site .person-card::after,
+.public-site .profil-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 0%),
+    var(--mhdp-card-shine),
+    transparent 48%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  /* Le reflet ne doit jamais intercepter les clics ni le survol des liens. */
+  pointer-events: none;
 }
 
-.showcase-figure {
-  margin: 0;
-  border-radius: var(--mhdp-radius-lg);
-  overflow: hidden;
-  box-shadow: var(--mhdp-shadow);
-  background-color: var(--mhdp-bg-light);
+.public-site .card-mhdp:hover::after,
+.public-site .split-card:hover::after,
+.public-site .person-card:hover::after,
+.public-site .profil-card:hover::after {
+  opacity: 1;
 }
 
-.showcase-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 560px;
-  object-fit: cover;
-  object-position: center;
+/* 4. Bordure doree douce au survol. */
+.public-site .card-mhdp:hover,
+.public-site .split-card:hover,
+.public-site .person-card:hover,
+.public-site .profil-card:hover {
+  border-color: rgba(239, 201, 140, 0.5);
 }
 
-.showcase-caption {
-  margin: 1rem 0 0;
-  font-size: var(--mhdp-text-xs-size);
-  color: var(--mhdp-text-muted);
-  text-align: center;
-}
-
-@media (max-width: 767.98px) {
-  .showcase-block + .showcase-block {
-    padding-top: 2rem;
+/* 2. Zoom de l'illustration interne, uniquement sur les peripheriques qui
+   savent vraiment survoler (pas de declenchement au tap sur mobile). */
+@media (hover: hover) {
+  .public-site .card-mhdp-icon,
+  .public-site .split-card-icon,
+  .public-site .publication-card-media img,
+  .public-site .person-card-media .person-avatar-img {
+    transition: transform 0.6s cubic-bezier(0.34, 1.45, 0.64, 1);
+    will-change: transform;
   }
 
-  .showcase-figure img {
-    max-height: 380px;
+  .public-site .card-mhdp:hover .card-mhdp-icon,
+  .public-site .split-card:hover .split-card-icon {
+    transform: translateY(-6px) scale(1.06) rotate(-2deg);
+  }
+
+  .public-site .publication-card:hover .publication-card-media img {
+    transform: translateY(-6px) scale(1.06) rotate(-2deg);
+  }
+}
+
+/* Le mouvement reduit annule l'inclinaison : on garde la bordure doree,
+   qui reste un retour visuel utile et sans mouvement. */
+@media (prefers-reduced-motion: reduce) {
+  .public-site .card-mhdp,
+  .public-site .split-card,
+  .public-site .person-card,
+  .public-site .profil-card {
+    transform: none;
+  }
+
+  .public-site .card-mhdp::after,
+  .public-site .split-card::after,
+  .public-site .person-card::after,
+  .public-site .profil-card::after {
+    display: none;
   }
 }

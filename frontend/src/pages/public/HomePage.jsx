@@ -38,30 +38,10 @@ import { MISSION_PILLARS, ORGANIZATION, PROFILE_PANEL, localized } from '../../u
 // Les visuels du heros vivent dans `public/` : leur nom reste stable, ce qui
 // permet de les precharger depuis index.html et de les mettre en cache
 // durablement (au lieu d'un nom hache qui change a chaque build).
-const HERO_IMAGES = ['/hero-1.webp', '/hero-2.webp'];
+// `image01` et `image02` rejoignent la rotation : elles defilent exactement
+// comme les deux premieres, avec le meme fondu et les memes commandes.
+const HERO_IMAGES = ['/hero-1.webp', '/hero-2.webp', '/image01.png', '/image02.png'];
 
-// Trois visuels de terrain, chacun presente dans son propre bloc : jamais
-// deux images ensemble. `align` alterne l'illustration a gauche ou a droite.
-const SHOWCASE_IMAGES = [
-  {
-    src: '/image01.png',
-    alt: 'Enfants de Bukavu levant les mains devant l’ecole',
-    align: 'left',
-    caption: null,
-  },
-  {
-    src: '/image02.png',
-    alt: 'Groupe d’enfants souriants reunis devant leur classe',
-    align: 'right',
-    caption: null,
-  },
-  {
-    src: '/image03.png',
-    alt: 'Campagne de collecte de dons « Vous avez un super pouvoir »',
-    align: 'left',
-    caption: null,
-  },
-];
 const SLIDE_DURATION = 6000;
 
 // Fins de phrase animees du titre : meme intention dans les deux langues,
@@ -279,7 +259,12 @@ export default function HomePage() {
           <div className="row g-4 g-lg-5 align-items-start">
             <div className="col-lg-5">
               <figure className="about-split-media">
-                <img src="/hero-2.webp" alt="" loading="lazy" decoding="async" />
+                <img
+                  src="/photo-communaute.jpg"
+                  alt="Enfants et accompagnant de MHDP reunis autour d’un velo"
+                  loading="lazy"
+                  decoding="async"
+                />
               </figure>
             </div>
             <div className="col-lg-7">
@@ -339,20 +324,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5 — Approche */}
+      {/* 5 — Approche : visuel a gauche, texte et trois volets a droite */}
       <section className="section section-light">
         <div className="container">
-          <span className="section-eyebrow">{t('home.approachEyebrow')}</span>
-          <h2 className="section-title">{t('home.approachTitle')}</h2>
-          <p className="section-lead">{t('home.approachLead')}</p>
-          <div className="split-cards">
-            {APPROACH_STEPS.map((step) => (
-              <article className="split-card" key={step.title}>
-                <i className={`bi ${step.icon} split-card-icon`} aria-hidden="true" />
-                <h3>{localized(step, 'title', lang)}</h3>
-                <p>{localized(step, 'text', lang)}</p>
-              </article>
-            ))}
+          <div className="row g-4 g-lg-5 align-items-center">
+            <div className="col-lg-5">
+              <figure className="approach-media">
+                <img
+                  src="/Photo-3.png"
+                  alt="Accompagnement des personnes par l’equipe MHDP"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+
+            <div className="col-lg-7">
+              <span className="section-eyebrow">{t('home.approachEyebrow')}</span>
+              <h2 className="section-title">{t('home.approachTitle')}</h2>
+              <p className="section-lead">{t('home.approachLead')}</p>
+              <div className="split-cards">
+                {APPROACH_STEPS.map((step) => (
+                  <article className="split-card" key={step.title}>
+                    <i className={`bi ${step.icon} split-card-icon`} aria-hidden="true" />
+                    <div>
+                      <h3>{localized(step, 'title', lang)}</h3>
+                      <p>{localized(step, 'text', lang)}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -394,30 +396,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 6 bis — Trois visuels de terrain, chacun dans son propre bloc */}
-      {SHOWCASE_IMAGES.map((item) => (
-        <section
-          className={`section showcase-block showcase-block--${item.align}`}
-          key={item.src}
-        >
-          <div className="container">
-            <figure className="showcase-figure" data-reveal>
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            {item.caption ? (
-              <p className="showcase-caption" data-reveal>
-                {item.caption}
-              </p>
-            ) : null}
-          </div>
-        </section>
-      ))}
 
       {/* 7 — Présence et contact */}
       <section className="section section-light">

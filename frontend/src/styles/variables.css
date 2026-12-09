@@ -19,6 +19,13 @@
   --mhdp-shadow: 0 12px 32px rgba(11, 41, 34, 0.1);
   --mhdp-shadow-lg: 0 24px 60px rgba(11, 41, 34, 0.16);
 
+  /* Reflet lumineux du survol 3D des cartes.
+     Le site est en theme clair : un reflet tres chaud et tres discret
+     (terre cuite) se lit mieux qu'un blanc pur sur fond blanc.
+     Il suffira de redefinir cette variable sous un selecteur de theme
+     sombre pour basculer automatiquement sur un reflet clair. */
+  --mhdp-card-shine: rgba(132, 83, 48, 0.11);
+
   /* Typographie du site : Poppins pour les titres, Inter pour les textes. */
   --mhdp-font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
   --mhdp-font-heading: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
