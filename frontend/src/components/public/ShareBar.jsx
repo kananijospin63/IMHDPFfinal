@@ -9,15 +9,10 @@ export default function ShareBar({ title = 'Publication MHDP', summary = '' }) {
   const url = typeof window === 'undefined' ? '' : window.location.href;
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
-  const encodedText = encodeURIComponent(summary ? `${title} — ${summary}` : title);
 
+  // Partage Facebook, X et LinkedIn uniquement : WhatsApp et l'e-mail ne
+  // figurent plus parmi les réseaux proposés sur le site.
   const networks = [
-    {
-      key: 'whatsapp',
-      label: 'WhatsApp',
-      icon: 'bi-whatsapp',
-      href: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
-    },
     {
       key: 'facebook',
       label: 'Facebook',
@@ -35,12 +30,6 @@ export default function ShareBar({ title = 'Publication MHDP', summary = '' }) {
       label: 'LinkedIn',
       icon: 'bi-linkedin',
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    },
-    {
-      key: 'email',
-      label: 'Email',
-      icon: 'bi-envelope',
-      href: `mailto:?subject=${encodedTitle}&body=${encodedText}%0A%0A${encodedUrl}`,
     },
   ];
 

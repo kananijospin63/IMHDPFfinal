@@ -3,7 +3,7 @@ export const ORGANIZATION = {
   name: 'MHDP',
   fullName: 'Mission for Human Dignity and Protection',
   tagline: 'Dignité, protection et espoir pour chaque personne',
-  email: 'contact@mhdp.org',
+  email: 'info@mhdprotection.org',
   phone: '+243 998 591 642',
   address:
     'N°30, Av. Kalehe, quartier Nyalukemba, commune d’Ibanda, ville de Bukavu.',
@@ -15,6 +15,10 @@ export const ORGANIZATION = {
 
 // Réseaux sociaux officiels (couleurs de marque utilisées en fond).
 // Remplacer les URL par les comptes réels de MHDP.
+// Réseaux sociaux officiels (couleurs de marque utilisées en fond).
+// Facebook, Instagram, X et LinkedIn uniquement : WhatsApp, YouTube et
+// l'e-mail ne font pas partie des réseaux affichés. L'e-mail reste disponible
+// comme moyen de contact dans l'en-tête, le pied de page et la page contact.
 export const SOCIAL_LINKS = [
   {
     key: 'facebook',
@@ -22,13 +26,6 @@ export const SOCIAL_LINKS = [
     icon: 'bi-facebook',
     href: 'https://www.facebook.com/mhdp',
     color: '#1877F2',
-  },
-  {
-    key: 'whatsapp',
-    label: 'WhatsApp',
-    icon: 'bi-whatsapp',
-    href: 'https://wa.me/243998591642',
-    color: '#25D366',
   },
   {
     key: 'instagram',
@@ -50,20 +47,6 @@ export const SOCIAL_LINKS = [
     icon: 'bi-linkedin',
     href: 'https://www.linkedin.com/in/mission-for-human-dignity-protection-mhdp-60089b346/',
     color: '#0A66C2',
-  },
-  {
-    key: 'youtube',
-    label: 'YouTube',
-    icon: 'bi-youtube',
-    href: 'https://www.youtube.com/@mhdp',
-    color: '#FF0000',
-  },
-  {
-    key: 'email',
-    label: 'Email',
-    icon: 'bi-envelope-fill',
-    href: `mailto:${ORGANIZATION.email}`,
-    color: '#5A6B7B',
   },
 ];
 

@@ -355,7 +355,8 @@ a {
   width: 46px;
   height: 46px;
   border-radius: 10px;
-  /* `logooriginal.jpeg` : pave bleue de marque, pave entire. */
+  /* Logo `logo-mhdp-blue.png` : pourtour recolorie en rgb(8, 36, 132),
+     identique a ce fond pour un rendu sans liseré. */
   background: #082484;
   color: #fff;
   display: grid;
@@ -368,8 +369,9 @@ a {
   border: 1px solid rgba(8, 36, 132, 0.1);
 }
 
-/* Logo de marque : `logooriginal.jpeg` (logo officiel MHDP : deux mains
-   protégeant une personne + initiales M H D P sur pave bleue).
+/* Logo de marque : `logo-mhdp-blue.png` (logo officiel MHDP : deux mains
+   protégeant une personne + initiales M H D P sur pave bleue, pourtour
+   rgb(8, 36, 132)).
    On l'affiche entierement, mis a l'echelle dans le cadre, sans jamais le
    rogner ni le deformer. */
 .mhdp-brand-logo {

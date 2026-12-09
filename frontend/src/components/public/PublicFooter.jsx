@@ -1,7 +1,7 @@
 // Pied de page public : identité, plan du site, contact, newsletter et barre fixe.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import logo from '../../assets/images/logo-mhdp-original.jpeg';
+import logo from '../../assets/images/logo-mhdp-blue.png';
 import { useI18n } from '../../i18n/LanguageContext.jsx';
 import { subscribeToNewsletter } from '../../services/newsletterService.js';
 import { FOOTER_LINKS, ORGANIZATION } from '../../utils/constants.js';
