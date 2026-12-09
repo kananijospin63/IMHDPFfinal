@@ -76,6 +76,21 @@
   --mhdp-caption-size: 0.78rem;  /* 12,5px */
   --mhdp-caption-line: 1.5;
 
+  /* Sous-textes : la petite typographie (aides, meta, badges, legal).
+     On descend par paliers de 2px pour garder une hierarchie lisible
+     et eviter les valeurs "au hasard". */
+  --mhdp-tiny-size: 0.5625rem;   /*  9px — legal, mentions minuscules */
+  --mhdp-micro-size: 0.625rem;   /* 10px — badges, compteurs */
+  --mhdp-mini-size: 0.6875rem;   /* 11px — etiquettes espacees */
+  --mhdp-note-size: 0.75rem;     /* 12px — notes, dates, legendes */
+  --mhdp-meta-size: 0.8125rem;   /* 13px — metadonnees, sous-titres */
+  --mhdp-minor-size: 0.875rem;   /* 14px — textes secondaires */
+  --mhdp-text-xs-size: 0.9375rem; /* 15px — textes courants resserres */
+  --mhdp-text-sm-size: 0.96875rem; /* 15,5px — corps de carte */
+  --mhdp-text-md-size: 1rem;       /* 16px — corps standard */
+  --mhdp-text-lg-size: 1.0625rem;  /* 17px — corps de tableau, mise en avant */
+  --mhdp-text-xl-size: 1.1875rem;  /* 19px — accroches de bloc */
+
   /* Elements d'interface */
   --mhdp-menu-size: 0.9375rem;      /* 15px — liens du header et de la sidebar */
   --mhdp-menu-weight: var(--mhdp-fw-medium);
@@ -117,6 +132,10 @@
   --mhdp-icon-card: 1.75rem;       /* 28px — en-tete de carte */
   --mhdp-icon-hero: 2rem;          /* 32px — grands blocs d'accroche */
   --mhdp-icon-alert: 1.125rem;     /* 18px — bandeaux d'alerte */
+  --mhdp-icon-display: 2rem;       /* 32px — icone d'un emplacement vide */
+  --mhdp-icon-display-lg: 2.4rem;  /* 38px — indice numerote geant */
+  --mhdp-icon-photo: 3.6rem;       /* 58px — emplacement photo vide */
+  --mhdp-icon-banner: 1.75rem;     /* 28px — bandeau de verification */
 
   /* Surcharges Bootstrap 5 */
   --bs-primary: #1d60f1;
