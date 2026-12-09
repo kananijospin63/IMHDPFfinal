@@ -7085,6 +7085,9 @@ li {
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
+  /* L'etape sort vers le coin superieur droit ; on garde ce depart dans le
+     conteneur pour ne pas creer de defilement horizontal sur la page. */
+  overflow: hidden;
 }
 
 .donation-step {
