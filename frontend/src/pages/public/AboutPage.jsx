@@ -5,6 +5,7 @@
 // domaines, puis appel à l'action. Les textes et les couleurs restent ceux de
 // MHDP ; seules la mise en page et l'ordre des blocs changent.
 import { Link } from 'react-router-dom';
+import EngagementBand from '../../components/public/EngagementBand.jsx';
 import PageHeader from '../../components/public/PageHeader.jsx';
 import useScrollReveal from '../../hooks/useScrollReveal.js';
 import { useI18n } from '../../i18n/LanguageContext.jsx';
@@ -21,13 +22,6 @@ import {
   localized,
 } from '../../utils/constants.js';
 
-// Repères affichés sous le bandeau (mêmes engagements que l'accueil).
-const COMMITMENTS = [
-  { icon: 'bi-gem', titleKey: 'home.commitment1Title', textKey: 'home.commitment1Text' },
-  { icon: 'bi-shield-check', titleKey: 'home.commitment2Title', textKey: 'home.commitment2Text' },
-  { icon: 'bi-eye', titleKey: 'home.commitment3Title', textKey: 'home.commitment3Text' },
-];
-
 export default function AboutPage() {
   // Revelation sequentielle des listes au defilement.
   const revealRef = useScrollReveal();
@@ -43,26 +37,8 @@ export default function AboutPage() {
         image="/hero-1.webp"
       />
 
-      {/* Repères */}
-      <section className="engagement-band" aria-label={t('home.commitmentsLabel')}>
-        <div className="container">
-          <ul className="engagement-band-list" data-reveal-group="engagements">
-            {COMMITMENTS.map((item) => (
-              <li
-                className="engagement-band-item"
-                key={item.titleKey}
-                data-reveal
-              >
-                <i className={`bi ${item.icon}`} aria-hidden="true" />
-                <span>
-                  <strong>{t(item.titleKey)}</strong>
-                  <span>{t(item.textKey)}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Repères (bande a defilement continu) */}
+      <EngagementBand />
 
       {/* Qui sommes-nous */}
       <section className="section">

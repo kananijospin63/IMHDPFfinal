@@ -5546,16 +5546,46 @@ li {
   border-color: rgba(255, 255, 255, 0.85);
 }
 
-/* ---------- 2. Bande d'engagements ---------- */
+/* ---------- 2. Bande d'engagements (defilement continu) ---------- */
+/* Bandeau plus compact qu'a l'origine (padding 2,1 rem -> 1,05 rem) et anime
+   de droite a gauche, lentement et sans interruption.
+   Le mecanisme : la piste contient deux copies de la liste et se deplace de
+   -50 %, soit la largeur exacte d'une copie. La seconde prend donc la place
+   de la premiere sans coupure visible. */
 .engagement-band {
-  padding: 2.1rem 0;
+  padding: 1.05rem 0;
   background: var(--mhdp-gold);
   color: #23241f;
+  /* Indispensable : la piste est plus large que l'ecran. */
+  overflow: hidden;
+}
+
+.engagement-band-track {
+  display: flex;
+  width: max-content;
+  /* 60 s pour parcourir une copie : environ 1,7 vw par seconde, volontairement
+     lent pour rester lisible. */
+  animation: engagement-band-scroll 60s linear infinite;
+  will-change: transform;
+}
+
+@keyframes engagement-band-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .engagement-band-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  /* Au moins la largeur de l'ecran : la piste couvre donc toujours deux fois
+     la largeur visible, sans trou a droite sur les grands ecrans. */
+  min-width: 100vw;
+  justify-content: space-around;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -5564,33 +5594,41 @@ li {
 .engagement-band-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.3rem 1.75rem;
+  gap: 0.7rem;
+  padding: 0 1.5rem;
   border-left: 1px solid rgba(35, 36, 31, 0.2);
-}
-
-.engagement-band-item:first-child {
-  padding-left: 0;
-  border-left: 0;
+  white-space: nowrap;
 }
 
 .engagement-band-item > i {
-  font-size: var(--mhdp-icon-hero);
+  font-size: var(--mhdp-icon-feature);
   color: rgba(35, 36, 31, 0.82);
 }
 
 .engagement-band-item strong {
   display: block;
   font-family: var(--mhdp-font-heading);
-  font-size: var(--mhdp-h6-size);
+  font-size: var(--mhdp-minor-size);
   font-weight: 600;
   line-height: 1.3;
 }
 
 .engagement-band-item span > span {
   display: block;
-  font-size: var(--mhdp-minor-size);
+  font-size: var(--mhdp-caption-size);
+  line-height: 1.35;
   color: rgba(35, 36, 31, 0.72);
+}
+
+/* Mouvement reduit : la bande reste lisible mais immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .engagement-band-track {
+    animation: none;
+  }
+
+  .engagement-band-list[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 /* ---------- 3. Présentation en deux colonnes ---------- */
@@ -5607,6 +5645,18 @@ li {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Variante « graphique » : le visuel du bloc « Qui sommes-nous » de l'accueil
+   est une silhouette carree sur fond blanc. Un `cover` la rognait sur les
+   cotes, on l'affiche donc en entier ; le fond du cadre passe en blanc pour
+   que les marges se confondent avec l'image. */
+.about-split-media--graphic {
+  background: #fff;
+}
+
+.about-split-media--graphic img {
+  object-fit: contain;
 }
 
 .about-deflist {
@@ -6053,6 +6103,12 @@ li {
     aspect-ratio: 16 / 10;
   }
 
+  /* Le visuel graphique de l'accueil est carre : un cadre carre l'affiche en
+     entier, sans marge laterale inutile. */
+  .about-split-media--graphic {
+    aspect-ratio: 1 / 1;
+  }
+
   .cta-duo {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -6070,32 +6126,14 @@ li {
 }
 
 @media (max-width: 767.98px) {
-  .engagement-band-list {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+  /* La bande reste sur une seule ligne qui defile : pas d'empilement, sinon
+     le mouvement n'aurait plus de sens. On resserre seulement les marges. */
+  .engagement-band {
+    padding: 0.9rem 0;
   }
 
   .engagement-band-item {
-    padding: 0;
-    border-left: 0;
-  }
-
-  .engagement-band-item + .engagement-band-item {
-    padding-top: 0.9rem;
-    border-top: 1px solid rgba(35, 36, 31, 0.2);
-  }
-
-  .split-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .split-card {
-    border-left: 0;
-    border-top: 1px solid var(--mhdp-border);
-  }
-
-  .split-card:first-child {
-    border-top: 0;
+    padding: 0 1rem;
   }
 
   .about-deflist-row {

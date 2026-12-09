@@ -16,6 +16,7 @@
 // par le dictionnaire (`i18n`) pour suivre la langue choisie.
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import EngagementBand from '../../components/public/EngagementBand.jsx';
 import LocationMap from '../../components/public/LocationMap.jsx';
 import ProfilePanel from '../../components/public/ProfilePanel.jsx';
 import { EmptyState, LoadingState } from '../../components/public/StateMessage.jsx';
@@ -50,14 +51,6 @@ const HERO_EXPRESSIONS = {
   fr: ['chaque personne', 'chaque enfant', 'chaque famille', 'chaque communauté'],
   en: ['every person', 'every child', 'every family', 'every community'],
 };
-
-// Engagements affiches dans la bande situee sous le heros (contenu inchange :
-// ils etaient auparavant dans le panneau du heros).
-const COMMITMENTS = [
-  { icon: 'bi-gem', titleKey: 'home.commitment1Title', textKey: 'home.commitment1Text' },
-  { icon: 'bi-shield-check', titleKey: 'home.commitment2Title', textKey: 'home.commitment2Text' },
-  { icon: 'bi-eye', titleKey: 'home.commitment3Title', textKey: 'home.commitment3Text' },
-];
 
 /**
  * Fond du heros : les images sont empilees, seule celle d'index courant est
@@ -232,33 +225,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2 — Bande d'engagements */}
-      <section className="engagement-band" aria-label={t('home.commitmentsLabel')}>
-        <div className="container">
-          <ul className="engagement-band-list" data-reveal-group="engagements">
-            {COMMITMENTS.map((item) => (
-              <li
-                className="engagement-band-item"
-                key={item.titleKey}
-                data-reveal
-              >
-                <i className={`bi ${item.icon}`} aria-hidden="true" />
-                <span>
-                  <strong>{t(item.titleKey)}</strong>
-                  <span>{t(item.textKey)}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* 2 — Bande d'engagements (defilement continu) */}
+      <EngagementBand />
 
       {/* 3 — Présentation */}
       <section className="section">
         <div className="container">
           <div className="row g-4 g-lg-5 align-items-start">
             <div className="col-lg-5">
-              <figure className="about-split-media">
+              <figure className="about-split-media about-split-media--graphic">
                 <img
                   src="/photo-communaute.jpg"
                   alt="Enfants et accompagnant de MHDP reunis autour d’un velo"
